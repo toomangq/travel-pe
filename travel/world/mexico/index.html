@@ -1002,12 +1002,18 @@
     a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
-  // on the TRAVEL P.E. site (assets/admin.js in admin mode) [저장] commits this page to the site repo
+  // on the TRAVEL P.E. site (assets/admin.js in admin mode) [저장] commits this page to the site repo.
+  // Only the editable regions go: admin.js puts them into the repo's copy of the page (not this live DOM).
   async function saveOnline() {
-    const build = newBuild(), html = buildHtml('', build);
+    autosave(true);
+    const build = newBuild(), data = JSON.parse(JSON.stringify(DATA));
+    data.build = build;          // fresh build → the saved page starts clean, no stale autosave
+    data.edited = true;          // publish.py does not overwrite a page edited online without --force
+    data.items.forEach(it => { if (!/^(data:|https?:|file:|\/)/.test(it.file)) it.file = it.file.replace(/^(\.\.\/)+/, ''); });
+    const parts = { article: cleanHTML(article), hero: cleanHTML(heroText), data };   // captions, photo order/selection, font live in data
     try {
       flash('사이트에 저장하는 중…');
-      if (!await AUTH.savePage(html, lastWritten)) { flash('저장하지 않았습니다'); return; }
+      if (!await AUTH.savePage(parts, lastWritten)) { flash('저장하지 않았습니다'); return; }
       localStorage.removeItem(KEY);
       DATA.build = build; lastWritten = build; KEY = 'travel-blog:' + DATA.slug + ':' + build;
       flash('사이트에 저장했습니다 — 1~2분 뒤 반영됩니다');

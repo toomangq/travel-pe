@@ -67,7 +67,8 @@
     const f = fetchImpl || ((...a) => fetch(...a));
     const base = 'https://api.github.com/repos/' + repo;
 
-    async function req(method, path, body) {
+    // stale: a 409/422 here means "the branch moved" (ref update) — elsewhere it is a real error, shown as GitHub says
+    async function req(method, path, body, stale) {
       const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28' };
       if (body !== undefined) headers['Content-Type'] = 'application/json';
       let res;
@@ -79,8 +80,9 @@
       const s = res.status;
       if (s === 401) throw new GitHubError(s, '토큰이 만료되었거나 잘못되었습니다. scripts/set_admin_key.py 로 새 토큰을 넣으세요.');
       if (s === 403 || s === 404) throw new GitHubError(s, `권한이 없습니다 (HTTP ${s}). 토큰이 이 저장소(${repo})의 Contents 읽기/쓰기 권한을 가졌는지 확인하세요.`);
-      if (s === 409 || s === 422) throw new GitHubError(s, STALE, true);
-      throw new GitHubError(s, `GitHub 오류 (HTTP ${s})`);
+      if (stale && (s === 409 || s === 422)) throw new GitHubError(s, STALE, true);
+      const why = data && typeof data.message === 'string' ? ': ' + data.message.slice(0, 300) : '';   // GitHub's text, never the token
+      throw new GitHubError(s, `GitHub 오류 (HTTP ${s})${why}`);
     }
 
     const api = {
@@ -122,7 +124,7 @@
         if (!entries.length) return null;
         const tree = await req('POST', '/git/trees', { base_tree: snap.tree, tree: entries });
         const commit = await req('POST', '/git/commits', { message, tree: tree.sha, parents: [snap.head] });
-        await req('PATCH', '/git/refs/heads/' + branch, { sha: commit.sha, force: false });
+        await req('PATCH', '/git/refs/heads/' + branch, { sha: commit.sha, force: false }, true);
         return commit.sha;
       },
     };
@@ -169,7 +171,54 @@
     return { message, files: { [k.file]: serializeList(kind, header, keep) }, deletes, expect: { [k.file]: loaded.sha } };
   }
 
-  return { KINDS, NO_KEY, STALE, checkKeyRecord, decryptToken, GitHub, GitHubError, parseList, serializeList, planListSave };
+  // ---------- page guards ----------
+  /** true if any <script src> comes from another origin than the page (then no token for this page) */
+  function foreignScript(srcs, origin) {
+    return [...srcs].some(src => {
+      if (!src) return false;
+      try { return new URL(src, origin === 'null' ? undefined : origin).origin !== origin; } catch (e) { return true; }
+    });
+  }
+  /** true if the page is shown inside a frame (login is refused there: clickjacking) */
+  function framed(win) {
+    try { return win.top !== win.self; } catch (e) { return true; }
+  }
+
+  // ---------- blog page save ----------
+  const BLOG_PATH = /^travel\/(world|korea)\/[a-z0-9_]+\/index\.html$/;
+  const CHANGED = '저장소의 이 페이지가 이 탭을 연 뒤에 바뀌었습니다 (다른 곳에서 저장했거나 publish.py로 다시 올림, 또는 사이트 반영 전). 그래도 이 내용으로 덮어쓸까요?';
+  /** The repo copy of a blog page with only #article, .hero-text and the #blog-data JSON replaced.
+      parts = { article, hero } (already sanitized by the page) + data (the page's DATA to save).
+      doc = the repo copy parsed with DOMParser (inert: nothing in it runs). */
+  function mergeBlogPage(text, doc, parts) {
+    if (!parts || typeof parts !== 'object' || typeof parts.article !== 'string' || typeof parts.hero !== 'string' ||
+        !parts.data || typeof parts.data !== 'object') throw new Error('저장할 내용 형식이 맞지 않습니다 (페이지를 새로 고친 뒤 다시 저장하세요)');
+    const art = doc.querySelector('#article'), hero = doc.querySelector('.hero-text'), data = doc.querySelector('#blog-data');
+    if (!art || !hero || !data) throw new Error('저장소의 페이지에서 본문 자리(#article·.hero-text·#blog-data)를 찾지 못했습니다');
+    art.innerHTML = parts.article;
+    hero.innerHTML = parts.hero;
+    const d = Object.assign({}, parts.data, { edited: true });   // publish.py refuses to overwrite such a page without --force
+    data.textContent = JSON.stringify(d).replace(/</g, '\\u003c');
+    const dt = /^\s*(<!DOCTYPE[^>]*>)/i.exec(text);
+    return (dt ? dt[1] : '<!DOCTYPE html>') + '\n' + doc.documentElement.outerHTML;   // no extra tail: it would grow the body on every save
+  }
+  /** Commit the edited regions of a blog page. confirm(msg) asks the owner; parser = new DOMParser().
+      Returns false if the owner declined (repo page changed since this tab opened it). */
+  async function savePage({ api, pagePath, parts, expectBuild, confirm, parser }) {
+    if (!BLOG_PATH.test(pagePath || '')) throw new Error('이 페이지는 사이트 안의 블로그 페이지가 아니라 저장할 수 없습니다');
+    const cur = await api.readFile(pagePath);
+    if (!cur.sha || cur.text == null) throw new Error(pagePath + ' 이(가) 저장소에 없습니다');
+    const doc = parser.parseFromString(cur.text, 'text/html');
+    let build = null;
+    try { build = JSON.parse(doc.querySelector('#blog-data').textContent).build; } catch (e) { /* checked in merge */ }
+    if (build && expectBuild && build !== expectBuild && !(confirm && confirm(CHANGED))) return false;
+    const html = mergeBlogPage(cur.text, doc, parts);
+    await api.commit({ message: 'admin: ' + pagePath + ' 본문 수정', files: { [pagePath]: html }, expect: { [pagePath]: cur.sha } });
+    return true;
+  }
+
+  return { KINDS, NO_KEY, STALE, BLOG_PATH, checkKeyRecord, decryptToken, GitHub, GitHubError, parseList, serializeList, planListSave,
+           foreignScript, framed, mergeBlogPage, savePage };
 });
 
 (function () {
@@ -182,14 +231,18 @@
   const pagePath = (() => {
     const here = location.href.split(/[?#]/)[0];
     if (!here.startsWith(ROOT)) return '';
-    let p = decodeURIComponent(here.slice(ROOT.length));
+    let p;
+    try { p = decodeURIComponent(here.slice(ROOT.length)); } catch (e) { return ''; }   // malformed %-escape: not a site page
     if (!p || p.endsWith('/')) p += 'index.html';
     return p;
   })();
   const store = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
   let memo = null;   // fallback when storage is blocked (this page only)
 
+  // A script from another site could read the token from this page: then this page gets no session.
+  const foreign = () => core.foreignScript([...document.querySelectorAll('script[src]')].map(n => n.getAttribute('src') && n.src), location.origin);
   function session() {
+    if (foreign()) return null;
     let s = memo;
     try { if (!s && store) s = JSON.parse(store.getItem(SKEY) || 'null'); } catch (e) { s = null; }
     return s && typeof s.token === 'string' && s.repo && s.branch ? s : null;
@@ -220,6 +273,8 @@
   }
 
   async function login(password) {
+    if (core.framed(window)) throw new Error('다른 페이지 안(프레임)에서는 관리자 로그인을 할 수 없습니다. 사이트 주소를 직접 여세요.');
+    if (foreign()) throw new Error('이 페이지에 다른 사이트의 스크립트가 있어 관리자 모드를 쓸 수 없습니다 (브라우저 확장 프로그램을 끄고 다시 해 보세요).');
     const rec = await loadKey();
     if (!rec) throw new Error(core.NO_KEY);
     if (!window.crypto || !crypto.subtle) throw new Error('이 주소(https가 아님)에서는 관리자 로그인을 할 수 없습니다');
@@ -299,12 +354,12 @@
     if (manageBtn) manageBtn.hidden = !on;
   }
 
-  function overlay(wide) {
+  function overlay(wide, onEscape) {
     const ov = el('div', 'tpa-ov'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     const box = el('div', 'tpa-box' + (wide ? ' wide' : ''));
     ov.append(box);
     const close = () => ov.remove();
-    ov.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    ov.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); (onEscape || close)(); } });
     document.body.append(ov);
     return { ov, box, close };
   }
@@ -334,7 +389,8 @@
   // ---------- list manager (world / korea) ----------
   async function openManage(kind) {
     const k = core.KINDS[kind];
-    const { box, close } = overlay(true);
+    const ask = { close: null };   // [닫기] and Escape go through the same unsaved-changes check
+    const { box, close } = overlay(true, () => ask.close());
     const msg = el('div', 'tpa-err'); msg.setAttribute('role', 'status');
     const ul = el('ul', 'tpa-list');
     const row = el('div', 'tpa-row');
@@ -342,11 +398,14 @@
     const save = el('button', 'primary', '변경 저장'); save.type = 'button'; save.disabled = true;
     row.append(cancel, save);
     box.append(el('h3', '', (kind === 'world' ? '해외 나라별' : '국내 도시별') + ' 목록 관리'),
-      el('p', '', '≡ 끌기 또는 ▲▼로 순서를 바꾸고, 숨기기(목록·지도에서 빠짐)나 삭제(글과 사진 파일까지 지움, 저장소 기록에서 되살릴 수 있음)를 고른 뒤 [변경 저장].'),
+      el('p', '', '≡ 끌기 또는 ▲▼로 순서를 바꾸고, 숨기기나 삭제를 고른 뒤 [변경 저장].'),
+      el('p', '', '· 숨기기: 목록·지도에서만 빠집니다. 글 페이지 주소는 그대로 공개되어 주소를 아는 사람은 볼 수 있습니다.'),
+      el('p', '', '· 삭제: 글과 사진 파일을 지우지만, 공개 저장소의 기록(히스토리)에는 남아 누구나 찾아볼 수 있습니다.'),
       ul, msg, row);
     let rows = [], loaded = null, paths = [], dirty = false;
     const setDirty = v => { dirty = v; save.disabled = !dirty; };
-    cancel.onclick = () => { if (!dirty || confirm('저장하지 않은 변경이 있습니다. 닫을까요?')) close(); };
+    ask.close = () => { if (!dirty || confirm('저장하지 않은 변경이 있습니다. 닫을까요?')) close(); };
+    cancel.onclick = ask.close;
 
     function draw() {
       ul.textContent = '';
@@ -397,28 +456,23 @@
       if (del.length && !confirm(`${del.map(r => r.entry.name_ko || r.entry.slug).join(', ')} — 글과 사진 파일을 삭제합니다. 저장할까요?`)) return;
       save.disabled = true; msg.classList.add('tpa-ok'); msg.textContent = '저장하는 중…';
       try {
-        const plan = core.planListSave(kind, loaded, rows, paths);
-        await gh().commit(plan);
-        await load();
-        msg.classList.add('tpa-ok'); msg.textContent = '저장했습니다. 1~2분 뒤 사이트에 반영됩니다 (그 뒤 새로 고침).';
-      } catch (x) { msg.classList.remove('tpa-ok'); msg.textContent = x.message; save.disabled = !dirty; }
+        await gh().commit(core.planListSave(kind, loaded, rows, paths));
+      } catch (x) { msg.classList.remove('tpa-ok'); msg.textContent = x.message; save.disabled = !dirty; return; }
+      const done = '저장했습니다. 1~2분 뒤 사이트에 반영됩니다 (그 뒤 새로 고침).';
+      msg.classList.add('tpa-ok'); msg.textContent = done; setDirty(false);
+      try { await load(); msg.textContent = done; }
+      catch (x) {   // saved, but the list could not be re-read: never keep editing on the old sha
+        loaded = null; rows = []; draw(); save.disabled = true;
+        msg.textContent = done + ' 다만 목록을 다시 읽지 못했습니다 — 계속 고치려면 페이지를 새로 고치세요.';
+      }
     };
     try { await load(); } catch (x) { msg.classList.remove('tpa-ok'); msg.textContent = x.message; }
   }
 
   // ---------- blog pages: edit toolbar shim + save to the repo ----------
-  const BLOG_PATH = /^travel\/(world|korea)\/[a-z0-9_]+\/index\.html$/;
-  async function savePage(html, expectBuild) {
-    if (!BLOG_PATH.test(pagePath)) throw new Error('이 페이지는 사이트 안의 블로그 페이지가 아니라 저장할 수 없습니다');
-    const api = gh();
-    const cur = await api.readFile(pagePath);
-    if (!cur.sha) throw new Error(pagePath + ' 이(가) 저장소에 없습니다');
-    const m = /"build":\s*"([^"]*)"/.exec(cur.text || '');
-    if (m && expectBuild && m[1] !== expectBuild &&
-        !confirm('저장소의 이 페이지가 이 탭을 연 뒤에 바뀌었습니다 (다른 곳에서 저장했거나 publish.py로 다시 올림, 또는 사이트 반영 전). 그래도 이 내용으로 덮어쓸까요?')) return false;
-    await api.commit({ message: 'admin: ' + pagePath + ' 본문 수정', files: { [pagePath]: html }, expect: { [pagePath]: cur.sha } });
-    return true;
-  }
+  // parts = { article, hero, data } from the page: only those regions of the repo copy change
+  const savePage = (parts, expectBuild) => core.savePage({ api: gh(), pagePath, parts, expectBuild,
+    confirm: m => window.confirm(m), parser: new DOMParser() });
   if (!window.TravelPEAuth && document.getElementById('blog-data')) {
     window.TravelPEAuth = {
       isUnlocked: () => !!session(),
