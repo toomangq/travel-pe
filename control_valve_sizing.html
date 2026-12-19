@@ -300,7 +300,6 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
     body {
@@ -1127,7 +1126,7 @@
             <h3 class="text-sm font-bold tracking-tight">A4 사이징 계산서 미리보기</h3>
             <span id="pdf-page-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">A4 세로 · 1장 맞춤 (개도 그래프 포함)</span>
           </div>
-          <p class="text-[11px] text-slate-400">결과 및 하단 개도 특성 그래프를 먼저 확인한 후 PDF로 다운로드하거나 인쇄하세요.</p>
+          <p class="text-[11px] text-slate-400">결과 및 하단 개도 특성 그래프를 확인한 후 인쇄하세요 (인쇄 대화상자에서 'PDF로 저장' 선택).</p>
         </div>
       </div>
 
@@ -1136,13 +1135,9 @@
           <input id="pdf-include-compare" type="checkbox" onchange="refreshPdfPreview()" class="rounded border-slate-500 text-rose-600 focus:ring-rose-500" />
           <span>비교 밸브 요약 포함 (2페이지)</span>
         </label>
-        <button id="btn-modal-pdf-dl" onclick="exportSizingPDF()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white shadow-xs transition">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>PDF 다운로드</span>
-        </button>
-        <button onclick="printSizingSheet()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 border border-slate-600 text-xs font-medium text-white transition" title="브라우저 인쇄 창에서 PDF로 저장">
+        <button onclick="printSizingSheet()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white shadow-xs transition" title="인쇄 대화상자에서 'PDF로 저장' 선택">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-          <span>인쇄 / PDF 저장</span>
+          <span>A4 PDF 저장 / 인쇄</span>
         </button>
         <button onclick="closePdfPreviewModal()" class="p-1.5 rounded-lg hover:bg-slate-700 text-slate-300 hover:text-white transition" title="닫기 (ESC)">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -12045,74 +12040,6 @@
     function printSizingSheet() {
       if (!lastResults) return;
       refreshPdfPreview();
-      window.print();
-      showToast("인쇄 창에서 'PDF로 저장'을 선택해 주세요.");
-    }
-
-    async function exportSizingPDF() {
-      if (!lastResults) return;
-      const { res, process } = lastResults;
-      const v = res.valveInfo;
-      const chk = document.getElementById("pdf-include-compare");
-      const includeCompare = Boolean(chk && chk.checked && compareList.length > 0);
-      const btn = document.getElementById("btn-modal-pdf-dl") || document.getElementById("btn-export-pdf");
-      const origHtml = btn ? btn.innerHTML : "";
-      const filename = `valve_sizing_${sanitizeFileSlug(v.model.split(" (")[0])}_${sanitizeSizeSlug(v.nps)}in.pdf`;
-      const reportHtml = buildPdfReportHtml(res, process, { includeCompare });
-
-      // Keep preview & hidden print sheet synced
-      const printSheet = document.getElementById("pdf-print-sheet");
-      if (printSheet) printSheet.innerHTML = reportHtml;
-
-      // Primary path: direct A4 PDF file download via html2pdf.js
-      if (typeof window.html2pdf === "function") {
-        try {
-          if (btn) {
-            btn.disabled = true;
-            btn.innerHTML = `<span>PDF 생성중...</span>`;
-          }
-          const wrapper = document.createElement("div");
-          wrapper.style.width = "734px";
-          wrapper.style.background = "#ffffff";
-          // Disclaimer at the bottom of the downloaded PDF (print path gets it from @page sj-tool in shared-theme.css)
-          const DISCLAIMER_H = 26;
-          wrapper.innerHTML = reportHtml +
-            '<div style="margin-top:8px;padding-top:6px;border-top:1px solid #cbd5e1;text-align:center;font-size:10px;color:#475569;font-family:\'Noto Sans KR\',\'Malgun Gothic\',sans-serif;">모든 계산은 사용자가 직접 검토/검증 필요합니다.</div>';
-
-          // 1-page safeguard: if rendered preview exceeds A4 printable height (~1055px), gently scale to fit 1 sheet cleanly
-          if (!includeCompare) {
-            const previewSheet = document.getElementById("pdf-preview-sheet");
-            const measuredH = previewSheet ? previewSheet.scrollHeight + DISCLAIMER_H : 0;
-            if (measuredH > 1055) {
-              const scale = Math.max(0.84, 1045 / measuredH);
-              wrapper.style.transformOrigin = "top center";
-              wrapper.style.transform = `scale(${scale.toFixed(4)})`;
-              wrapper.style.height = `${Math.ceil(measuredH * scale)}px`;
-            }
-          }
-
-          await window.html2pdf().set({
-            margin: [8, 8, 8, 8],
-            filename,
-            image: { type: "jpeg", quality: 0.96 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false, windowWidth: 794 },
-            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-            pagebreak: { mode: ["css", "legacy"] }
-          }).from(wrapper).save();
-          showToast("A4 PDF 계산서가 다운로드되었습니다.");
-          return;
-        } catch (err) {
-          console.warn("html2pdf failed, falling back to browser print:", err);
-        } finally {
-          if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = origHtml;
-            if (window.lucide) lucide.createIcons();
-          }
-        }
-      }
-
-      // Graceful offline/firewall fallback: native A4 Print-to-PDF
       window.print();
       showToast("인쇄 창에서 'PDF로 저장'을 선택해 주세요.");
     }
