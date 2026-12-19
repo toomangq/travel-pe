@@ -1,0 +1,306 @@
+/* ==========================================================================
+   TRAVEL P.E. (트래블기술사) — Unified Design System
+   produced by Sangju
+   Shared across index.html (Main Portal), travel.html, instrumentation.html,
+   the engineering tool pages and travel/world/<slug>/ blog pages.
+   ========================================================================== */
+
+:root {
+  --sj-void: #070d17;
+  --sj-steel-dark: #0f1b2d;
+  --sj-steel-mid: #16263d;
+  --sj-steel-border: #1e314a;
+  --sj-canvas: #f1f5f9;
+  --sj-surface: #ffffff;
+  --sj-surface-alt: #f8fafc;
+  --sj-border: #d8e1ec;
+  --sj-border-subtle: #e5ecf4;
+  --sj-text: #0f172a;
+  --sj-text-muted: #475569;
+  --sj-text-soft: #64748b;
+  --sj-accent: #0284c7;
+  --sj-accent-hover: #0369a1;
+  --sj-cyan: #38bdf8;
+  --sj-amber: #f59e0b;
+  --sj-emerald: #10b981;
+  --sj-font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --sj-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Top Global Portal Bar (Consistent across Main Page + all 4 Tools) */
+.sj-portal-bar {
+  background: var(--sj-void);
+  color: #cbd5e1;
+  border-bottom: 1px solid var(--sj-steel-border);
+  font-family: var(--sj-font-sans);
+  font-size: 12px;
+  line-height: 1.2;
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sj-portal-bar::before {
+  content: '';
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 38%, #f59e0b 72%, #0284c7 100%);
+  opacity: 0.85;
+}
+
+.sj-portal-bar-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 14px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sj-portal-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sj-portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  padding: 6px 0;
+  transition: color 0.16s ease;
+  white-space: nowrap;
+}
+
+.sj-portal-brand:hover {
+  color: var(--sj-cyan);
+}
+
+.sj-portal-brand-mark {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sj-portal-sep {
+  width: 1px;
+  height: 14px;
+  background: #243752;
+  flex-shrink: 0;
+}
+
+.sj-portal-cat {
+  font-family: var(--sj-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+.sj-portal-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sj-portal-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.sj-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 7px 8px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.sj-nav-link:hover {
+  color: #f1f5f9;
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.sj-nav-link.active {
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom-color: var(--sj-cyan);
+  background: rgba(56, 189, 248, 0.09);
+}
+
+.sj-nav-tag {
+  font-family: var(--sj-font-mono);
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.sj-nav-link.active .sj-nav-tag,
+.sj-nav-link:hover .sj-nav-tag {
+  color: var(--sj-cyan);
+}
+
+.sj-nav-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(148, 163, 184, 0.22);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.sj-portal-brand-sub {
+  font-weight: 500;
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: -0.01em;
+}
+
+.sj-portal-brand:hover .sj-portal-brand-sub {
+  color: #bae6fd;
+}
+
+.sj-portal-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--sj-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sj-portal-credit-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sj-amber);
+  flex-shrink: 0;
+}
+
+/* Unified Tool Sub-Header Refinements */
+.sj-tool-page header.sj-unified-header {
+  background: var(--sj-steel-dark) !important;
+  border-bottom: 1px solid var(--sj-steel-border) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 2px 10px rgba(7, 13, 23, 0.18);
+}
+
+.sj-tool-page {
+  font-family: var(--sj-font-sans);
+}
+
+/* Unified Subtle Suite Footer */
+.sj-suite-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--sj-border);
+  color: var(--sj-text-soft);
+  font-family: var(--sj-font-sans);
+  font-size: 11.5px;
+  margin-top: auto;
+}
+
+.dark .sj-suite-footer {
+  background: #0f172a;
+  border-top-color: #1e293b;
+  color: #94a3b8;
+}
+
+.sj-suite-footer-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sj-suite-footer-credit {
+  font-family: var(--sj-font-mono);
+  font-weight: 600;
+  color: #334155;
+}
+
+.dark .sj-suite-footer-credit {
+  color: #e2e8f0;
+}
+
+/* Print-only top attribution banner (used for tools without custom A4 PDF modal) */
+.sj-print-banner {
+  display: none;
+}
+
+@media print {
+  .sj-portal-bar,
+  .sj-suite-footer,
+  .sj-no-print {
+    display: none !important;
+  }
+
+  .sj-print-banner {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 8px 0;
+    margin: 0 0 12px 0;
+    border-bottom: 2px solid #0f1b2d;
+    font-family: var(--sj-font-sans);
+    color: #0f172a;
+  }
+
+  .sj-print-banner-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .sj-print-banner-credit {
+    font-family: var(--sj-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f1b2d;
+  }
+}
+
+@media (max-width: 960px) {
+  .sj-portal-nav {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid rgba(30, 49, 74, 0.7);
+    padding-top: 2px;
+  }
+  .sj-nav-link {
+    padding: 7px 8px;
+  }
+}

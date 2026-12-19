@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Sangju</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <meta name="description" content="석유화학 플랜트 계장 엔지니어링을 위한 Control Valve Sizing, DP Flow Calculator, DP Level Calculator, Thermowell Wake Frequency Calculator, PID Loop Tuning Simulator, Trend Raw Data Viewer 통합 포털 — produced by Sangju." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared-theme.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sj-font-sans);
+      background-color: #f3f6fa;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ================================================================
+       HERO — Twilight Petrochemical Complex & Interactive P&ID Canvas
+       ================================================================ */
+    .hero-plant {
+      position: relative;
+      background:
+        radial-gradient(ellipse 68% 58% at 78% 82%, rgba(217, 119, 6, 0.14) 0%, rgba(217, 119, 6, 0) 70%),
+        radial-gradient(ellipse 55% 60% at 20% 15%, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 68%),
+        linear-gradient(180deg, #070e1a 0%, #0d1a2e 55%, #11233b 100%);
+      color: #f8fafc;
+      border-bottom: 1px solid #1d314d;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 44px 24px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sj-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow-line {
+      width: 28px;
+      height: 1.5px;
+      background: #f59e0b;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.3vw, 3.05rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .hero-title-sub {
+      display: block;
+      font-size: clamp(1.1rem, 1.65vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: #cbd5e1;
+      max-width: 500px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.28);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-hero-primary:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.36);
+    }
+
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 27, 45, 0.72);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-family: var(--sj-font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-hero-secondary:hover {
+      background: rgba(30, 49, 74, 0.85);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero-meta-val {
+      font-family: var(--sj-font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .hero-meta-label {
+      font-size: 11px;
+      color: #8fa3bc;
+    }
+
+    /* ================================================================
+       INTERACTIVE PETROCHEMICAL PLANT SVG SCHEMATIC STAGE
+       ================================================================ */
+    .plant-stage {
+      position: relative;
+      background: linear-gradient(180deg, rgba(11, 22, 38, 0.88) 0%, rgba(8, 16, 29, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      box-shadow:
+        0 24px 56px rgba(3, 8, 18, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      animation: fadeSlideUp 0.85s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .plant-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(7, 13, 23, 0.72);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: var(--sj-font-mono);
+      font-size: 11px;
+    }
+
+    .plant-stage-title {
+      color: #cbd5e1;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plant-status-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      animation: subtleBreath 2.6s ease-in-out infinite;
+    }
+
+    .plant-stage-hint {
+      color: #7dd3fc;
+      font-size: 10.5px;
+    }
+
+    .plant-svg-wrap {
+      position: relative;
+      width: 100%;
+      padding: 10px 10px 4px;
+    }
+
+    .plant-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Animatic SVG Draw-In & Continuous Flow */
+    .draw-vessel {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: vesselRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .draw-vessel.d1 { animation-delay: 0.15s; }
+    .draw-vessel.d2 { animation-delay: 0.28s; }
+    .draw-vessel.d3 { animation-delay: 0.4s; }
+
+    .pipe-base {
+      fill: none;
+      stroke: #263c5a;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pipe-flow-liquid {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 12 18;
+      animation: flowMove 1.8s linear infinite;
+      opacity: 0.85;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .pipe-flow-vapor {
+      fill: none;
+      stroke: #f59e0b;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 8 16;
+      animation: flowMove 1.4s linear infinite;
+      opacity: 0.82;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .pipe-flow-product {
+      fill: none;
+      stroke: #10b981;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 10 16;
+      animation: flowMove 2.1s linear infinite;
+      opacity: 0.85;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .signal-line {
+      fill: none;
+      stroke: #64748b;
+      stroke-width: 1.3;
+      stroke-dasharray: 4 4;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .pipe-highlight {
+      stroke-width: 3.4 !important;
+      opacity: 1 !important;
+    }
+
+    .signal-highlight {
+      stroke: #38bdf8 !important;
+      stroke-width: 2 !important;
+    }
+
+    /* Interactive ISA Bubbles */
+    .isa-node {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .isa-node.n1 { animation-delay: 0.55s; }
+    .isa-node.n2 { animation-delay: 0.68s; }
+    .isa-node.n3 { animation-delay: 0.81s; }
+    .isa-node.n4 { animation-delay: 0.94s; }
+    .isa-node.n5 { animation-delay: 1.06s; }
+    .isa-node.n6 { animation-delay: 1.18s; }
+
+    .isa-node:hover,
+    .isa-node.is-active {
+      transform: scale(1.1);
+    }
+
+    .isa-node .isa-ring {
+      transition: stroke 0.2s ease, fill 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .isa-node:hover .isa-ring,
+    .isa-node.is-active .isa-ring {
+      stroke: #f59e0b;
+      stroke-width: 2.4;
+      fill: #122742;
+    }
+
+    .isa-pulse-ring {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 1.2;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .isa-node.is-active .isa-pulse-ring,
+    .isa-node:hover .isa-pulse-ring {
+      animation: radarRipple 1.6s ease-out infinite;
+    }
+
+    /* Flare subtle animation */
+    .flare-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flareFlicker 2.4s ease-in-out infinite;
+    }
+
+    /* Valve stem gentle modulation */
+    .valve-stem-anim {
+      animation: stemModulate 4.2s ease-in-out infinite;
+    }
+
+    /* Live trend sparkline animation */
+    .trend-curve-anim {
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      animation: trendDraw 2.2s 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Telemetry Strip at Bottom of Plant Schematic */
+    .plant-telemetry {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(7, 13, 23, 0.82);
+    }
+
+    .tele-cell {
+      padding: 9px 12px;
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+      text-decoration: none;
+      display: block;
+    }
+
+    .tele-cell:last-child {
+      border-right: none;
+    }
+
+    .tele-cell:hover,
+    .tele-cell.is-active {
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .tele-tag {
+      font-family: var(--sj-font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tele-val {
+      font-family: var(--sj-font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tele-sub {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+
+    /* ================================================================
+       CATEGORY SECTION — Engineering Tool Workspace
+       ================================================================ */
+    .tools-section {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 24px 64px;
+      flex: 1;
+    }
+
+    .category-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid #d5dfe9;
+    }
+
+    .category-kicker {
+      font-family: var(--sj-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0284c7;
+      margin-bottom: 6px;
+    }
+
+    .category-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-count {
+      font-family: var(--sj-font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .category-subtitle {
+      font-size: 13.5px;
+      color: #475569;
+      margin-top: 5px;
+    }
+
+    .category-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8eef5;
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid #d5dfe9;
+    }
+
+    .cat-tab {
+      font-family: var(--sj-font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      color: #475569;
+      background: transparent;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .cat-tab.active {
+      background: #0f1b2d;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 27, 45, 0.22);
+    }
+
+    /* 2x2 Precision Engineering Tool Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #d5dfe9;
+      border-radius: 14px;
+      padding: 24px 26px 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tool-card:nth-child(1) { animation-delay: 0.18s; }
+    .tool-card:nth-child(2) { animation-delay: 0.28s; }
+    .tool-card:nth-child(3) { animation-delay: 0.38s; }
+    .tool-card:nth-child(4) { animation-delay: 0.48s; }
+    .tool-card:nth-child(5) { animation-delay: 0.58s; }
+    .tool-card:nth-child(6) { animation-delay: 0.68s; }
+
+    .tool-card:hover,
+    .tool-card.is-highlighted {
+      transform: translateY(-4px);
+      border-color: #94a3b8;
+      box-shadow: 0 16px 34px rgba(15, 27, 45, 0.1);
+    }
+
+    .tool-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tool-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .tool-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      background: #0f1b2d;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: background-color 0.2s ease, transform 0.22s ease;
+    }
+
+    .tool-card:hover .tool-emblem,
+    .tool-card.is-highlighted .tool-emblem {
+      background: #0284c7;
+      transform: scale(1.04);
+    }
+
+    .tool-isa-tag {
+      font-family: var(--sj-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #0284c7;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-std {
+      font-weight: 500;
+      color: #64748b;
+      letter-spacing: 0.02em;
+    }
+
+    .tool-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .tool-ko-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .tool-file-chip {
+      font-family: var(--sj-font-mono);
+      font-size: 10.5px;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tool-desc {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #334155;
+    }
+
+    .tool-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #e8eef5;
+    }
+
+    .tool-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-tag {
+      font-family: var(--sj-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .spec-tag.pdf-tag {
+      color: #0f5132;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .tool-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f1b2d;
+      transition: color 0.16s ease, gap 0.18s ease;
+    }
+
+    .tool-card:hover .tool-launch,
+    .tool-card.is-highlighted .tool-launch {
+      color: #0284c7;
+      gap: 10px;
+    }
+
+    /* Engineering Architecture Note Bar */
+    .architecture-strip {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid #d5dfe9;
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .arch-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .arch-badge {
+      font-family: var(--sj-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0f1b2d;
+      background: #e2e8f0;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .arch-right {
+      font-family: var(--sj-font-mono);
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    /* Animatic Launch Veil (subtle fast transition into selected tool) */
+    .launch-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(7, 13, 23, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .launch-veil.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .launch-veil-box {
+      text-align: center;
+      color: #f8fafc;
+      transform: translateY(8px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .launch-veil.active .launch-veil-box {
+      transform: translateY(0);
+    }
+
+    .launch-veil-tag {
+      font-family: var(--sj-font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .launch-veil-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .launch-bar {
+      width: 180px;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.24);
+      border-radius: 99px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .launch-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #f59e0b);
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .launch-veil.active .launch-bar-fill {
+      width: 100%;
+    }
+
+    /* Keyframes */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes vesselRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.82); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes flowMove {
+      from { stroke-dashoffset: 30; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes radarRipple {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    @keyframes flareFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
+      50% { transform: scaleY(1.16) scaleX(0.92); opacity: 1; }
+    }
+
+    @keyframes stemModulate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes trendDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes subtleBreath {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 32px 18px 28px;
+      }
+      .plant-telemetry {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .tele-cell:nth-child(3) {
+        border-right: none;
+      }
+      .tele-cell:nth-child(1),
+      .tele-cell:nth-child(2),
+      .tele-cell:nth-child(3) {
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .tools-section {
+        padding: 32px 16px 48px;
+      }
+      .tool-card {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .tool-card, .draw-vessel, .isa-node {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Unified Global Portal Bar -->
+  <nav class="sj-portal-bar" aria-label="Instrument Engineering Suite Navigation">
+    <div class="sj-portal-bar-inner">
+      <div class="sj-portal-left">
+        <a href="index.html" class="sj-portal-brand">
+          <span class="sj-portal-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8" />
+              <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.3" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span>TRAVEL P.E.</span>
+          <span class="sj-portal-brand-sub">(트래블기술사)</span>
+        </a>
+        <span class="sj-portal-sep" aria-hidden="true"></span>
+        <span class="sj-portal-cat">02 · 계측제어</span>
+      </div>
+
+      <div class="sj-portal-nav" role="menubar">
+        <a href="index.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">MAIN</span>
+          <span>Home</span>
+        </a>
+        <a href="travel.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">01</span>
+          <span>여행</span>
+        </a>
+        <a href="instrumentation.html" class="sj-nav-link active" role="menuitem">
+          <span class="sj-nav-tag">02</span>
+          <span>계측제어</span>
+        </a>
+        <span class="sj-nav-divider" aria-hidden="true"></span>
+        <a href="control_valve_sizing.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">FV-101</span>
+          <span>Control Valve</span>
+        </a>
+        <a href="dp_flow_calculator.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">FE-201</span>
+          <span>DP Flow</span>
+        </a>
+        <a href="dp_level_calculator.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">LT-301</span>
+          <span>DP Level</span>
+        </a>
+        <a href="thermowell_wake_calculator.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">TW-401</span>
+          <span>Thermowell</span>
+        </a>
+        <a href="pid_tuning_simulator_offline.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">TIC-501</span>
+          <span>PID Tuning</span>
+        </a>
+        <a href="trend_viewer_v2.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">TR-601</span>
+          <span>Trend Viewer</span>
+        </a>
+      </div>
+
+      <div class="sj-portal-credit" aria-label="Author attribution">
+        <span class="sj-portal-credit-dot" aria-hidden="true"></span>
+        <span>produced by Sangju</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section: Petrochemical Plant Process Schematic -->
+  <section class="hero-plant" aria-label="Petrochemical Instrumentation Overview">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-line" aria-hidden="true"></span>
+          <span>PETROCHEMICAL PLANT · INSTRUMENTATION SUITE</span>
+        </div>
+        <h1 class="hero-title">
+          Engineering Tool
+          <span class="hero-title-sub">계장 엔지니어링 통합 워크스페이스</span>
+        </h1>
+        <p class="hero-desc">
+          Instrument의 Control Valve 사이징, Orifice &amp; Venturi 차압 유량 계산,
+          DP Level 스케치·교정, Thermowell Wake Frequency 검토, DCS PID 루프 튜닝 시뮬레이션, Raw Trend 데이터 분석 도구입니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#engineering-tools" class="btn-hero-primary">
+            <span>Engineering Tool 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+          <span class="btn-hero-secondary">produced by Sangju · 6 Modules</span>
+        </div>
+        <div class="hero-meta-row">
+          <div class="hero-meta-item">
+            <span class="hero-meta-val">ISA-75.01 / ISO 5167</span>
+            <span class="hero-meta-label">국제 계장 설계 표준 기반</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-val">A4 PDF &amp; CSV</span>
+            <span class="hero-meta-label">계산서 및 데이터시트 출력</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-val">Standalone HTML</span>
+            <span class="hero-meta-label">개별 파일 독립 유지보수</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Animatic Petrochemical Process Unit SVG -->
+      <div class="plant-stage" aria-label="Interactive Petrochemical Plant P&ID Schematic">
+        <div class="plant-stage-header">
+          <span class="plant-stage-title">
+            <span class="plant-status-indicator" aria-hidden="true"></span>
+            <span>UNIT-100 FRACTIONATION &amp; PROCESS LOOP</span>
+          </span>
+          <span class="plant-stage-hint">ISA 태그 클릭 → 도구 실행</span>
+        </div>
+
+        <div class="plant-svg-wrap">
+          <svg class="plant-svg" viewBox="0 0 720 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Petrochemical refinery distillation column with interactive FV-101, FE-201, TIC-301, and TR-401 instrumentation loops">
+            <defs>
+              <linearGradient id="colGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#172a45" />
+                <stop offset="48%" stop-color="#243f63" />
+                <stop offset="100%" stop-color="#13233a" />
+              </linearGradient>
+              <linearGradient id="drumGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#243f63" />
+                <stop offset="100%" stop-color="#13233a" />
+              </linearGradient>
+              <linearGradient id="horizonGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.12" />
+              </linearGradient>
+              <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#ea580c" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#fef08a" />
+              </linearGradient>
+            </defs>
+
+            <!-- Distant Refinery Horizon Silhouette Layer -->
+            <rect x="0" y="295" width="720" height="72" fill="url(#horizonGlow)" />
+            <g opacity="0.28" stroke="#47668a" stroke-width="1.2" fill="#0d1a2d">
+              <!-- Distant Storage Spheres -->
+              <circle cx="628" cy="316" r="24" />
+              <line x1="612" y1="334" x2="609" y2="356" />
+              <line x1="628" y1="340" x2="628" y2="356" />
+              <line x1="644" y1="334" x2="647" y2="356" />
+              <circle cx="678" cy="322" r="18" />
+              <line x1="666" y1="336" x2="664" y2="356" />
+              <line x1="690" y1="336" x2="692" y2="356" />
+              <!-- Distant Secondary Tower -->
+              <rect x="44" y="138" width="22" height="218" rx="11" />
+              <line x1="44" y1="170" x2="66" y2="170" />
+              <line x1="44" y1="205" x2="66" y2="205" />
+              <line x1="44" y1="240" x2="66" y2="240" />
+              <!-- Flare Stack -->
+              <line x1="688" y1="68" x2="688" y2="356" stroke-width="2.5" />
+              <line x1="678" y1="150" x2="688" y2="120" />
+              <line x1="698" y1="150" x2="688" y2="120" />
+              <line x1="676" y1="245" x2="688" y2="210" />
+              <line x1="700" y1="245" x2="688" y2="210" />
+            </g>
+            <!-- Animated Flare Tip Flame -->
+            <g class="flare-flame">
+              <path d="M688 66 C683 56 686 45 689 37 C693 47 695 57 688 66 Z" fill="url(#flameGrad)" opacity="0.88" />
+            </g>
+
+            <!-- Ground / Pipe Rack Datum Line -->
+            <line x1="16" y1="356" x2="704" y2="356" stroke="#284264" stroke-width="1.5" />
+
+            <!-- ==================== PROCESS PIPING ==================== -->
+            <!-- Feed Line (Left -> FE-201 -> Column C-101) -->
+            <path id="pipe-fe-base" class="pipe-base" d="M22 264 L240 264" />
+            <path id="pipe-fe-flow" class="pipe-flow-liquid" d="M22 264 L240 264" />
+            <text x="26" y="254" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">FEED IN</text>
+
+            <!-- Overhead Vapor Line (Column C-101 Top -> Condenser E-101 -> Reflux Drum D-101) -->
+            <path id="pipe-tic-base" class="pipe-base" d="M276 58 L276 34 L430 34 L430 104" />
+            <path id="pipe-tic-flow" class="pipe-flow-vapor" d="M276 58 L276 34 L430 34 L430 104" />
+
+            <!-- Condenser to Reflux Drum -->
+            <path class="pipe-base" d="M430 144 L430 184" />
+            <path class="pipe-flow-liquid" d="M430 144 L430 184" />
+
+            <!-- Reflux Return Line -->
+            <path class="pipe-base" d="M402 224 L350 224 L350 112 L312 112" />
+            <path class="pipe-flow-liquid" d="M402 224 L350 224 L350 112 L312 112" />
+
+            <!-- Product Outlet Line (Reflux Drum -> Control Valve FV-101 -> Export) -->
+            <path id="pipe-fv-base" class="pipe-base" d="M460 224 L460 264 L665 264" />
+            <path id="pipe-fv-flow" class="pipe-flow-product" d="M460 224 L460 264 L665 264" />
+            <text x="615" y="254" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">PRODUCT OUT</text>
+
+            <!-- Bottoms Reboiler Circulation Loop -->
+            <path class="pipe-base" d="M276 332 L276 346 L214 346 L214 316 L240 316" />
+            <path class="pipe-flow-vapor" d="M276 332 L276 346 L214 346 L214 316 L240 316" />
+
+            <!-- ==================== PROCESS EQUIPMENT ==================== -->
+            <!-- Distillation Column C-101 -->
+            <g class="draw-vessel d1">
+              <rect x="240" y="58" width="72" height="274" rx="34" fill="url(#colGrad)" stroke="#4c729c" stroke-width="2" />
+              <!-- Internal Fractionation Trays -->
+              <g stroke="#3d6189" stroke-width="1.3" stroke-dasharray="10 4">
+                <line x1="248" y1="104" x2="304" y2="104" />
+                <line x1="248" y1="134" x2="304" y2="134" />
+                <line x1="248" y1="164" x2="304" y2="164" />
+                <line x1="248" y1="194" x2="304" y2="194" />
+                <line x1="248" y1="224" x2="304" y2="224" />
+                <line x1="248" y1="254" x2="304" y2="254" />
+                <line x1="248" y1="284" x2="304" y2="284" />
+              </g>
+              <!-- Skirt Base -->
+              <path d="M250 326 L246 356 L306 356 L302 326" fill="#102035" stroke="#4c729c" stroke-width="1.5" />
+              <text x="276" y="182" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">C-101</text>
+              <text x="276" y="196" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="8.5">FRACTIONATOR</text>
+            </g>
+
+            <!-- Overhead Condenser E-101 -->
+            <g class="draw-vessel d2">
+              <circle cx="430" cy="124" r="22" fill="url(#drumGrad)" stroke="#4c729c" stroke-width="2" />
+              <path d="M414 124 L423 116 L437 132 L446 124" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="462" y="121" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">E-101</text>
+              <text x="462" y="133" fill="#8fa3bc" font-family="JetBrains Mono, monospace" font-size="8">CONDENSER</text>
+            </g>
+
+            <!-- Reflux Drum D-101 -->
+            <g class="draw-vessel d3">
+              <rect x="386" y="184" width="96" height="40" rx="18" fill="url(#drumGrad)" stroke="#4c729c" stroke-width="2" />
+              <!-- Liquid Level inside drum -->
+              <path d="M391 208 L477 208 C477 216 470 222 462 222 L404 222 C396 222 391 216 391 208 Z" fill="#0ea5e9" opacity="0.22" />
+              <text x="434" y="203" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">D-101</text>
+              <text x="434" y="216" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="7.8">REFLUX DRUM</text>
+            </g>
+
+            <!-- ==================== INLINE FIELD ELEMENTS ==================== -->
+            <!-- Orifice Plate Element on Feed Line (FE-201) -->
+            <g id="elem-fe">
+              <rect x="128" y="253" width="6" height="22" rx="1" fill="#0f1b2d" stroke="#38bdf8" stroke-width="1.8" />
+              <line x1="131" y1="255" x2="131" y2="260" stroke="#f59e0b" stroke-width="1.8" />
+              <line x1="131" y1="268" x2="131" y2="273" stroke="#f59e0b" stroke-width="1.8" />
+              <!-- DP Impulse Taps -->
+              <path id="sig-fe" class="signal-line" d="M123 262 L123 200 M139 262 L139 200" />
+            </g>
+
+            <!-- Control Valve Body on Product Line (FV-101) -->
+            <g id="elem-fv">
+              <!-- ISA Bowtie Valve Body -->
+              <polygon points="540,254 558,264 540,274" fill="#0f1b2d" stroke="#10b981" stroke-width="2" />
+              <polygon points="576,254 558,264 576,274" fill="#0f1b2d" stroke="#10b981" stroke-width="2" />
+              <!-- Animated Valve Stem & Pneumatic Actuator -->
+              <g class="valve-stem-anim">
+                <line x1="558" y1="264" x2="558" y2="242" stroke="#cbd5e1" stroke-width="2" />
+                <path d="M545 242 C545 231 571 231 571 242 Z" fill="#162b46" stroke="#10b981" stroke-width="1.8" />
+              </g>
+              <path id="sig-fv" class="signal-line" d="M558 232 L558 196" />
+            </g>
+
+            <!-- Signal Line from Column Top to TIC-301 -->
+            <path id="sig-tic" class="signal-line" d="M312 80 L358 80 L358 76" />
+            <!-- Signal Line from TIC-301 & FE-201 to TR-401 Historian -->
+            <path id="sig-tr" class="signal-line" d="M385 62 L528 62" />
+            <!-- Impulse Taps from Reflux Drum D-101 to LT-501 Level Transmitter -->
+            <path id="sig-lt" class="signal-line" d="M416 224 L416 286 M442 224 L442 286" />
+            <!-- Thermowell Probe on Feed Line (TW-601) -->
+            <g id="elem-tw">
+              <polygon points="84,264 90,264 88,274 86,274" fill="#0f1b2d" stroke="#fb7185" stroke-width="1.4" />
+              <path id="sig-tw" class="signal-line" d="M87 274 L87 288" />
+            </g>
+
+            <!-- ==================== MINI DCS HISTORIAN PANEL (TR-601) ==================== -->
+            <g class="isa-node n6" data-tool="trend" tabindex="0" role="button" aria-label="Open Trend Raw Data Viewer (TR-601)">
+              <rect x="528" y="20" width="144" height="84" rx="8" fill="#0c192c" stroke="#38bdf8" stroke-width="1.6" class="isa-ring" />
+              <rect x="536" y="42" width="128" height="42" rx="4" fill="#070e1a" stroke="#1e314a" stroke-width="1" />
+              <!-- Mini Live Trend Curves -->
+              <path class="trend-curve-anim" d="M540 72 C554 70 562 54 576 57 C590 60 598 50 612 53 C626 56 640 48 660 51" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+              <path class="trend-curve-anim" d="M540 77 C558 76 570 68 584 69 C598 70 616 62 632 65 C644 67 652 62 660 63" fill="none" stroke="#f59e0b" stroke-width="1.5" />
+              <path class="trend-curve-anim" d="M540 62 C556 63 568 66 588 63 C608 60 628 70 660 68" fill="none" stroke="#10b981" stroke-width="1.4" />
+              <text x="538" y="35" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">TR-601 · DCS</text>
+              <text x="662" y="35" text-anchor="end" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">● LIVE</text>
+              <text x="600" y="97" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" font-weight="600">Trend Raw Data Viewer →</text>
+            </g>
+
+            <!-- ==================== INTERACTIVE ISA INSTRUMENT BUBBLES ==================== -->
+            <!-- FE-201 / FT-201: DP Flow Calculator -->
+            <g class="isa-node n2" data-tool="flow" tabindex="0" role="button" aria-label="Open Orifice and Venturi Flow Calculator (FE-201)">
+              <circle cx="131" cy="170" r="29" class="isa-pulse-ring" />
+              <circle cx="131" cy="170" r="27" fill="#0d1d33" stroke="#38bdf8" stroke-width="1.8" class="isa-ring" />
+              <line x1="104" y1="170" x2="158" y2="170" stroke="#38bdf8" stroke-width="1.1" opacity="0.6" />
+              <text x="131" y="164" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">FE/FT</text>
+              <text x="131" y="183" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">201</text>
+              <text x="131" y="133" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">DP Flow Calc</text>
+            </g>
+
+            <!-- TIC-501: PID Loop Tuning Simulator -->
+            <g class="isa-node n5" data-tool="pid" tabindex="0" role="button" aria-label="Open PID Loop Analyzer and Tuning Simulator (TIC-501)">
+              <rect x="331" y="45" width="54" height="54" rx="6" fill="#0d1d33" stroke="#f59e0b" stroke-width="1.6" class="isa-ring" />
+              <circle cx="358" cy="72" r="22" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity="0.7" />
+              <line x1="336" y1="72" x2="380" y2="72" stroke="#f59e0b" stroke-width="1.1" opacity="0.6" />
+              <text x="358" y="67" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TIC</text>
+              <text x="358" y="84" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">501</text>
+              <text x="358" y="113" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">PID Tuning</text>
+            </g>
+
+            <!-- FV-101: Control Valve Sizing Studio -->
+            <g class="isa-node n1" data-tool="valve" tabindex="0" role="button" aria-label="Open Control Valve Sizing Studio (FV-101)">
+              <circle cx="558" cy="176" r="29" class="isa-pulse-ring" />
+              <circle cx="558" cy="176" r="27" fill="#0d1d33" stroke="#10b981" stroke-width="1.8" class="isa-ring" />
+              <line x1="531" y1="176" x2="585" y2="176" stroke="#10b981" stroke-width="1.1" opacity="0.6" />
+              <text x="558" y="170" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">FV</text>
+              <text x="558" y="189" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">101</text>
+              <text x="558" y="139" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Control Valve</text>
+            </g>
+
+            <!-- LT-301: DP Level Sketch & Calibration Calculator -->
+            <g class="isa-node n3" data-tool="level" tabindex="0" role="button" aria-label="Open DP Level Sketch and Calibration Calculator (LT-301)">
+              <circle cx="429" cy="308" r="26" class="isa-pulse-ring" />
+              <circle cx="429" cy="308" r="24" fill="#0d1d33" stroke="#818cf8" stroke-width="1.8" class="isa-ring" />
+              <line x1="405" y1="308" x2="453" y2="308" stroke="#818cf8" stroke-width="1.1" opacity="0.65" />
+              <text x="429" y="303" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LT</text>
+              <text x="429" y="320" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">301</text>
+              <text x="429" y="346" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" font-weight="600">DP Level Calc</text>
+            </g>
+
+            <!-- TW-401: Thermowell Wake Frequency Calculator -->
+            <g class="isa-node n4" data-tool="thermowell" tabindex="0" role="button" aria-label="Open Thermowell Wake Frequency Calculator (TW-401)">
+              <circle cx="87" cy="312" r="25" class="isa-pulse-ring" />
+              <circle cx="87" cy="312" r="23" fill="#0d1d33" stroke="#fb7185" stroke-width="1.8" class="isa-ring" />
+              <line x1="64" y1="312" x2="110" y2="312" stroke="#fb7185" stroke-width="1.1" opacity="0.65" />
+              <text x="87" y="307" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TW</text>
+              <text x="87" y="324" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">401</text>
+              <text x="87" y="348" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" font-weight="600">Thermowell</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Live Plant Telemetry Readout Bar -->
+        <div class="plant-telemetry" aria-label="Simulated Process Telemetry Readout">
+          <a href="control_valve_sizing.html" class="tele-cell" data-tool="valve">
+            <div class="tele-tag"><span>FV-101</span><span style="color:#34d399;">OPEN</span></div>
+            <div class="tele-val" id="tele-fv">64.2 %</div>
+            <div class="tele-sub">Control Valve Cv</div>
+          </a>
+          <a href="dp_flow_calculator.html" class="tele-cell" data-tool="flow">
+            <div class="tele-tag"><span>FE-201</span><span style="color:#38bdf8;">ISO</span></div>
+            <div class="tele-val" id="tele-fe">24.8 kPa</div>
+            <div class="tele-sub">Orifice / Venturi ΔP</div>
+          </a>
+          <a href="dp_level_calculator.html" class="tele-cell" data-tool="level">
+            <div class="tele-tag"><span>LT-301</span><span style="color:#a5b4fc;">SEAL</span></div>
+            <div class="tele-val" id="tele-lt">52.4 %</div>
+            <div class="tele-sub">DP Level LRV/URV</div>
+          </a>
+          <a href="thermowell_wake_calculator.html" class="tele-cell" data-tool="thermowell">
+            <div class="tele-tag"><span>TW-401</span><span style="color:#fda4af;">PTC</span></div>
+            <div class="tele-val" id="tele-tw">r = 0.28</div>
+            <div class="tele-sub">Wake Frequency</div>
+          </a>
+          <a href="pid_tuning_simulator_offline.html" class="tele-cell" data-tool="pid">
+            <div class="tele-tag"><span>TIC-501</span><span style="color:#fbbf24;">AUTO</span></div>
+            <div class="tele-val" id="tele-tic">184.0 °C</div>
+            <div class="tele-sub">PID Closed-Loop</div>
+          </a>
+          <a href="trend_viewer_v2.html" class="tele-cell" data-tool="trend">
+            <div class="tele-tag"><span>TR-601</span><span style="color:#38bdf8;">DCS</span></div>
+            <div class="tele-val" id="tele-tr">1.0 s</div>
+            <div class="tele-sub">Historian Scan</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Category Section: Engineering Tool -->
+  <main id="engineering-tools" class="tools-section">
+    <div class="category-header">
+      <div>
+        <div class="category-kicker">CATEGORY · INSTRUMENT &amp; CONTROL</div>
+        <h2 class="category-title">
+          <span>Engineering Tool</span>
+          <span class="category-count">06 Modules</span>
+        </h2>
+        <p class="category-subtitle">
+          석유화학 플랜트 계장 설계·운전 검토용 6종 엔지니어링 도구를 일관된 인터페이스와 PDF 출력 규격으로 제공합니다.
+        </p>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Tool categories">
+        <button type="button" class="cat-tab active" role="tab" aria-selected="true">Engineering Tool (6)</button>
+      </div>
+    </div>
+
+    <!-- 4 Standalone Tool Cards -->
+    <div class="tools-grid">
+      <!-- 1. Control Valve Sizing Studio -->
+      <a href="control_valve_sizing.html" class="tool-card" id="card-valve" data-tool="valve" data-tag="FV-101" data-title="Control Valve Sizing Studio">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3,10 12,15 3,20" />
+                  <polygon points="21,10 12,15 21,20" />
+                  <line x1="12" y1="15" x2="12" y2="7" />
+                  <path d="M7 7 C7 3.5 17 3.5 17 7 Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>FV-101</span>
+                  <span class="tool-std">ANSI/ISA-75.01 · IEC 60534</span>
+                </div>
+                <h3 class="tool-name">Control Valve Sizing Studio</h3>
+                <p class="tool-ko-name">컨트롤 밸브 Cv 사이징 및 유체 진단 계산기</p>
+              </div>
+            </div>
+            <span class="tool-file-chip">control_valve_sizing.html</span>
+          </div>
+          <p class="tool-desc" style="margin-top:14px;">
+            액체·기체·스팀 조건에서 제조사별 밸브 DB를 기반으로 요구 Cv 및 예상 개도(%)를 산출하고,
+            Cavitation·Flashing·Choked Flow·소음(SPL) 진단과 A4 PDF 계산서 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 PDF 계산서</span>
+            <span class="spec-tag">CSV Export</span>
+            <span class="spec-tag">최적 밸브 추천</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 2. Orifice & Venturi Flow Calculator -->
+      <a href="dp_flow_calculator.html" class="tool-card" id="card-flow" data-tool="flow" data-tag="FE-201" data-title="Orifice & Venturi Flow Calculator">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" y1="8" x2="22" y2="8" />
+                  <line x1="2" y1="16" x2="22" y2="16" />
+                  <line x1="12" y1="5" x2="12" y2="10.2" stroke-width="2.4" />
+                  <line x1="12" y1="13.8" x2="12" y2="19" stroke-width="2.4" />
+                  <path d="M8 8 V4 H16 V8" stroke-dasharray="2 2" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>FE-201</span>
+                  <span class="tool-std">ISO 5167-2 / 4 · ASME MFC-3M</span>
+                </div>
+                <h3 class="tool-name">Orifice &amp; Venturi Flow Calculator</h3>
+                <p class="tool-ko-name">차압식 유량계 구경·유량·차압 계산기</p>
+              </div>
+            </div>
+            <span class="tool-file-chip">dp_flow_calculator.html</span>
+          </div>
+          <p class="tool-desc" style="margin-top:14px;">
+            Orifice Plate, Venturi Tube, Flow Nozzle의 구경(Beta Ratio)·유량·차압(ΔP) 양방향 계산,
+            레이놀즈수·영구압력손실 분석, 압력 단위 변환기 및 A4 Flow Element Data Sheet PDF 출력을 제공합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Data Sheet PDF</span>
+            <span class="spec-tag">압력 단위 변환기</span>
+            <span class="spec-tag">Liquid / Gas / Steam</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 3. DP Level Sketch & Calibration Calculator -->
+      <a href="dp_level_calculator.html" class="tool-card" id="card-level" data-tool="level" data-tag="LT-301" data-title="DP Level Sketch & Calibration Calculator">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="10" height="18" rx="4" />
+                  <path d="M4 13 H14" />
+                  <path d="M14 7 H19 V17 H14" />
+                  <circle cx="19" cy="12" r="2.2" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>LT-301</span>
+                  <span class="tool-std">Wet/Dry Leg · Diaphragm Seal</span>
+                </div>
+                <h3 class="tool-name">DP Level Sketch &amp; Calibration Calculator</h3>
+                <p class="tool-ko-name">차압식 레벨 스케치 및 LRV/URV 교정 계산기</p>
+              </div>
+            </div>
+            <span class="tool-file-chip">dp_level_calculator.html</span>
+          </div>
+          <p class="tool-desc" style="margin-top:14px;">
+            Closed/Open 드럼의 Wet Leg·Dry Leg·Diaphragm Seal(1-Seal/2-Seal) 구성에서 Rosemount·Yokogawa·ABB·E+H
+            실 유체 DB를 기반으로 LRV·URV·Span·Zero Shift 산출, 인터랙티브 스케치 및 A4 Level Data Sheet PDF 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Level Sketch PDF</span>
+            <span class="spec-tag">Vendor Seal DB</span>
+            <span class="spec-tag">LRV / URV / Span</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 4. Thermowell Wake Frequency Calculator -->
+      <a href="thermowell_wake_calculator.html" class="tool-card" id="card-thermowell" data-tool="thermowell" data-tag="TW-401" data-title="Thermowell Wake Frequency Calculator">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="6" x2="20" y2="6" />
+                  <path d="M9 6 L10.5 18.5 A1.5 1.5 0 0 0 13.5 18.5 L15 6" />
+                  <path d="M2 13 Q4 11 6 13" opacity="0.7" />
+                  <path d="M18 13 Q20 15 22 13" opacity="0.7" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>TW-401</span>
+                  <span class="tool-std">ASME PTC 19.3 TW</span>
+                </div>
+                <h3 class="tool-name">Thermowell Wake Frequency Calculator</h3>
+                <p class="tool-ko-name">써모웰 고유진동수·와류진동수 공진 검토 계산기</p>
+              </div>
+            </div>
+            <span class="tool-file-chip">thermowell_wake_calculator.html</span>
+          </div>
+          <p class="tool-desc" style="margin-top:14px;">
+            Tapered·Straight·Stepped 섕크와 Flanged·Threaded·Welded 장착 조건에서 316SS·Inconel 등 재질별 고유진동수(f<sub>n</sub>),
+            와류진동수(f<sub>s</sub>), 진동수비(r = f<sub>s</sub>/f<sub>n</sub>) 공진 스크리닝 및 A4 Data Sheet PDF 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Wake Sheet PDF</span>
+            <span class="spec-tag">ASME PTC 19.3 TW</span>
+            <span class="spec-tag">Tapered / Stepped</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 5. PID Loop Analyzer & Tuning Simulator -->
+      <a href="pid_tuning_simulator_offline.html" class="tool-card" id="card-pid" data-tool="pid" data-tag="TIC-501" data-title="PID Loop Analyzer & Tuning Simulator">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" y1="19" x2="21" y2="19" />
+                  <line x1="3" y1="5" x2="3" y2="19" />
+                  <line x1="3" y1="10" x2="21" y2="10" stroke-dasharray="3 3" opacity="0.55" />
+                  <path d="M3 18 C7 18 8 6.5 11.5 8 C14.5 9.2 15.5 11.2 18 10.1 C19.5 9.6 20.5 10 21 10" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>TIC-501</span>
+                  <span class="tool-std">Yokogawa · Honeywell · ABB</span>
+                </div>
+                <h3 class="tool-name">PID Loop Analyzer &amp; Tuning Simulator</h3>
+                <p class="tool-ko-name">공정 모델 식별 및 DCS PID 튜닝 시뮬레이터</p>
+              </div>
+            </div>
+            <span class="tool-file-chip">pid_tuning_simulator_offline.html</span>
+          </div>
+          <p class="tool-desc" style="margin-top:14px;">
+            폐쇄망·오프라인 환경에서도 Excel/CSV 실측 트렌드로부터 FOPDT 공정 모델(K, τ, θ)을 자동 식별하고,
+            Yokogawa CENTUM·Honeywell Experion·ABB 800xA 기준 PID 튜닝 및 What-If 응답을 시뮬레이션합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag">100% Offline Ready</span>
+            <span class="spec-tag pdf-tag">A4 인쇄 / PDF</span>
+            <span class="spec-tag">Excel 복사·붙여넣기</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 6. Trend Raw Data Viewer -->
+      <a href="trend_viewer_v2.html" class="tool-card" id="card-trend" data-tool="trend" data-tag="TR-601" data-title="Trend Raw Data Viewer">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 20 9 4 6 12 2 12" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>TR-601</span>
+                  <span class="tool-std">DCS Historian · Multi-Tag</span>
+                </div>
+                <h3 class="tool-name">Trend Raw Data Viewer</h3>
+                <p class="tool-ko-name">플랜트 대용량 Raw 트렌드 데이터 분석기</p>
+              </div>
+            </div>
+            <span class="tool-file-chip">trend_viewer_v2.html</span>
+          </div>
+          <p class="tool-desc" style="margin-top:14px;">
+            플랜트 DCS/Historian에서 추출한 Excel(.xlsx/.xls/.csv) Raw Data를 드래그 앤 드롭으로 즉시 시각화하고,
+            다중 태그 독립 Y축 스케일링, 구간 줌/팬, 커서 판독 및 PNG·CSV 내보내기를 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag">.xlsx / .xls / .csv</span>
+            <span class="spec-tag">PNG &amp; CSV Export</span>
+            <span class="spec-tag pdf-tag">A4 인쇄 / PDF</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Modular Standalone Architecture Note -->
+    <div class="architecture-strip">
+      <div class="arch-left">
+        <span class="arch-badge">MODULAR ARCHITECTURE</span>
+        <span>6개의 도구는 각각 독립된 HTML 파일로 유지되어 개별 기능 수정이 간편하며, <code style="font-family:var(--sj-font-mono);font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px;">shared-theme.css</code>로 전체 디자인과 상단 포맷을 통합 관리합니다.</span>
+      </div>
+      <div class="arch-right">produced by Sangju</div>
+    </div>
+  </main>
+
+  <!-- Unified Suite Footer -->
+  <footer class="sj-suite-footer">
+    <div class="sj-suite-footer-inner">
+      <span>TRAVEL P.E. (트래블기술사) · Category 02: 계측제어 (Engineering Tool · 6 Standalone Modules)</span>
+      <span class="sj-suite-footer-credit">produced by Sangju</span>
+    </div>
+  </footer>
+
+  <!-- Animatic Launch Transition Veil -->
+  <div id="launchVeil" class="launch-veil" aria-hidden="true">
+    <div class="launch-veil-box">
+      <div id="launchVeilTag" class="launch-veil-tag">FV-101</div>
+      <div id="launchVeilTitle" class="launch-veil-title">Control Valve Sizing Studio</div>
+      <div class="launch-bar"><div class="launch-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toolMap = {
+        valve: {
+          href: 'control_valve_sizing.html',
+          tag: 'FV-101',
+          title: 'Control Valve Sizing Studio',
+          pipe: 'pipe-fv-flow',
+          sig: 'sig-fv'
+        },
+        flow: {
+          href: 'dp_flow_calculator.html',
+          tag: 'FE-201',
+          title: 'Orifice & Venturi Flow Calculator',
+          pipe: 'pipe-fe-flow',
+          sig: 'sig-fe'
+        },
+        level: {
+          href: 'dp_level_calculator.html',
+          tag: 'LT-301',
+          title: 'DP Level Sketch & Calibration Calculator',
+          pipe: null,
+          sig: 'sig-lt'
+        },
+        thermowell: {
+          href: 'thermowell_wake_calculator.html',
+          tag: 'TW-401',
+          title: 'Thermowell Wake Frequency Calculator',
+          pipe: 'pipe-fe-flow',
+          sig: 'sig-tw'
+        },
+        pid: {
+          href: 'pid_tuning_simulator_offline.html',
+          tag: 'TIC-501',
+          title: 'PID Loop Analyzer & Tuning Simulator',
+          pipe: 'pipe-tic-flow',
+          sig: 'sig-tic'
+        },
+        trend: {
+          href: 'trend_viewer_v2.html',
+          tag: 'TR-601',
+          title: 'Trend Raw Data Viewer',
+          pipe: null,
+          sig: 'sig-tr'
+        }
+      };
+
+      const cards = document.querySelectorAll('.tool-card[data-tool]');
+      const nodes = document.querySelectorAll('.isa-node[data-tool]');
+      const teleCells = document.querySelectorAll('.tele-cell[data-tool]');
+      const veil = document.getElementById('launchVeil');
+      const veilTag = document.getElementById('launchVeilTag');
+      const veilTitle = document.getElementById('launchVeilTitle');
+
+      function setHighlight(toolKey) {
+        cards.forEach(c => c.classList.toggle('is-highlighted', c.dataset.tool === toolKey));
+        nodes.forEach(n => n.classList.toggle('is-active', n.dataset.tool === toolKey));
+        teleCells.forEach(t => t.classList.toggle('is-active', t.dataset.tool === toolKey));
+
+        Object.entries(toolMap).forEach(([k, info]) => {
+          const active = k === toolKey;
+          if (info.pipe) {
+            const el = document.getElementById(info.pipe);
+            if (el) el.classList.toggle('pipe-highlight', active);
+          }
+          if (info.sig) {
+            const el = document.getElementById(info.sig);
+            if (el) el.classList.toggle('signal-highlight', active);
+          }
+        });
+      }
+
+      function clearHighlight() {
+        setHighlight(null);
+      }
+
+      function launchTool(toolKey, evt) {
+        if (evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.button === 1)) {
+          return; // Allow normal open-in-new-tab behavior
+        }
+        const info = toolMap[toolKey];
+        if (!info) return;
+        const targetHref = (evt && evt.currentTarget && evt.currentTarget.href)
+          ? evt.currentTarget.href
+          : new URL(info.href, window.location.href).href;
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !veil) {
+          if (evt && !(evt.currentTarget && evt.currentTarget.tagName === 'A')) {
+            window.location.assign(targetHref);
+          }
+          return;
+        }
+        if (evt) evt.preventDefault();
+        veilTag.textContent = info.tag + ' · ENGINEERING TOOL';
+        veilTitle.textContent = info.title;
+        veil.classList.add('active');
+        setTimeout(() => {
+          window.location.assign(targetHref);
+        }, 180);
+        // Safety fallback: never leave the veil stuck if navigation is blocked by an isolated viewer
+        setTimeout(() => {
+          veil.classList.remove('active');
+        }, 1600);
+      }
+
+      // Bind bi-directional hover/focus & animatic click launch
+      cards.forEach(card => {
+        const key = card.dataset.tool;
+        card.addEventListener('mouseenter', () => setHighlight(key));
+        card.addEventListener('mouseleave', clearHighlight);
+        card.addEventListener('focus', () => setHighlight(key));
+        card.addEventListener('blur', clearHighlight);
+        card.addEventListener('click', (e) => launchTool(key, e));
+      });
+
+      nodes.forEach(node => {
+        const key = node.dataset.tool;
+        node.addEventListener('mouseenter', () => setHighlight(key));
+        node.addEventListener('mouseleave', clearHighlight);
+        node.addEventListener('focus', () => setHighlight(key));
+        node.addEventListener('blur', clearHighlight);
+        node.addEventListener('click', (e) => launchTool(key, e));
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            launchTool(key, e);
+          }
+        });
+      });
+
+      teleCells.forEach(cell => {
+        const key = cell.dataset.tool;
+        cell.addEventListener('mouseenter', () => setHighlight(key));
+        cell.addEventListener('mouseleave', clearHighlight);
+        cell.addEventListener('click', (e) => launchTool(key, e));
+      });
+
+      // Reset launch veil if user navigates back via bfcache
+      window.addEventListener('pageshow', () => {
+        if (veil) veil.classList.remove('active');
+      });
+
+      // Subtle live process telemetry drift for authentic control-room feel
+      const fvEl = document.getElementById('tele-fv');
+      const feEl = document.getElementById('tele-fe');
+      const ticEl = document.getElementById('tele-tic');
+      const ltEl = document.getElementById('tele-lt');
+      const twEl = document.getElementById('tele-tw');
+      let tick = 0;
+      setInterval(() => {
+        tick += 0.35;
+        if (fvEl) fvEl.textContent = (64.2 + Math.sin(tick) * 0.4).toFixed(1) + ' %';
+        if (feEl) feEl.textContent = (24.8 + Math.cos(tick * 0.8) * 0.25).toFixed(1) + ' kPa';
+        if (ticEl) ticEl.textContent = (184.0 + Math.sin(tick * 0.5) * 0.15).toFixed(1) + ' °C';
+        if (ltEl) ltEl.textContent = (52.4 + Math.cos(tick * 0.6) * 0.3).toFixed(1) + ' %';
+        if (twEl) twEl.textContent = 'r = ' + (0.28 + Math.sin(tick * 0.7) * 0.01).toFixed(2);
+      }, 1800);
+    })();
+  </script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

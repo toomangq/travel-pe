@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermowell Wake Frequency Calculator (ASME PTC 19.3 TW) · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Sangju</title>
+  <meta name="description" content="Thermowell Wake Frequency 검토 (ASME PTC 19.3 TW) — TRAVEL P.E. (트래블기술사) 2. 계측제어 Engineering Tool | produced by Sangju" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="shared-theme.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+    @page { size: A4 portrait; margin: 10mm; }
+    #datasheetScaleWrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-width: 210mm;
+      min-height: 297mm;
+      padding: 10mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      transform-origin: top center;
+    }
+    .a4-table {
+      width: 100%;
+      flex: 1;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .anim-flow {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.1s linear infinite;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #datasheetModal, #datasheetModal * { visibility: visible !important; }
+      #datasheetModal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      #datasheetToolbar { display: none !important; }
+      #datasheetScaleWrap {
+        height: auto !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #datasheetSheet {
+        box-shadow: none !important;
+        border: none !important;
+        transform: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 274mm !important;
+        height: 274mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="sj-tool-page bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Unified Global Portal Bar (Engineering Tool Suite) -->
+  <nav class="sj-portal-bar" aria-label="Instrument Engineering Suite Navigation">
+    <div class="sj-portal-bar-inner">
+      <div class="sj-portal-left">
+        <a href="index.html" class="sj-portal-brand">
+          <span class="sj-portal-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8" />
+              <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.3" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span>TRAVEL P.E.</span>
+          <span class="sj-portal-brand-sub">(트래블기술사)</span>
+        </a>
+        <span class="sj-portal-sep" aria-hidden="true"></span>
+        <span class="sj-portal-cat">02 · 계측제어</span>
+      </div>
+      <div class="sj-portal-nav" role="menubar">
+        <a href="index.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">MAIN</span><span>Home</span></a>
+        <a href="travel.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">01</span><span>여행</span></a>
+        <a href="instrumentation.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">02</span><span>계측제어</span></a>
+        <span class="sj-nav-divider" aria-hidden="true"></span>
+        <a href="control_valve_sizing.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">FV-101</span><span>Control Valve</span></a>
+        <a href="dp_flow_calculator.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">FE-201</span><span>DP Flow</span></a>
+        <a href="dp_level_calculator.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">LT-301</span><span>DP Level</span></a>
+        <a href="thermowell_wake_calculator.html" class="sj-nav-link active" role="menuitem"><span class="sj-nav-tag">TW-401</span><span>Thermowell</span></a>
+        <a href="pid_tuning_simulator_offline.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TIC-501</span><span>PID Tuning</span></a>
+        <a href="trend_viewer_v2.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TR-601</span><span>Trend Viewer</span></a>
+      </div>
+      <div class="sj-portal-credit" aria-label="Author attribution">
+        <span class="sj-portal-credit-dot" aria-hidden="true"></span>
+        <span>produced by Sangju</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="sj-unified-header bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-sky-600 flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">
+          TW
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-semibold leading-tight">Thermowell Wake Frequency Calculator</h1>
+          <p class="text-xs text-slate-400">ASME PTC 19.3 TW 기반 고유진동수·와류진동수 검토 · <span class="text-sky-300 font-medium">produced by Sangju</span></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-slate-400 hidden sm:inline">적용 프리셋:</span>
+        <select id="presetSelect" class="bg-slate-800 text-slate-100 text-xs rounded-md px-2.5 py-1.5 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="">-- 프리셋 선택 --</option>
+          <option value="steam_tapered">스팀 배관 (Tapered, 316SS)</option>
+          <option value="water_tapered">냉각수 배관 (Tapered, 316SS)</option>
+          <option value="gas_straight">가스 배관 (Straight, 304SS)</option>
+          <option value="inconel_ht">고온 공정 (Tapered, Inconel 600)</option>
+        </select>
+        <button id="extractionBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition shadow-sm">
+          Extraction (A4 PDF)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="lg:col-span-5 space-y-4">
+
+        <!-- 1. Shank Profile & Mounting -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">1. 섕크 형상 및 설치 방식 (Shank &amp; Mounting)</h2>
+            <span id="profileBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Tapered · Flanged</span>
+          </div>
+
+          <label class="block text-xs font-medium text-slate-600 mb-1">섕크 형상 (Shank Profile)</label>
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <button data-shank="tapered" type="button" class="shank-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm">
+              Tapered
+            </button>
+            <button data-shank="straight" type="button" class="shank-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Straight
+            </button>
+            <button data-shank="stepped" type="button" class="shank-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Stepped
+            </button>
+          </div>
+
+          <label class="block text-xs font-medium text-slate-600 mb-1">장착 방식 (Process Connection)</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-mount="flanged" type="button" class="mount-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm">
+              Flanged
+            </button>
+            <button data-mount="threaded" type="button" class="mount-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Threaded
+            </button>
+            <button data-mount="welded" type="button" class="mount-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Welded
+            </button>
+          </div>
+          <p id="shankDesc" class="mt-2 text-[11px] text-slate-500 leading-relaxed"></p>
+        </div>
+
+        <!-- 2. Thermowell Dimensions -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">2. 써모웰 치수 (Dimensions)</h2>
+            <select id="dimUnit" class="bg-slate-50 border border-slate-300 rounded-md px-2 py-1 text-xs font-medium">
+              <option value="mm" selected>mm</option>
+              <option value="in">inch</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="col-span-2">
+              <label class="block text-xs font-medium text-slate-700 mb-1">비지지 삽입 길이 (U, Insertion Length)</label>
+              <input id="lenU" type="number" step="any" min="1" value="230" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <p class="text-[10px] text-slate-400 mt-0.5">플랜지 면/용접부 ~ 팁 끝단 길이 (고유진동수에 가장 큰 영향)</p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">루트 외경 (A, Root OD)</label>
+              <input id="diaA" type="number" step="any" min="1" value="26.7" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">팁 외경 (B, Tip OD)</label>
+              <input id="diaB" type="number" step="any" min="1" value="19.0" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">보어 내경 (d, Bore ID)</label>
+              <input id="diaD" type="number" step="any" min="1" value="6.6" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">팁 두께 (t<sub>tip</sub>)</label>
+              <input id="tTip" type="number" step="any" min="0.5" value="6.35" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Material Properties -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">3. 재질 및 물성치 (Material Properties)</h2>
+            <span id="matTempBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">온도 보정 E(T)</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <select id="matSelect" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ss316" selected>316SS / 316L (UNS S31600)</option>
+              <option value="ss304">304SS / 304L (UNS S30400)</option>
+              <option value="cs">Carbon Steel (ASTM A105)</option>
+              <option value="inc600">Inconel 600 (UNS N06600)</option>
+              <option value="monel400">Monel 400 (UNS N04400)</option>
+              <option value="custom">직접 입력 (Custom)</option>
+            </select>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">재질 밀도 (ρ<sub>m</sub>, kg/m³)</label>
+                <input id="matRho" type="number" step="any" min="100" value="7980" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">탄성계수 E (GPa, 상온)</label>
+                <input id="matE" type="number" step="any" min="1" value="193" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <p id="matMeta" class="text-[11px] text-indigo-700 font-medium"></p>
+          </div>
+        </div>
+
+        <!-- 4. Process Fluid & Flow Conditions -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">4. 공정 유체 및 운전 조건 (Process Conditions)</h2>
+            <select id="phaseSelect" class="bg-slate-50 border border-slate-300 rounded-md px-2 py-1 text-xs font-medium">
+              <option value="liquid" selected>Liquid (액체)</option>
+              <option value="gas">Gas / Steam (기체·스팀)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="col-span-2 pb-2 border-b border-slate-100">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-medium text-slate-700">유속 입력 방식</span>
+                <div class="grid grid-cols-2 gap-1 bg-slate-100 p-0.5 rounded-lg">
+                  <button id="velModeFlowBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white text-indigo-700 shadow-sm">유량·배관ID 계산</button>
+                  <button id="velModeDirectBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900">유속 직접 입력</button>
+                </div>
+              </div>
+
+              <div class="mb-2">
+                <label class="block text-xs font-medium text-slate-700 mb-1">배관 내경 (Pipe ID · 애니메이션 반영)</label>
+                <div class="flex gap-1.5">
+                  <input id="pipeIdVal" type="number" step="any" min="1" value="300" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <select id="pipeIdUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-medium">
+                    <option value="mm" selected>mm</option>
+                    <option value="in">in</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="velFlowWrap" class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-medium text-slate-700">공정 유량 (Min / Normal / Max)</label>
+                  <select id="flowUnit" class="w-28 bg-slate-50 border border-slate-300 rounded-md px-1.5 py-0.5 text-[11px] font-medium">
+                    <option value="m3/h" selected>m³/h (Act)</option>
+                    <option value="m3/s">m³/s (Act)</option>
+                    <option value="L/min">L/min (Act)</option>
+                    <option value="gpm">gpm (Act)</option>
+                    <option value="ACFM">ACFM (Act)</option>
+                    <option value="Sm3/h">Sm³/h (15.56°C)</option>
+                    <option value="Nm3/h">Nm³/h (0°C)</option>
+                    <option value="SCFM">SCFM</option>
+                    <option value="kg/h">kg/h (Mass)</option>
+                    <option value="t/h">t/h (Mass)</option>
+                    <option value="kg/s">kg/s (Mass)</option>
+                    <option value="lb/h">lb/h (Mass)</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div>
+                    <span class="block text-[10px] text-slate-500 mb-0.5">Min</span>
+                    <input id="flowMin" type="number" step="any" min="0" value="400" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <span class="block text-[10px] text-indigo-600 font-semibold mb-0.5">Normal</span>
+                    <input id="flowVal" type="number" step="any" min="0.001" value="760" class="w-full bg-indigo-50/40 border border-indigo-300 rounded-lg px-2 py-1.5 text-xs mono font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <span class="block text-[10px] text-rose-600 font-semibold mb-0.5">Max</span>
+                    <input id="flowMax" type="number" step="any" min="0.001" value="950" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                </div>
+                <div id="calcVelSummary" class="text-[11px] bg-indigo-50/70 border border-indigo-200 rounded-lg px-2.5 py-1.5 text-indigo-900 mono font-medium">
+                  계산 유속: Min - / Nor - / Max - m/s
+                </div>
+              </div>
+
+              <div id="velDirectWrap" class="hidden space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-medium text-slate-700">유속 직접 입력 (Min / Normal / Max)</label>
+                  <select id="velUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-md px-1 py-0.5 text-[11px] font-medium">
+                    <option value="m/s" selected>m/s</option>
+                    <option value="ft/s">ft/s</option>
+                    <option value="km/h">km/h</option>
+                    <option value="mph">mph</option>
+                    <option value="cm/s">cm/s</option>
+                    <option value="mm/s">mm/s</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div>
+                    <span class="block text-[10px] text-slate-500 mb-0.5">Min</span>
+                    <input id="velMin" type="number" step="any" min="0" value="1.5" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <span class="block text-[10px] text-indigo-600 font-semibold mb-0.5">Normal</span>
+                    <input id="velVal" type="number" step="any" min="0.001" value="3.0" class="w-full bg-indigo-50/40 border border-indigo-300 rounded-lg px-2 py-1.5 text-xs mono font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <span class="block text-[10px] text-rose-600 font-semibold mb-0.5">Max</span>
+                    <input id="velMax" type="number" step="any" min="0.001" value="3.75" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">유체 밀도 (ρ<sub>f</sub>)</label>
+              <div class="flex gap-1.5">
+                <input id="rhoFluid" type="number" step="any" min="0.001" value="965" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="rhoFUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-lg px-1 py-1.5 text-xs font-medium">
+                  <option value="kg/m3" selected>kg/m³</option>
+                  <option value="g/cm3">g/cm³</option>
+                  <option value="lb/ft3">lb/ft³</option>
+                  <option value="sg">SG</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">점도 (μ)</label>
+              <div class="flex gap-1.5">
+                <input id="muFluid" type="number" step="any" min="0.0001" value="0.32" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="muUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-lg px-1 py-1.5 text-xs font-medium">
+                  <option value="mPas" selected>mPa·s (cP)</option>
+                  <option value="Pas">Pa·s</option>
+                  <option value="P">P (Poise)</option>
+                  <option value="uPas">μPa·s</option>
+                  <option value="lbfts">lb/ft·s</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-medium text-slate-700">운전 온도</label>
+                <select id="tUnit" class="bg-slate-50 border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-medium">
+                  <option value="C" selected>°C</option>
+                  <option value="F">°F</option>
+                  <option value="K">K</option>
+                  <option value="R">°R</option>
+                </select>
+              </div>
+              <input id="tOpVal" type="number" step="any" value="90" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-xs font-medium text-slate-700 mb-1">운전 압력 (P<sub>op</sub>)</label>
+              <div class="flex gap-1.5">
+                <input id="pOpVal" type="number" step="any" value="5.0" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="pOpUnit" class="w-32 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-medium">
+                  <option value="bar_g" selected>bar(g)</option>
+                  <option value="bar_a">bar(a)</option>
+                  <option value="MPa_g">MPa(g)</option>
+                  <option value="MPa_a">MPa(a)</option>
+                  <option value="kPa_g">kPa(g)</option>
+                  <option value="kPa_a">kPa(a)</option>
+                  <option value="kgcm2_g">kgf/cm²(g)</option>
+                  <option value="kgcm2_a">kgf/cm²(a)</option>
+                  <option value="psi_g">psi(g)</option>
+                  <option value="psi_a">psi(a)</option>
+                  <option value="atm_a">atm(a)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Datasheet Tag Info -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-slate-900">5. 데이터시트 태그 정보 (Tag &amp; Notes)</h2>
+            <button id="toggleDsBtn" type="button" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">접기/펼치기</button>
+          </div>
+          <div id="dsFieldsBody" class="grid grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Tag No.</label>
+              <input id="dsTagNo" type="text" value="475-TW-0101" class="w-full border border-slate-300 rounded px-2 py-1 mono text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Service / Line No.</label>
+              <input id="dsService" type="text" value="CW SUPPLY 6&quot;" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Fluid Name</label>
+              <input id="dsFluid" type="text" value="Cooling Water" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Job # / Spec # / Rev</label>
+              <input id="dsJobSpec" type="text" value="J-001 / SPEC-TW-01 / Rev.0" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Notes</label>
+              <input id="dsNotes" type="text" value="" placeholder="특이사항 입력 (비워두면 자동 요약 표시)" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Results, Sketch & Chart (7 cols) -->
+      <div class="lg:col-span-7 space-y-4">
+
+        <!-- Summary KPIs -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">ASME PTC 19.3 TW 검토 결과 (Screening Summary)</h2>
+            <span id="statusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full border">-</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-indigo-50/80 border border-indigo-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-indigo-700">와류 진동수 (f<sub>s</sub>)</div>
+              <div id="kpiFsVal" class="text-xl font-bold text-indigo-950 mono mt-0.5">-</div>
+              <div id="kpiFsSub" class="text-[11px] text-indigo-600 mono mt-0.5">St ≈ 0.20</div>
+            </div>
+            <div class="bg-indigo-50/80 border border-indigo-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-indigo-700">고유 진동수 (f<sub>n</sub>, In-Situ)</div>
+              <div id="kpiFnVal" class="text-xl font-bold text-indigo-950 mono mt-0.5">-</div>
+              <div id="kpiFnSub" class="text-[11px] text-indigo-600 mono mt-0.5">유체부가질량·장착강성 반영</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">진동수 비 (r = f<sub>s</sub> / f<sub>n</sub>)</div>
+              <div id="kpiRatioVal" class="text-xl font-bold text-slate-900 mono mt-0.5">-</div>
+              <div id="kpiRatioSub" class="text-[11px] text-slate-500 mono mt-0.5">허용 r_max: -</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">허용 최대 유속 (U<sub>max</sub>)</div>
+              <div id="kpiUmaxVal" class="text-base font-bold text-emerald-700 mono mt-0.5">-</div>
+              <div id="kpiUmaxSub" class="text-[11px] text-slate-500 mt-0.5">운전 대비 여유율</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">레이놀즈 수 (Re)</div>
+              <div id="kpiReVal" class="text-base font-bold text-slate-900 mono mt-0.5">-</div>
+              <div id="kpiReSub" class="text-[11px] text-slate-500 mt-0.5">유동 영역</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">Scruton No. (N<sub>SC</sub>)</div>
+              <div id="kpiNscVal" class="text-base font-bold text-slate-900 mono mt-0.5">-</div>
+              <div id="kpiNscSub" class="text-[11px] text-slate-500 mt-0.5">In-Line 감쇠 판정 기준</div>
+            </div>
+          </div>
+
+          <!-- Velocity Simulation Slider -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
+            <span class="text-xs font-medium text-slate-700">유속 시뮬레이션 (0 ~ 200%):</span>
+            <input id="velSlider" type="range" min="10" max="200" value="100" step="5" class="flex-1 min-w-[140px] accent-indigo-600" />
+            <span id="velSliderLabel" class="text-xs mono font-semibold text-indigo-700 w-32 text-right">100% (3.00 m/s)</span>
+          </div>
+
+          <!-- Validation Notes -->
+          <div id="validationBox" class="mt-3 space-y-1.5"></div>
+        </div>
+
+        <!-- Interactive Thermowell Sketch SVG -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-slate-900">써모웰 단면 및 유동 스케치 (Interactive Sketch)</h2>
+            <span id="sketchSubtitle" class="text-[11px] text-slate-500"></span>
+          </div>
+          <div class="bg-slate-50 rounded-lg border border-slate-200 p-2 flex items-center justify-center">
+            <svg id="twSketchSvg" viewBox="0 0 640 270" class="w-full h-auto max-h-[290px]"></svg>
+          </div>
+        </div>
+
+        <!-- Frequency Curve Chart -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-slate-900">유속 vs 진동수 특성 곡선 (f<sub>s</sub> vs f<sub>n</sub>)</h2>
+            <span class="text-[11px] text-slate-500">0.4·f<sub>n</sub> (In-Line) / 0.8·f<sub>n</sub> (Cross-Flow)</span>
+          </div>
+          <div class="relative h-56">
+            <canvas id="twChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Multi-Case Summary Table -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <h2 class="text-sm font-semibold text-slate-900 mb-2.5">유속 조건별 공진 검토표 (Operating Cases)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-1.5 pr-2 font-medium">운전 케이스</th>
+                  <th class="py-1.5 px-2 text-right font-medium">유속 (m/s)</th>
+                  <th class="py-1.5 px-2 text-right font-medium">f<sub>s</sub> (Hz)</th>
+                  <th class="py-1.5 px-2 text-right font-medium">r = f<sub>s</sub>/f<sub>n</sub></th>
+                  <th class="py-1.5 pl-2 text-right font-medium">판정</th>
+                </tr>
+              </thead>
+              <tbody id="caseTableBody" class="divide-y divide-slate-100 mono"></tbody>
+            </table>
+          </div>
+          <p class="mt-2 text-[10.5px] text-slate-400">※ 본 계산기는 ASME PTC 19.3 TW-2016 기반의 1차 진동수 스크리닝 도구입니다. 최종 제작·구매 승인 시에는 피로응력·정적응력·외압 검사를 포함한 제조사 공식 Wake Frequency Report를 병행 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unified Suite Footer -->
+  <footer class="sj-suite-footer">
+    <div class="sj-suite-footer-inner">
+      <span>TW-401 · Thermowell Wake Frequency Calculator (ASME PTC 19.3 TW Screening) · Engineering Tool Suite</span>
+      <span class="sj-suite-footer-credit">produced by Sangju</span>
+    </div>
+  </footer>
+
+  <!-- A4 Datasheet Modal -->
+  <div id="datasheetModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 overflow-y-auto p-4 sm:p-6">
+    <div id="datasheetToolbar" class="max-w-[210mm] mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 bg-slate-800 text-white px-4 py-2.5 rounded-lg shadow">
+      <div class="text-xs sm:text-sm font-medium">A4 Thermowell Wake Frequency Data Sheet 미리보기 (PDF로 저장 선택)</div>
+      <div class="flex items-center gap-2">
+        <button id="printPdfBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded transition">
+          A4 PDF 저장 / 인쇄
+        </button>
+        <button id="closeDsModalBtn" type="button" class="bg-slate-600 hover:bg-slate-500 text-white text-xs font-medium px-3 py-1.5 rounded transition">
+          닫기
+        </button>
+      </div>
+    </div>
+    <div id="datasheetScaleWrap">
+      <div id="datasheetSheet" class="a4-sheet bg-white text-slate-900 shadow-xl border border-slate-300 text-[11px] leading-snug"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MATERIAL DATABASE & PRESETS
+    // =========================================================================
+    const MATERIALS = {
+      ss316:    { name: '316SS / 316L', rho: 7980, E20: 193, dropPer100C: 0.041, note: '일반 부식성/스팀/수계 공정 표준 (UNS S31600)' },
+      ss304:    { name: '304SS / 304L', rho: 7930, E20: 193, dropPer100C: 0.041, note: '범용 스테인리스강 (UNS S30400)' },
+      cs:       { name: 'Carbon Steel (A105)', rho: 7850, E20: 200, dropPer100C: 0.033, note: '비부식성 유틸리티/오일 배관' },
+      inc600:   { name: 'Inconel 600', rho: 8430, E20: 207, dropPer100C: 0.029, note: '고온·내산화 니켈 합금 (UNS N06600)' },
+      monel400: { name: 'Monel 400', rho: 8800, E20: 179, dropPer100C: 0.031, note: '해수·HF·알칼리 내식 합금 (UNS N04400)' },
+      custom:   { name: 'Custom Material', rho: 7980, E20: 193, dropPer100C: 0.035, note: '사용자 직접 입력' }
+    };
+
+    const SHANK_DESCS = {
+      tapered: '루트(A)에서 팁(B)으로 갈수록 완만하게 가늘어지는 형상입니다. 강성과 질량비가 가장 우수해 고유진동수(f_n)가 높고 고속 배관에 권장됩니다.',
+      straight: '루트와 팁의 외경이 동일한 원통형(A = B)입니다. 가공이 단순하지만 고유진동수가 가장 낮아 저유속·저압 조건에 적합합니다.',
+      stepped: '중간에서 단차(Step)가 있는 형상입니다. Straight와 Tapered의 중간 수준 강성을 가지며 단차부에 응력 집중을 고려해야 합니다.'
+    };
+
+    const MOUNT_FACTORS = {
+      flanged:  { label: 'Flanged',  fm: 0.96, note: '플랜지 체결부 미세 순응도 반영 (F_M ≈ 0.96)' },
+      threaded: { label: 'Threaded', fm: 0.92, note: '나사산 체결 순응도 반영 (F_M ≈ 0.92)' },
+      welded:   { label: 'Welded',   fm: 0.99, note: '전용접 지지 강성 (F_M ≈ 0.99)' }
+    };
+
+    const PRESETS = {
+      steam_tapered: { shank: 'tapered', mount: 'flanged', U: 230, A: 26.7, B: 19.0, d: 6.6, tTip: 6.35, mat: 'ss316', phase: 'gas', vel: 30, rhoF: 21.5, mu: 0.018, tC: 260, pBarG: 40, tag: '475-TW-0201', svc: 'HP STEAM 8"', fluid: 'Superheated Steam' },
+      water_tapered: { shank: 'tapered', mount: 'flanged', U: 230, A: 26.7, B: 19.0, d: 6.6, tTip: 6.35, mat: 'ss316', phase: 'liquid', vel: 3.0, rhoF: 965, mu: 0.32, tC: 90, pBarG: 5, tag: '475-TW-0101', svc: 'CW SUPPLY 6"', fluid: 'Cooling Water' },
+      gas_straight:  { shank: 'straight', mount: 'threaded', U: 165, A: 21.3, B: 21.3, d: 6.6, tTip: 6.35, mat: 'ss304', phase: 'gas', vel: 18, rhoF: 12.0, mu: 0.014, tC: 60, pBarG: 10, tag: '475-TW-0305', svc: 'FUEL GAS 4"', fluid: 'Natural / Fuel Gas' },
+      inconel_ht:    { shank: 'tapered', mount: 'welded', U: 260, A: 33.4, B: 22.0, d: 6.6, tTip: 6.35, mat: 'inc600', phase: 'gas', vel: 45, rhoF: 18.0, mu: 0.024, tC: 480, pBarG: 25, tag: '475-TW-0412', svc: 'HEATER OUTLET 10"', fluid: 'Process Gas' }
+    };
+
+    const P_UNITS = {
+      bar_g: { factor: 100000, gauge: true, label: 'bar(g)' },
+      bar_a: { factor: 100000, gauge: false, label: 'bar(a)' },
+      MPa_g: { factor: 1e6, gauge: true, label: 'MPa(g)' },
+      MPa_a: { factor: 1e6, gauge: false, label: 'MPa(a)' },
+      kPa_g: { factor: 1000, gauge: true, label: 'kPa(g)' },
+      kPa_a: { factor: 1000, gauge: false, label: 'kPa(a)' },
+      kgcm2_g: { factor: 98066.5, gauge: true, label: 'kgf/cm²(g)' },
+      kgcm2_a: { factor: 98066.5, gauge: false, label: 'kgf/cm²(a)' },
+      psi_g: { factor: 6894.757, gauge: true, label: 'psi(g)' },
+      psi_a: { factor: 6894.757, gauge: false, label: 'psi(a)' },
+      atm_a: { factor: 101325, gauge: false, label: 'atm(a)' }
+    };
+
+    const VEL_TO_MS = { 'm/s': 1, 'ft/s': 0.3048, 'km/h': 1/3.6, 'mph': 0.44704, 'cm/s': 0.01, 'mm/s': 0.001 };
+    const RHO_TO_KGM3 = { 'kg/m3': 1, 'g/cm3': 1000, 'lb/ft3': 16.018463, 'sg': 998.2 };
+    const MU_TO_PAS = { 'mPas': 0.001, 'Pas': 1, 'P': 0.1, 'uPas': 1e-6, 'lbfts': 1.488164 };
+    function tempToC(v, u) {
+      if (u === 'F') return (v - 32) * 5 / 9;
+      if (u === 'K') return v - 273.15;
+      if (u === 'R') return (v - 491.67) * 5 / 9;
+      return v;
+    }
+    function cToTemp(c, u) {
+      if (u === 'F') return c * 9 / 5 + 32;
+      if (u === 'K') return c + 273.15;
+      if (u === 'R') return (c + 273.15) * 9 / 5;
+      return c;
+    }
+
+    const state = {
+      shank: 'tapered',
+      mount: 'flanged',
+      velMode: 'flow', // 'direct' | 'flow'
+      chart: null,
+      prevTUnit: 'C',
+      lastCalc: null
+    };
+
+    // =========================================================================
+    // 2. HELPERS & ASME PTC 19.3 TW SCREENING MODEL
+    // =========================================================================
+    function fmt(val, dec = 2) {
+      if (!isFinite(val)) return '-';
+      return val.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function toMeters(val) {
+      return document.getElementById('dimUnit').value === 'in' ? val * 0.0254 : val / 1000;
+    }
+
+    function fmtDimFromM(m) {
+      return document.getElementById('dimUnit').value === 'in'
+        ? `${(m / 0.0254).toFixed(2)} in`
+        : `${(m * 1000).toFixed(1)} mm`;
+    }
+
+    function getStrouhal(Re) {
+      // Smooth circular cylinder correlation per PTC 19.3 TW screening
+      if (Re < 200) return 0.19;
+      if (Re < 2e5) return 0.20;
+      if (Re < 1e6) return 0.22;
+      return 0.27;
+    }
+
+    function calcEffectiveE_Pa(matKey, E20_GPa, tC) {
+      const m = MATERIALS[matKey] || MATERIALS.custom;
+      const dT = Math.max(0, tC - 20);
+      const factor = Math.max(0.55, 1 - (m.dropPer100C * (dT / 100)));
+      return E20_GPa * 1e9 * factor;
+    }
+
+    function getInputs() {
+      const U_m = Math.max(0.02, toMeters(parseFloat(document.getElementById('lenU').value) || 200));
+      const A_m = Math.max(0.005, toMeters(parseFloat(document.getElementById('diaA').value) || 26));
+      let B_m = Math.max(0.005, toMeters(parseFloat(document.getElementById('diaB').value) || 19));
+      if (state.shank === 'straight') B_m = A_m;
+      const d_m = Math.max(0.001, Math.min(B_m - 0.002, toMeters(parseFloat(document.getElementById('diaD').value) || 6.6)));
+      const tTip_m = Math.max(0.001, toMeters(parseFloat(document.getElementById('tTip').value) || 6.35));
+
+      const matKey = document.getElementById('matSelect').value;
+      const rhoM = Math.max(100, parseFloat(document.getElementById('matRho').value) || 7980);
+      const E20_GPa = Math.max(1, parseFloat(document.getElementById('matE').value) || 193);
+
+      const phase = document.getElementById('phaseSelect').value;
+      const rhoFUnit = document.getElementById('rhoFUnit').value;
+      const rhoFRaw = Math.max(0.001, parseFloat(document.getElementById('rhoFluid').value) || 1);
+      const rhoF = rhoFRaw * (RHO_TO_KGM3[rhoFUnit] || 1);
+      const muUnit = document.getElementById('muUnit').value;
+      const muRaw = Math.max(1e-5, parseFloat(document.getElementById('muFluid').value) || 1);
+      const muPaS = muRaw * (MU_TO_PAS[muUnit] || 0.001);
+
+      const tUnit = document.getElementById('tUnit').value;
+      const tRaw = parseFloat(document.getElementById('tOpVal').value) || 20;
+      const tC = tempToC(tRaw, tUnit);
+      const tK = Math.max(1, tC + 273.15);
+
+      const pRaw = parseFloat(document.getElementById('pOpVal').value) || 0;
+      const pUnit = document.getElementById('pOpUnit').value;
+      const pInfo = P_UNITS[pUnit];
+      const pAbsPa = Math.max(100, pRaw * pInfo.factor + (pInfo.gauge ? 101325 : 0));
+
+      const velUnit = document.getElementById('velUnit').value;
+      const velMinRaw = Math.max(0, parseFloat(document.getElementById('velMin').value) || 0);
+      const velRaw = Math.max(0.001, parseFloat(document.getElementById('velVal').value) || 1);
+      const velMaxRaw = Math.max(0.001, parseFloat(document.getElementById('velMax').value) || velRaw);
+      const pipeIdVal = Math.max(1, parseFloat(document.getElementById('pipeIdVal').value) || 300);
+      const pipeIdUnit = document.getElementById('pipeIdUnit').value;
+      const pipeId_m = pipeIdUnit === 'in' ? pipeIdVal * 0.0254 : pipeIdVal / 1000;
+      const pipeArea = (Math.PI / 4) * pipeId_m * pipeId_m;
+      const flowMinRaw = Math.max(0, parseFloat(document.getElementById('flowMin').value) || 0);
+      const flowRaw = Math.max(0.001, parseFloat(document.getElementById('flowVal').value) || 760);
+      const flowMaxRaw = Math.max(0.001, parseFloat(document.getElementById('flowMax').value) || flowRaw);
+      const flowUnit = document.getElementById('flowUnit').value;
+
+      function flowToQAct(fVal) {
+        if (flowUnit === 'm3/h') return fVal / 3600;
+        if (flowUnit === 'm3/s') return fVal;
+        if (flowUnit === 'L/min') return fVal / 60000;
+        if (flowUnit === 'gpm') return (fVal * 0.00378541) / 60;
+        if (flowUnit === 'ACFM') return (fVal * 0.02831685) / 60;
+        if (flowUnit === 'Sm3/h') return (fVal / 3600) * (101325 / pAbsPa) * (tK / 288.71);
+        if (flowUnit === 'Nm3/h') return (fVal / 3600) * (101325 / pAbsPa) * (tK / 273.15);
+        if (flowUnit === 'SCFM') return ((fVal * 0.02831685) / 60) * (101325 / pAbsPa) * (tK / 288.71);
+        if (flowUnit === 'kg/h') return (fVal / 3600) / rhoF;
+        if (flowUnit === 't/h') return ((fVal * 1000) / 3600) / rhoF;
+        if (flowUnit === 'kg/s') return fVal / rhoF;
+        if (flowUnit === 'lb/h') return ((fVal * 0.45359237) / 3600) / rhoF;
+        return fVal / 3600;
+      }
+
+      const qMin_m3s = flowToQAct(flowMinRaw);
+      const qAct_m3s = flowToQAct(flowRaw);
+      const qMax_m3s = flowToQAct(flowMaxRaw);
+
+      const vMin = state.velMode === 'flow' ? (qMin_m3s / pipeArea) : (velMinRaw * (VEL_TO_MS[velUnit] || 1));
+      const vOp = state.velMode === 'flow' ? Math.max(0.001, qAct_m3s / pipeArea) : (velRaw * (VEL_TO_MS[velUnit] || 1));
+      const vMax = state.velMode === 'flow' ? Math.max(0.001, qMax_m3s / pipeArea) : Math.max(0.001, velMaxRaw * (VEL_TO_MS[velUnit] || 1));
+
+      const simPct = parseFloat(document.getElementById('velSlider').value) || 100;
+      return { U_m, A_m, B_m, d_m, tTip_m, matKey, rhoM, E20_GPa, phase, velUnit, vMin, vOp, vMax, pipeIdVal, pipeIdUnit, pipeId_m, flowMinRaw, flowRaw, flowMaxRaw, flowUnit, qAct_m3h: qAct_m3s * 3600, rhoF, muPaS, tUnit, tRaw, tC, pRaw, pUnit, pAbsPa, simPct };
+    }
+
+    function calculateTw(inp) {
+      const E_Pa = calcEffectiveE_Pa(inp.matKey, inp.E20_GPa, inp.tC);
+      const D_avg = (inp.A_m + inp.B_m) / 2;
+
+      // Root & average area moments of inertia (hollow cylinder)
+      const I_root = (Math.PI / 64) * (Math.pow(inp.A_m, 4) - Math.pow(inp.d_m, 4));
+      const A_root = (Math.PI / 4) * (Math.pow(inp.A_m, 2) - Math.pow(inp.d_m, 2));
+
+      // First lateral cantilever natural frequency in vacuum (with shank geometry multiplier H_f)
+      let hf = 1.0;
+      if (state.shank === 'tapered') {
+        hf = 1 + 0.42 * (1 - inp.B_m / inp.A_m) * (1.2);
+      } else if (state.shank === 'stepped') {
+        hf = 1 + 0.24 * (1 - inp.B_m / inp.A_m);
+      }
+      const lambda1 = 1.8751;
+      const fn_vac_base = (lambda1 * lambda1 / (2 * Math.PI * inp.U_m * inp.U_m)) * Math.sqrt((E_Pa * I_root) / (inp.rhoM * A_root));
+      const fn_vac = fn_vac_base * hf;
+
+      // Fluid added mass correction (PTC 19.3 TW)
+      const A_disp = (Math.PI / 4) * Math.pow(D_avg, 2);
+      const A_metal_avg = (Math.PI / 4) * (Math.pow(D_avg, 2) - Math.pow(inp.d_m, 2));
+      const massRatio = (inp.rhoF * A_disp) / (inp.rhoM * A_metal_avg);
+      const F_fluid = 1 / Math.sqrt(1 + massRatio);
+
+      // Mounting compliance factor
+      const F_mount = (MOUNT_FACTORS[state.mount] || MOUNT_FACTORS.flanged).fm;
+
+      // In-situ natural frequency
+      const fn = fn_vac * F_fluid * F_mount;
+
+      // Characteristic diameter for vortex shedding (PTC 19.3 TW uses B or effective OD)
+      const D_shed = inp.B_m; // ASME PTC 19.3 TW-2016 uses tip diameter B for St, f_s, and N_SC
+      const Re = (inp.rhoF * inp.vOp * D_shed) / inp.muPaS;
+      const St = getStrouhal(Re);
+      const fs = (St * inp.vOp) / D_shed;
+      const r = fs / fn;
+
+      // Scruton Number (damping parameter: ζ ≈ 0.0005 for welded/solid metal well)
+      const zeta = state.mount === 'welded' ? 0.0005 : 0.0008;
+      const m_eff_per_len = inp.rhoM * A_metal_avg + inp.rhoF * A_disp;
+      const Nsc = (4 * Math.PI * zeta * m_eff_per_len) / (inp.rhoF * Math.pow(D_shed, 2));
+
+      // PTC 19.3 TW screening limit at Normal (vOp)
+      const isLowDensityGas = inp.phase === 'gas' && Nsc > 2.5 && Re < 1e5;
+      const rMax = isLowDensityGas ? 0.8 : 0.4;
+      const uMax = (rMax * fn * D_shed) / St;
+
+      // Simulated velocity point (consistent Re, St, fs, r, rMax)
+      const uSim = inp.vOp * (inp.simPct / 100);
+      const ReSim = (inp.rhoF * uSim * D_shed) / inp.muPaS;
+      const StSim = getStrouhal(ReSim);
+      const fsSim = (StSim * uSim) / D_shed;
+      const rSim = fsSim / fn;
+      const isLowDensityGasSim = inp.phase === 'gas' && Nsc > 2.5 && ReSim < 1e5;
+      const rMaxSim = isLowDensityGasSim ? 0.8 : 0.4;
+
+      return { E_Pa, fn_vac, fn, F_fluid, F_mount, D_shed, Re, St, fs, r, Nsc, isLowDensityGas, rMax, uMax, uSim, ReSim, StSim, fsSim, rSim, isLowDensityGasSim, rMaxSim };
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE SVG THERMOWELL SKETCH
+    // =========================================================================
+    function renderSketch(inp, res) {
+      const svg = document.getElementById('twSketchSvg');
+      const cx = 240;         // Thermowell centerline X (inside horizontal pipe)
+      const pipeTop = 76;     // Inner top wall of horizontal pipe
+      const pipeBot = 224;    // Inner bottom wall of horizontal pipe (scaled to Pipe ID)
+      const pipeH = pipeBot - pipeTop; // 148px represents Pipe ID
+      const isExceedPipe = inp.U_m > inp.pipeId_m + 1e-6;
+      const rawRatio = inp.U_m / Math.max(0.01, inp.pipeId_m);
+      const lenPx = Math.max(36, Math.min(pipeH + 34, rawRatio * pipeH));
+      const tipY = pipeTop + lenPx;
+
+      const rA = Math.max(18, Math.min(34, (inp.A_m / 0.036) * 28));
+      const rB = state.shank === 'straight' ? rA : Math.max(11, Math.min(rA - 2, (inp.B_m / inp.A_m) * rA));
+      const rD = Math.max(4, Math.min(rB - 4, (inp.d_m / inp.B_m) * rB));
+      const tipWall = Math.max(7, Math.min(18, (inp.tTip_m / inp.U_m) * lenPx * 2.1));
+      const stepY = pipeTop + lenPx * 0.48;
+
+      // Outer vertical thermowell body (pointing downward from top nozzle)
+      let outerPath = '';
+      if (state.shank === 'tapered') {
+        outerPath = `M ${cx - rA} ${pipeTop} L ${cx - rB} ${tipY - 7} Q ${cx - rB} ${tipY} ${cx - rB + 7} ${tipY} L ${cx + rB - 7} ${tipY} Q ${cx + rB} ${tipY} ${cx + rB} ${tipY - 7} L ${cx + rA} ${pipeTop} Z`;
+      } else if (state.shank === 'straight') {
+        outerPath = `M ${cx - rA} ${pipeTop} L ${cx - rA} ${tipY - 7} Q ${cx - rA} ${tipY} ${cx - rA + 7} ${tipY} L ${cx + rA - 7} ${tipY} Q ${cx + rA} ${tipY} ${cx + rA} ${tipY - 7} L ${cx + rA} ${pipeTop} Z`;
+      } else {
+        outerPath = `M ${cx - rA} ${pipeTop} L ${cx - rA} ${stepY} L ${cx - rB} ${stepY + 7} L ${cx - rB} ${tipY - 7} Q ${cx - rB} ${tipY} ${cx - rB + 7} ${tipY} L ${cx + rB - 7} ${tipY} Q ${cx + rB} ${tipY} ${cx + rB} ${tipY - 7} L ${cx + rB} ${stepY + 7} L ${cx + rA} ${stepY} L ${cx + rA} ${pipeTop} Z`;
+      }
+
+      // Vertical nozzle / mounting flange on top of pipe
+      let mountSvg = '';
+      if (state.mount === 'flanged') {
+        mountSvg = `
+          <rect x="${cx - 60}" y="${pipeTop - 22}" width="120" height="12" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+          <rect x="${cx - 60}" y="${pipeTop - 36}" width="120" height="12" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          <line x1="${cx - 44}" y1="${pipeTop - 42}" x2="${cx - 44}" y2="${pipeTop - 4}" stroke="#64748b" stroke-width="2"/>
+          <line x1="${cx + 44}" y1="${pipeTop - 42}" x2="${cx + 44}" y2="${pipeTop - 4}" stroke="#64748b" stroke-width="2"/>
+          <rect x="${cx - rA - 4}" y="${pipeTop - 10}" width="${(rA + 4) * 2}" height="10" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>`;
+      } else if (state.mount === 'threaded') {
+        mountSvg = `
+          <rect x="${cx - rA - 9}" y="${pipeTop - 26}" width="${(rA + 9) * 2}" height="26" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+          <line x1="${cx - rA - 9}" y1="${pipeTop - 18}" x2="${cx + rA + 9}" y2="${pipeTop - 18}" stroke="#64748b" stroke-width="1.4"/>
+          <line x1="${cx - rA - 9}" y1="${pipeTop - 10}" x2="${cx + rA + 9}" y2="${pipeTop - 10}" stroke="#64748b" stroke-width="1.4"/>`;
+      } else {
+        mountSvg = `
+          <rect x="${cx - rA - 12}" y="${pipeTop - 20}" width="${(rA + 12) * 2}" height="20" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/>
+          <polygon points="${cx - rA - 12},${pipeTop} ${cx - rA},${pipeTop + 12} ${cx - rA},${pipeTop}" fill="#64748b"/>
+          <polygon points="${cx + rA + 12},${pipeTop} ${cx + rA},${pipeTop + 12} ${cx + rA},${pipeTop}" fill="#64748b"/>`;
+      }
+
+      const statusColor = res.rSim <= res.rMaxSim ? '#059669' : (res.rSim <= 0.8 ? '#d97706' : '#dc2626');
+      const flowSpeed = Math.max(0.35, Math.min(1.6, 1.1 / Math.max(0.3, inp.simPct / 100))).toFixed(2);
+
+      // Horizontal flow lines moving LEFT -> RIGHT across the vertical thermowell
+      const flowLines = [pipeTop + 34, pipeTop + 82, pipeTop + 130].map(y =>
+        `<line x1="26" y1="${y}" x2="604" y2="${y}" stroke="#3b82f6" stroke-width="1.8" class="anim-flow" style="animation-duration:${flowSpeed}s;" opacity="0.65"/>`
+      ).join('');
+
+      // Vortex shedding wake trailing DOWNSTREAM (to the RIGHT of vertical thermowell)
+      const vMidY = (pipeTop + tipY) / 2;
+      const vortexSvg = `
+        <circle cx="${cx + rB + 32}" cy="${vMidY - 18}" r="7" fill="none" stroke="${statusColor}" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <circle cx="${cx + rB + 74}" cy="${vMidY + 14}" r="9.5" fill="none" stroke="${statusColor}" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <circle cx="${cx + rB + 122}" cy="${vMidY - 14}" r="11" fill="none" stroke="${statusColor}" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.8"/>
+        <circle cx="${cx + rB + 174}" cy="${vMidY + 10}" r="12.5" fill="none" stroke="${statusColor}" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.55"/>
+        <text x="${cx + rB + 110}" y="${Math.min(pipeBot - 16, vMidY + 42)}" text-anchor="middle" font-size="9.5" fill="${statusColor}" font-weight="700">Vortex Wake f_s: ${fmt(res.fsSim, 1)} Hz</text>
+      `;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="flowArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+        </defs>
+
+        <!-- Horizontal Pipe Interior -->
+        <rect x="20" y="${pipeTop}" width="600" height="${pipeBot - pipeTop}" fill="rgba(59,130,246,0.06)"/>
+        <!-- Recommended Insertion Band (1/3 ~ 2/3 Pipe ID) & 1/2 ID Gas Line -->
+        <rect x="20" y="${pipeTop + pipeH / 3}" width="600" height="${pipeH / 3}" fill="rgba(16,185,129,0.09)"/>
+        <line x1="20" y1="${pipeTop + pipeH / 3}" x2="600" y2="${pipeTop + pipeH / 3}" stroke="#10b981" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
+        <line x1="20" y1="${pipeTop + pipeH / 2}" x2="600" y2="${pipeTop + pipeH / 2}" stroke="#059669" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.5"/>
+        <line x1="20" y1="${pipeTop + (pipeH * 2) / 3}" x2="600" y2="${pipeTop + (pipeH * 2) / 3}" stroke="#10b981" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
+        <text x="586" y="${pipeTop + pipeH / 3 - 4}" text-anchor="end" font-size="8.2" fill="#047857" font-weight="600">권장 1/3 ~ 2/3 ID</text>
+        <line x1="20" y1="${pipeTop}" x2="${cx - rA - 10}" y2="${pipeTop}" stroke="#334155" stroke-width="3.5"/>
+        <line x1="${cx + rA + 10}" y1="${pipeTop}" x2="620" y2="${pipeTop}" stroke="#334155" stroke-width="3.5"/>
+        <line x1="20" y1="${pipeBot}" x2="620" y2="${pipeBot}" stroke="#334155" stroke-width="3.5"/>
+
+        <!-- Animated Left -> Right Flow -->
+        ${flowLines}
+        <line x1="38" y1="${pipeTop + 20}" x2="132" y2="${pipeTop + 20}" stroke="#2563eb" stroke-width="2" marker-end="url(#flowArr)"/>
+        <text x="38" y="${pipeTop + 14}" font-size="9.5" fill="#1d4ed8" font-weight="700">FLOW U = ${fmt(res.uSim, 2)} m/s (${inp.phase === 'gas' ? 'Gas/Steam' : 'Liquid'})</text>
+
+        <!-- Mounting Connection at Top -->
+        ${mountSvg}
+
+        <!-- Vertical Thermowell Body (turns RED if U > Pipe ID!) -->
+        <path d="${outerPath}" fill="${isExceedPipe ? 'rgba(220,38,38,0.22)' : '#cbd5e1'}" stroke="${isExceedPipe ? '#dc2626' : '#1e293b'}" stroke-width="${isExceedPipe ? '2.6' : '2.2'}"/>
+        ${isExceedPipe ? `<rect x="${cx - 115}" y="${pipeBot + 6}" width="230" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+        <text x="${cx}" y="${pipeBot + 21}" text-anchor="middle" font-size="9.5" fill="#b91c1c" font-weight="700">⚠ U (${fmtDimFromM(inp.U_m)}) &gt; Pipe ID (${fmtDimFromM(inp.pipeId_m)}) 관통 위험!</text>` : ''}
+
+        <!-- Inner Bore Cavity -->
+        <rect x="${cx - rD}" y="${pipeTop - 36}" width="${rD * 2}" height="${lenPx + 36 - tipWall}" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+
+        <!-- Centerline -->
+        <line x1="${cx}" y1="${pipeTop - 42}" x2="${cx}" y2="${tipY + 12}" stroke="#64748b" stroke-width="0.9" stroke-dasharray="7 3 2 3"/>
+
+        <!-- Vortex Wake Trailing Right -->
+        ${vortexSvg}
+
+        <!-- Dimension Callout: U (Insertion Length) on Left of TW -->
+        <line x1="${cx - rA - 28}" y1="${pipeTop}" x2="${cx - rA - 28}" y2="${tipY}" stroke="#334155" stroke-width="1.3"/>
+        <line x1="${cx - rA - 34}" y1="${pipeTop}" x2="${cx - rA - 22}" y2="${pipeTop}" stroke="#334155" stroke-width="1.3"/>
+        <line x1="${cx - rA - 34}" y1="${tipY}" x2="${cx - rA - 22}" y2="${tipY}" stroke="#334155" stroke-width="1.3"/>
+        <text x="${cx - rA - 38}" y="${(pipeTop + tipY) / 2 + 3}" text-anchor="end" font-size="9.5" fill="#1e293b" font-weight="700">U = ${fmtDimFromM(inp.U_m)}</text>
+
+        <!-- Root OD (A), Tip OD (B), Bore ID (d) -->
+        <text x="${cx + rA + 10}" y="${pipeTop + 18}" font-size="9.2" fill="#334155" font-weight="600">A: ${fmtDimFromM(inp.A_m)}</text>
+        <!-- Pipe ID Dimension on Right -->
+        <line x1="600" y1="${pipeTop}" x2="600" y2="${pipeBot}" stroke="#475569" stroke-width="1.2"/>
+        <line x1="594" y1="${pipeTop}" x2="606" y2="${pipeTop}" stroke="#475569" stroke-width="1.2"/>
+        <line x1="594" y1="${pipeBot}" x2="606" y2="${pipeBot}" stroke="#475569" stroke-width="1.2"/>
+        <text x="590" y="${(pipeTop + pipeBot) / 2 + 3}" text-anchor="end" font-size="9" fill="#475569" font-weight="700">ID ${fmt(inp.pipeIdVal, 1)} ${inp.pipeIdUnit}</text>
+        <text x="${cx}" y="${isExceedPipe ? 264 : pipeBot + 16}" text-anchor="middle" font-size="9.2" fill="#334155" font-weight="600">Tip B: ${fmtDimFromM(inp.B_m)} · d: ${fmtDimFromM(inp.d_m)} (${(inp.U_m / inp.pipeId_m * 100).toFixed(0)}% 삽입)</text>
+
+        <!-- Status Summary Top Right -->
+        <text x="614" y="34" text-anchor="end" font-size="10.5" fill="${statusColor}" font-weight="700">f_n: ${fmt(res.fn, 1)} Hz | f_s: ${fmt(res.fsSim, 1)} Hz | r: ${fmt(res.rSim, 3)} (${res.rSim <= res.rMaxSim ? 'PASS' : res.rSim <= 0.8 ? 'REVIEW' : 'FAIL'})</text>
+        <text x="614" y="50" text-anchor="end" font-size="9" fill="#64748b">r_max: ${res.rMaxSim} · N_SC: ${fmt(res.Nsc, 2)} · Re: ${Math.round(res.ReSim).toLocaleString()}</text>
+      `;
+    }
+
+    // =========================================================================
+    // 4. CHART (STATIC CURVES + MOVING VELOCITY DOT)
+    // =========================================================================
+    const twActiveDotPlugin = {
+      id: 'twActiveDot',
+      afterDatasetsDraw(chart) {
+        const meta = chart.getDatasetMeta(3);
+        if (!meta || !meta.data || !meta.data[0] || !chart.$ptInfo) return;
+        const pt = meta.data[0];
+        const info = chart.$ptInfo;
+        const { ctx, chartArea } = chart;
+        const l1 = `U = ${info.uText} m/s`;
+        const l2 = `f_s ${info.fsText} Hz (r=${info.rText})`;
+
+        ctx.save();
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        const w = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) + 12;
+        const h = 32;
+        let bx = pt.x + 10;
+        if (bx + w > chartArea.right) bx = pt.x - w - 10;
+        let by = Math.max(chartArea.top + 2, Math.min(chartArea.bottom - h - 2, pt.y - h / 2));
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        ctx.beginPath();
+        ctx.roundRect(bx, by, w, h, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(l1, bx + 6, by + 5);
+        ctx.fillStyle = info.ok ? '#34d399' : (info.warn ? '#fbbf24' : '#f87171');
+        ctx.fillText(l2, bx + 6, by + 18);
+        ctx.restore();
+      }
+    };
+
+    function updateChart(inp, res) {
+      const uMaxPlot = Math.max(inp.vOp * 2, res.uMax * 1.15, 1);
+      const pts = [];
+      const steps = 20;
+      for (let i = 0; i <= steps; i++) {
+        const u = (uMaxPlot * i) / steps;
+        const re = (inp.rhoF * u * res.D_shed) / inp.muPaS;
+        const st = getStrouhal(re);
+        pts.push({ x: u, y: (st * u) / res.D_shed });
+      }
+      const line08 = [{ x: 0, y: res.fn * 0.8 }, { x: uMaxPlot, y: res.fn * 0.8 }];
+      const line04 = [{ x: 0, y: res.fn * 0.4 }, { x: uMaxPlot, y: res.fn * 0.4 }];
+      const curPt = [{ x: res.uSim, y: res.fsSim }];
+      const info = {
+        uText: fmt(res.uSim, 2),
+        fsText: fmt(res.fsSim, 1),
+        rText: fmt(res.rSim, 3),
+        ok: res.rSim <= res.rMaxSim,
+        warn: res.rSim > res.rMaxSim && res.rSim <= 0.8
+      };
+
+      if (state.chart) {
+        state.chart.data.datasets[0].data = pts;
+        state.chart.data.datasets[1].data = line08;
+        state.chart.data.datasets[2].data = line04;
+        state.chart.data.datasets[3].data = curPt;
+        state.chart.data.datasets[3].pointBackgroundColor = info.ok ? '#059669' : (res.rSim <= 0.8 ? '#d97706' : '#dc2626');
+        state.chart.options.scales.x.max = Number(uMaxPlot.toFixed(2));
+        state.chart.$ptInfo = info;
+        state.chart.update('none');
+        return;
+      }
+
+      const ctx = document.getElementById('twChart').getContext('2d');
+      state.chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          datasets: [
+            { label: 'f_s (Vortex Shedding)', data: pts, borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.08)', fill: true, pointRadius: 0, borderWidth: 2 },
+            { label: '0.8 · f_n (Cross-Flow 한계)', data: line08, borderColor: '#dc2626', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5 },
+            { label: '0.4 · f_n (In-Line 한계)', data: line04, borderColor: '#d97706', borderDash: [4, 3], pointRadius: 0, borderWidth: 1.5 },
+            { label: '현재 시뮬레이션 유속', data: curPt, showLine: false, pointRadius: 7, pointBackgroundColor: info.ok ? '#059669' : '#dc2626', pointBorderColor: '#fff', pointBorderWidth: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: { legend: { display: true, labels: { boxWidth: 12, font: { size: 10.5 } } } },
+          scales: {
+            x: { type: 'linear', min: 0, max: Number(uMaxPlot.toFixed(2)), title: { display: true, text: 'Velocity (m/s)', font: { size: 11 } } },
+            y: { beginAtZero: true, title: { display: true, text: 'Frequency (Hz)', font: { size: 11 } } }
+          }
+        },
+        plugins: [twActiveDotPlugin]
+      });
+      state.chart.$ptInfo = info;
+      state.chart.update('none');
+    }
+
+    // =========================================================================
+    // 5. MAIN CALCULATION & UI UPDATE
+    // =========================================================================
+    function runCalculation() {
+      const inp = getInputs();
+      const res = calculateTw(inp);
+      state.lastCalc = { inp, res };
+
+      const isSimMode = Math.abs(inp.simPct - 100) > 0.1;
+      const okSim = res.rSim <= res.rMaxSim;
+      const badge = document.getElementById('statusBadge');
+      if (res.rSim <= res.rMaxSim) {
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
+        badge.textContent = `PASS (r ≤ ${res.rMaxSim})`;
+      } else if (res.rSim <= 0.8) {
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full border bg-amber-50 text-amber-800 border-amber-200';
+        badge.textContent = `REVIEW · In-Line 영역 (0.4 < r ≤ 0.8)`;
+      } else {
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-50 text-rose-700 border-rose-200';
+        badge.textContent = `FAIL · 공진 위험 (r > 0.8)`;
+      }
+
+      document.getElementById('kpiFsVal').textContent = `${fmt(res.fsSim, 1)} Hz`;
+      document.getElementById('kpiFsSub').textContent = `St = ${res.StSim.toFixed(2)} · Tip B ${(res.D_shed * 1000).toFixed(1)} mm${isSimMode ? ` (정격 ${fmt(res.fs, 1)} Hz)` : ''}`;
+      document.getElementById('kpiFnVal').textContent = `${fmt(res.fn, 1)} Hz`;
+      document.getElementById('kpiFnSub').textContent = `진공 ${fmt(res.fn_vac, 1)} Hz · E(T) ${fmt(res.E_Pa / 1e9, 1)} GPa`;
+      document.getElementById('kpiRatioVal').textContent = fmt(res.rSim, 3);
+      document.getElementById('kpiRatioVal').className = `text-xl font-bold mono mt-0.5 ${okSim ? 'text-emerald-700' : res.rSim <= 0.8 ? 'text-amber-700' : 'text-rose-700'}`;
+      document.getElementById('kpiRatioSub').textContent = `허용 r_max: ${res.rMaxSim}${isSimMode ? ` (정격 r=${fmt(res.r, 3)})` : ''}`;
+      document.getElementById('kpiUmaxVal').textContent = `${fmt(res.uMax, 2)} m/s`;
+      document.getElementById('kpiUmaxSub').textContent = `운전 대비 ${(res.uMax / inp.vOp * 100).toFixed(0)}%`;
+      document.getElementById('kpiReVal').textContent = Math.round(res.ReSim).toLocaleString('en-US');
+      document.getElementById('kpiReSub').textContent = res.ReSim < 2e5 ? 'Subcritical' : res.ReSim < 1e6 ? 'Critical' : 'Supercritical';
+      document.getElementById('kpiNscVal').textContent = fmt(res.Nsc, 2);
+      document.getElementById('kpiNscSub').textContent = res.isLowDensityGasSim ? 'r_max = 0.8 적용' : 'r_max = 0.4 보수 기준';
+
+      document.getElementById('velSliderLabel').textContent = `${inp.simPct}% (${fmt(res.uSim, 2)} m/s)`;
+      document.getElementById('profileBadge').textContent = `${state.shank.toUpperCase()} · ${state.mount.toUpperCase()}`;
+      document.getElementById('sketchSubtitle').textContent = `${MATERIALS[inp.matKey].name} | U=${fmtDimFromM(inp.U_m)}`;
+      document.getElementById('matMeta').textContent = `${MATERIALS[inp.matKey].note} · 운전온도(${fmt(inp.tC, 0)}°C) E = ${fmt(res.E_Pa / 1e9, 1)} GPa`;
+
+      // Validation Checks (aligned with current simulated velocity)
+      const checks = [];
+      const uLabel = isSimMode ? `시뮬레이션 유속(${inp.simPct}%, ${fmt(res.uSim, 2)} m/s)` : `정상 운전 유속(${fmt(res.uSim, 2)} m/s)`;
+      if (okSim) {
+        checks.push({ lv: 'ok', msg: `${uLabel}에서 진동수 비 r = ${fmt(res.rSim, 3)} ≤ ${res.rMaxSim} 조건을 만족합니다.` });
+      } else if (res.rSim <= 0.8) {
+        checks.push({ lv: 'warn', msg: `${uLabel}: Cross-Flow 한계(0.8) 미만이나 In-Line 공진 영역(0.4 ~ 0.8)에 해당합니다 (r = ${fmt(res.rSim, 3)}).` });
+      } else {
+        checks.push({ lv: 'err', msg: `${uLabel}: 진동수 비 r = ${fmt(res.rSim, 3)}가 0.8을 초과했습니다. 삽입길이(U) 축소·루트 외경(A) 확대·Tapered 형상 변경이 필요합니다.` });
+      }
+      const wallTip_mm = ((inp.B_m - inp.d_m) / 2) * 1000;
+      const tipThick_mm = inp.tTip_m * 1000;
+      const baRatio = inp.B_m / inp.A_m;
+      const ubRatio = inp.U_m / inp.B_m;
+      if (tipThick_mm < 3.0) {
+        checks.push({ lv: 'err', msg: `PTC 19.3 TW-2016 Ch.4-1: 팁 두께(${tipThick_mm.toFixed(2)} mm)가 최소 기준(3.0 mm) 미만입니다.` });
+      }
+      if (wallTip_mm < 3.0) {
+        checks.push({ lv: 'err', msg: `PTC 19.3 TW-2016 Ch.4-1: 팁 부위 벽 두께(${wallTip_mm.toFixed(2)} mm)가 최소 기준(3.0 mm) 미만입니다.` });
+      }
+      if (state.shank === 'tapered' && (baRatio < 0.58 || baRatio >= 1.0)) {
+        checks.push({ lv: 'warn', msg: `PTC 19.3 TW-2016 Table 4-1-1: Tapered 형상의 B/A 비율(${baRatio.toFixed(2)})이 권장 범위(0.58 ≤ B/A < 1.0)를 벗어났습니다.` });
+      }
+      const immPct = (inp.U_m / inp.pipeId_m) * 100;
+      const uMm = inp.U_m * 1000;
+      if (inp.U_m > inp.pipeId_m + 1e-6) {
+        checks.push({ lv: 'err', msg: `써모웰 삽입 길이 U(${fmtDimFromM(inp.U_m)})가 배관 내경 Pipe ID(${fmt(inp.pipeIdVal, 1)} ${inp.pipeIdUnit})보다 깁니다!` });
+      } else if (uMm < 50) {
+        checks.push({ lv: 'warn', msg: `API RP 551 권장: 수직 설치 시 최소 삽입 깊이(50 mm) 미만입니다 (현재 ${uMm.toFixed(1)} mm).` });
+      } else if (immPct < 33.3 || immPct > 66.7) {
+        const recTxt = inp.phase === 'gas' ? '기체 권장 1/2 ID(50%) · 일반 1/3~2/3 ID' : '액체 권장 1/3~2/3 ID (33%~67%)';
+        checks.push({ lv: 'warn', msg: `삽입 깊이 비율(${immPct.toFixed(0)}%)이 권장 범위를 벗어났습니다 (${recTxt}).` });
+      } else {
+        checks.push({ lv: 'ok', msg: `삽입 깊이(${uMm.toFixed(0)} mm, ID의 ${immPct.toFixed(0)}%)가 권장 범위(1/3~2/3 ID) 및 API RP 551(≥ 50 mm)을 만족합니다.` });
+      }
+      if (ubRatio < 2.5 || ubRatio > 24) {
+        checks.push({ lv: 'warn', msg: `세장비 U/B(${ubRatio.toFixed(1)})가 보 이론 표준 범위(2.5 ~ 24)를 벗어났습니다.` });
+      }
+      // Flag if Max operating condition fails even when Normal/Sim passes
+      const reMaxOp = (inp.rhoF * inp.vMax * res.D_shed) / inp.muPaS;
+      const fsMaxOp = (getStrouhal(reMaxOp) * inp.vMax) / res.D_shed;
+      const rMaxOp = fsMaxOp / res.fn;
+      const rLimitMaxOp = (inp.phase === 'gas' && res.Nsc > 2.5 && reMaxOp < 1e5) ? 0.8 : 0.4;
+      if (rMaxOp > rLimitMaxOp) {
+        checks.push({ lv: 'warn', msg: `Max 운전 조건(${fmt(inp.vMax, 2)} m/s)에서 진동수 비 r = ${fmt(rMaxOp, 3)}가 허용치(${rLimitMaxOp})를 초과합니다.` });
+      }
+
+      document.getElementById('validationBox').innerHTML = checks.map(c => {
+        const cls = c.lv === 'ok' ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : c.lv === 'warn' ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-rose-50 text-rose-800 border-rose-200';
+        return `<div class="text-xs px-3 py-1.5 rounded-lg border ${cls} flex items-center gap-2"><span class="font-bold">${c.lv === 'ok' ? '✓' : '!'}</span><span>${c.msg}</span></div>`;
+      }).join('');
+
+      // Multi-case table
+      const cases = [
+        { label: 'Min', u: inp.vMin },
+        { label: 'Normal', u: inp.vOp },
+        { label: 'Max (Governing)', u: inp.vMax },
+        { label: 'Max Allow (r_max)', u: res.uMax }
+      ];
+      document.getElementById('caseTableBody').innerHTML = cases.map(c => {
+        const re = (inp.rhoF * c.u * res.D_shed) / inp.muPaS;
+        const fs = (getStrouhal(re) * c.u) / res.D_shed;
+        const r = fs / res.fn;
+        const rMaxC = (inp.phase === 'gas' && res.Nsc > 2.5 && re < 1e5) ? 0.8 : 0.4;
+        const stTxt = r <= rMaxC + 1e-4 ? '<span class="text-emerald-700 font-bold">PASS</span>' : r <= 0.8 ? '<span class="text-amber-700 font-bold">REVIEW</span>' : '<span class="text-rose-700 font-bold">FAIL</span>';
+        return `<tr>
+          <td class="py-1.5 pr-2 font-sans font-medium text-slate-700">${c.label}</td>
+          <td class="py-1.5 px-2 text-right">${fmt(c.u, 2)}</td>
+          <td class="py-1.5 px-2 text-right">${fmt(fs, 1)}</td>
+          <td class="py-1.5 px-2 text-right">${fmt(r, 3)}</td>
+          <td class="py-1.5 pl-2 text-right">${stTxt}</td>
+        </tr>`;
+      }).join('');
+
+      if (state.velMode === 'flow') {
+        const refNote = (inp.flowUnit === 'Sm3/h' || inp.flowUnit === 'Nm3/h' || inp.flowUnit === 'SCFM') ? ' · P-T 보정' : '';
+        document.getElementById('calcVelSummary').textContent = `계산 유속: Min ${fmt(inp.vMin, 2)} / Nor ${fmt(inp.vOp, 2)} / Max ${fmt(inp.vMax, 2)} m/s${refNote}`;
+      }
+      renderSketch(inp, res);
+      updateChart(inp, res);
+    }
+
+    // =========================================================================
+    // 6. A4 DATASHEET BUILDER
+    // =========================================================================
+    function buildDatasheet() {
+      if (!state.lastCalc) return;
+      const { inp, res } = state.lastCalc;
+      // Render SVG clone strictly at rated/input/calculated operating velocity (100% U_op), ignoring simulation slider
+      const resRated = {
+        ...res,
+        uSim: inp.vOp,
+        ReSim: res.Re,
+        StSim: res.St,
+        fsSim: res.fs,
+        rSim: res.r,
+        isLowDensityGasSim: res.isLowDensityGas,
+        rMaxSim: res.rMax
+      };
+      const inpRated = { ...inp, simPct: 100 };
+      renderSketch(inpRated, resRated);
+      const ratedSvgHtml = document.getElementById('twSketchSvg').outerHTML;
+      renderSketch(inp, res); // Restore live interactive sketch immediately
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const tagNo = document.getElementById('dsTagNo').value || '-';
+      const service = document.getElementById('dsService').value || '-';
+      const fluidName = document.getElementById('dsFluid').value || '-';
+      const jobSpec = document.getElementById('dsJobSpec').value || '-';
+      const customNotes = document.getElementById('dsNotes').value.trim();
+      const noteLine = customNotes || `1. Wake Frequency Check (ASME PTC 19.3 TW Screening): ${res.r <= res.rMax ? 'PASS' : 'REVIEW/FAIL'} (r = ${fmt(res.r, 3)}, limit = ${res.rMax}, U_max = ${fmt(res.uMax, 2)} m/s)`;
+      const svgClone = ratedSvgHtml.replace('class="w-full h-auto max-h-[290px]"', 'style="width:100%; height:auto; min-height:95mm; max-height:118mm; display:block; margin:0 auto;"');
+
+      document.getElementById('datasheetSheet').innerHTML = `
+        <div class="text-right text-[10px] text-slate-500 mb-1">Wake Frequency Calculation (ASME PTC 19.3 TW)</div>
+        <table class="a4-table border border-slate-800">
+          <colgroup>
+            <col style="width: 18%;">
+            <col style="width: 32%;">
+            <col style="width: 17%;">
+            <col style="width: 17%;">
+            <col style="width: 16%;">
+          </colgroup>
+          <tr>
+            <td colspan="2" class="border border-slate-800 p-2.5 align-top">
+              <div class="text-[11px] text-slate-600">Data sheet for</div>
+              <div class="text-base font-bold tracking-wide mt-1">THERMOWELL (WAKE FREQUENCY)</div>
+            </td>
+            <td class="border border-slate-800 p-2 align-top text-center">
+              <div class="grid grid-cols-3 border-b border-slate-400 pb-0.5 font-semibold text-[9.5px]"><span>NO</span><span>BY</span><span>DATE</span></div>
+              <div class="grid grid-cols-3 pt-1 mono text-[9.5px]"><span>0</span><span>SJL</span><span>${todayStr}</span></div>
+            </td>
+            <td colspan="2" class="border border-slate-800 p-2 align-top text-[10px] space-y-0.5">
+              <div><span class="font-semibold">JOB / SPEC:</span> ${jobSpec}</div>
+              <div><span class="font-semibold">DATE:</span> ${todayStr}</div>
+              <div><span class="font-semibold">BY:</span> Sangju Lee</div>
+            </td>
+          </tr>
+          <tr class="bg-slate-50">
+            <td colspan="2" class="border border-slate-800 p-2 space-y-0.5">
+              <div><span class="inline-block w-24 font-semibold">Tag. No. :</span> <span class="mono font-bold">${tagNo}</span></div>
+              <div><span class="inline-block w-24 font-semibold">Service :</span> ${service}</div>
+            </td>
+            <td colspan="3" class="border border-slate-800 p-2 space-y-0.5">
+              <div><span class="inline-block w-28 font-semibold">Profile / Mount :</span> ${state.shank.toUpperCase()} / ${state.mount.toUpperCase()}</div>
+              <div><span class="inline-block w-28 font-semibold">Process Fluid :</span> ${fluidName}</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-slate-800 p-2 font-bold bg-slate-100 align-top">DIMENSIONS</td>
+            <td colspan="4" class="border border-slate-800 p-2">
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+                <div><span class="inline-block w-36 text-slate-600">Insertion Length (U) :</span> <span class="mono font-semibold">${fmtDimFromM(inp.U_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Material :</span> ${MATERIALS[inp.matKey].name}</div>
+                <div><span class="inline-block w-36 text-slate-600">Root OD (A) :</span> <span class="mono">${fmtDimFromM(inp.A_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Tip OD (B) :</span> <span class="mono">${fmtDimFromM(inp.B_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Bore ID (d) :</span> <span class="mono">${fmtDimFromM(inp.d_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Tip Thickness :</span> <span class="mono">${fmtDimFromM(inp.tTip_m)}</span></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-slate-800 p-2 font-bold bg-slate-100 align-top">PROCESS &amp; RESULT</td>
+            <td colspan="4" class="border border-slate-800 p-2">
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+                <div><span class="inline-block w-36 text-slate-600">Vel (Min/Nor/Max) :</span> <span class="mono">${fmt(inp.vMin, 2)} / ${fmt(inp.vOp, 2)} / ${fmt(inp.vMax, 2)} m/s</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Pipe ID / Flow :</span> <span class="mono">${fmt(inp.pipeIdVal, 1)} ${inp.pipeIdUnit}${state.velMode === 'flow' ? ` · ${fmt(inp.flowMinRaw,0)}/${fmt(inp.flowRaw,0)}/${fmt(inp.flowMaxRaw,0)} ${inp.flowUnit}` : ' (Direct Vel)'}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Fluid Density :</span> <span class="mono">${fmt(inp.rhoF, 2)} kg/m³</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Operating Temp / P :</span> <span class="mono">${fmt(inp.tC, 1)} °C / ${fmt(inp.pRaw, 2)} ${P_UNITS[inp.pUnit].label}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Reynolds / Strouhal :</span> <span class="mono">${Math.round(res.Re).toLocaleString()} / ${res.St.toFixed(2)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Wake Freq (f_s) :</span> <span class="mono font-bold">${fmt(res.fs, 2)} Hz</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Natural Freq (f_n) :</span> <span class="mono font-bold">${fmt(res.fn, 2)} Hz</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Freq Ratio (f_s/f_n) :</span> <span class="mono font-bold">${fmt(res.r, 3)} (limit ${res.rMax})</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Max Allow Velocity :</span> <span class="mono font-bold">${fmt(res.uMax, 2)} m/s</span></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-slate-800 p-2 font-bold bg-slate-100 align-top">TW SKETCH</td>
+            <td colspan="4" class="border border-slate-800 p-3 text-center align-middle" style="height: 112mm;">
+              ${svgClone}
+            </td>
+          </tr>
+          <tr style="height: 100%;">
+            <td colspan="5" class="border border-slate-800 p-2.5 align-top">
+              <div class="h-full flex flex-col justify-between min-h-[24mm]">
+                <div>
+                  <div class="font-bold mb-1">Notes</div>
+                  <div class="mono text-[10px] text-slate-800">${noteLine}</div>
+                </div>
+                <div class="pt-3 mt-3 border-t border-slate-200 flex justify-between items-end text-[9.5px] text-slate-600">
+                  <span class="font-semibold text-slate-800">Produced by Sangju Lee (toomang1@naver.com)</span>
+                  <span>PRINTED: ${todayStr}</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // 7. EVENT BINDINGS & INIT
+    // =========================================================================
+    function setShank(s) {
+      state.shank = s;
+      document.querySelectorAll('.shank-btn').forEach(btn => {
+        btn.className = btn.dataset.shank === s
+          ? 'shank-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'shank-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      });
+      document.getElementById('shankDesc').textContent = SHANK_DESCS[s];
+      document.getElementById('diaB').disabled = (s === 'straight');
+      if (s === 'straight') {
+        document.getElementById('diaB').value = document.getElementById('diaA').value;
+      }
+      runCalculation();
+    }
+
+    function setMount(m) {
+      state.mount = m;
+      document.querySelectorAll('.mount-btn').forEach(btn => {
+        btn.className = btn.dataset.mount === m
+          ? 'mount-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'mount-btn py-2 px-2 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      });
+      runCalculation();
+    }
+
+    document.querySelectorAll('.shank-btn').forEach(b => b.addEventListener('click', () => setShank(b.dataset.shank)));
+    document.querySelectorAll('.mount-btn').forEach(b => b.addEventListener('click', () => setMount(b.dataset.mount)));
+
+    function setVelMode(mode) {
+      state.velMode = mode;
+      const dBtn = document.getElementById('velModeDirectBtn');
+      const fBtn = document.getElementById('velModeFlowBtn');
+      if (mode === 'direct') {
+        dBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white text-indigo-700 shadow-sm';
+        fBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900';
+      } else {
+        fBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white text-indigo-700 shadow-sm';
+        dBtn.className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-slate-900';
+      }
+      document.getElementById('velDirectWrap').classList.toggle('hidden', mode !== 'direct');
+      document.getElementById('velFlowWrap').classList.toggle('hidden', mode !== 'flow');
+      runCalculation();
+    }
+    document.getElementById('velModeDirectBtn').addEventListener('click', () => setVelMode('direct'));
+    document.getElementById('velModeFlowBtn').addEventListener('click', () => setVelMode('flow'));
+
+    document.getElementById('matSelect').addEventListener('change', (e) => {
+      const m = MATERIALS[e.target.value];
+      if (m && e.target.value !== 'custom') {
+        document.getElementById('matRho').value = m.rho;
+        document.getElementById('matE').value = m.E20;
+      }
+      runCalculation();
+    });
+
+    document.getElementById('tUnit').addEventListener('change', (e) => {
+      const next = e.target.value;
+      const el = document.getElementById('tOpVal');
+      const c = tempToC(parseFloat(el.value) || 0, state.prevTUnit);
+      el.value = Number(cToTemp(c, next).toFixed(2));
+      state.prevTUnit = next;
+      runCalculation();
+    });
+
+    document.getElementById('diaA').addEventListener('input', () => {
+      if (state.shank === 'straight') document.getElementById('diaB').value = document.getElementById('diaA').value;
+      runCalculation();
+    });
+
+    document.getElementById('presetSelect').addEventListener('change', (e) => {
+      const p = PRESETS[e.target.value];
+      if (!p) return;
+      document.getElementById('dimUnit').value = 'mm';
+      document.getElementById('lenU').value = p.U;
+      document.getElementById('diaA').value = p.A;
+      document.getElementById('diaB').value = p.B;
+      document.getElementById('diaD').value = p.d;
+      document.getElementById('tTip').value = p.tTip;
+      document.getElementById('matSelect').value = p.mat;
+      document.getElementById('matRho').value = MATERIALS[p.mat].rho;
+      document.getElementById('matE').value = MATERIALS[p.mat].E20;
+      document.getElementById('phaseSelect').value = p.phase;
+      document.getElementById('velUnit').value = 'm/s';
+      document.getElementById('velMin').value = Number((p.vel * 0.5).toFixed(2));
+      document.getElementById('velVal').value = p.vel;
+      document.getElementById('velMax').value = Number((p.vel * 1.25).toFixed(2));
+      const pidMap = { steam_tapered: 300, water_tapered: 300, gas_straight: 250, inconel_ht: 350 };
+      const pidMm = pidMap[e.target.value] || 300;
+      document.getElementById('pipeIdUnit').value = 'mm';
+      document.getElementById('pipeIdVal').value = pidMm;
+      const qNor = p.vel * (Math.PI / 4) * Math.pow(pidMm / 1000, 2) * 3600;
+      document.getElementById('flowUnit').value = 'm3/h';
+      document.getElementById('flowMin').value = Number((qNor * 0.5).toFixed(1));
+      document.getElementById('flowVal').value = Number(qNor.toFixed(1));
+      document.getElementById('flowMax').value = Number((qNor * 1.25).toFixed(1));
+      document.getElementById('rhoFUnit').value = 'kg/m3';
+      document.getElementById('muUnit').value = 'mPas';
+      document.getElementById('rhoFluid').value = p.rhoF;
+      document.getElementById('muFluid').value = p.mu;
+      document.getElementById('tUnit').value = 'C';
+      state.prevTUnit = 'C';
+      document.getElementById('tOpVal').value = p.tC;
+      document.getElementById('pOpUnit').value = 'bar_g';
+      document.getElementById('pOpVal').value = p.pBarG;
+      document.getElementById('dsTagNo').value = p.tag;
+      document.getElementById('dsService').value = p.svc;
+      document.getElementById('dsFluid').value = p.fluid;
+      document.getElementById('velSlider').value = 100;
+      setShank(p.shank);
+      setMount(p.mount);
+    });
+
+    ['dimUnit', 'lenU', 'diaB', 'diaD', 'tTip', 'matRho', 'matE', 'phaseSelect', 'velMin', 'velVal', 'velMax', 'velUnit', 'pipeIdVal', 'pipeIdUnit', 'flowMin', 'flowVal', 'flowMax', 'flowUnit', 'rhoFluid', 'rhoFUnit', 'muFluid', 'muUnit', 'tOpVal', 'pOpVal', 'pOpUnit', 'velSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runCalculation);
+      document.getElementById(id).addEventListener('change', runCalculation);
+    });
+
+    document.getElementById('toggleDsBtn').addEventListener('click', () => {
+      document.getElementById('dsFieldsBody').classList.toggle('hidden');
+    });
+    function fitDatasheetToScreen() {
+      const modal = document.getElementById('datasheetModal');
+      if (modal.classList.contains('hidden')) return;
+      const sheet = document.getElementById('datasheetSheet');
+      const wrap = document.getElementById('datasheetScaleWrap');
+      // 210mm in CSS px at 96dpi is ~793.7px
+      sheet.style.transform = 'none';
+      const naturalW = sheet.offsetWidth || 794;
+      const naturalH = sheet.offsetHeight || 1123;
+      const availW = Math.max(280, window.innerWidth - 32);
+      const scale = Math.min(1, availW / naturalW);
+      sheet.style.transform = `scale(${scale.toFixed(4)})`;
+      wrap.style.height = `${Math.ceil(naturalH * scale)}px`;
+    }
+    window.addEventListener('resize', fitDatasheetToScreen);
+
+    document.getElementById('extractionBtn').addEventListener('click', () => {
+      buildDatasheet();
+      document.getElementById('datasheetModal').classList.remove('hidden');
+      requestAnimationFrame(fitDatasheetToScreen);
+    });
+    document.getElementById('closeDsModalBtn').addEventListener('click', () => {
+      document.getElementById('datasheetModal').classList.add('hidden');
+    });
+    document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+
+    // Init
+    setShank('tapered');
+    setMount('flanged');
+  </script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

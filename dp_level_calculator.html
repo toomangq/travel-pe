@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP Level Sketch &amp; Calibration Calculator (Wet/Dry Leg &amp; Diaphragm Seal) · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Sangju</title>
+  <meta name="description" content="차압식 레벨 Wet/Dry Leg·Diaphragm Seal 스케치와 LRV/URV 교정 계산 — TRAVEL P.E. (트래블기술사) 2. 계측제어 Engineering Tool | produced by Sangju" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="shared-theme.css" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+    @page { size: A4 portrait; margin: 10mm; }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 10mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .a4-table {
+      width: 100%;
+      flex: 1;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+    .anim-flow {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.2s linear infinite;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #datasheetModal, #datasheetModal * { visibility: visible !important; }
+      #datasheetModal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      #datasheetToolbar { display: none !important; }
+      #datasheetSheet {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 274mm !important;
+        height: 274mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="sj-tool-page bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Unified Global Portal Bar (Engineering Tool Suite) -->
+  <nav class="sj-portal-bar" aria-label="Instrument Engineering Suite Navigation">
+    <div class="sj-portal-bar-inner">
+      <div class="sj-portal-left">
+        <a href="index.html" class="sj-portal-brand">
+          <span class="sj-portal-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8" />
+              <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.3" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span>TRAVEL P.E.</span>
+          <span class="sj-portal-brand-sub">(트래블기술사)</span>
+        </a>
+        <span class="sj-portal-sep" aria-hidden="true"></span>
+        <span class="sj-portal-cat">02 · 계측제어</span>
+      </div>
+      <div class="sj-portal-nav" role="menubar">
+        <a href="index.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">MAIN</span><span>Home</span></a>
+        <a href="travel.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">01</span><span>여행</span></a>
+        <a href="instrumentation.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">02</span><span>계측제어</span></a>
+        <span class="sj-nav-divider" aria-hidden="true"></span>
+        <a href="control_valve_sizing.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">FV-101</span><span>Control Valve</span></a>
+        <a href="dp_flow_calculator.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">FE-201</span><span>DP Flow</span></a>
+        <a href="dp_level_calculator.html" class="sj-nav-link active" role="menuitem"><span class="sj-nav-tag">LT-301</span><span>DP Level</span></a>
+        <a href="thermowell_wake_calculator.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TW-401</span><span>Thermowell</span></a>
+        <a href="pid_tuning_simulator_offline.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TIC-501</span><span>PID Tuning</span></a>
+        <a href="trend_viewer_v2.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TR-601</span><span>Trend Viewer</span></a>
+      </div>
+      <div class="sj-portal-credit" aria-label="Author attribution">
+        <span class="sj-portal-credit-dot" aria-hidden="true"></span>
+        <span>produced by Sangju</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="sj-unified-header bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-sky-600 flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">
+          LT
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-semibold leading-tight">DP Level Sketch &amp; Calibration Calculator</h1>
+          <p class="text-xs text-slate-400">Wet/Dry Leg &amp; Diaphragm Seal 레벨 스케치 계산기 · <span class="text-sky-300 font-medium">produced by Sangju</span></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-slate-400 hidden sm:inline">적용 프리셋:</span>
+        <select id="presetSelect" class="bg-slate-800 text-slate-100 text-xs rounded-md px-2.5 py-1.5 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="">-- 프리셋 선택 --</option>
+          <option value="steam_drum">보일러 스팀 드럼 (Closed, Wet Leg)</option>
+          <option value="hc_seal">정유 타워/드럼 (Closed, 2-Seal Capillary)</option>
+          <option value="open_water">개방형 물 탱크 (Open, 1-Seal HP)</option>
+          <option value="acid_seal">부식성 탱크 (Closed, Wet Leg Glycol)</option>
+        </select>
+        <button id="extractionBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition shadow-sm">
+          Extraction (A4 PDF)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left Column: Inputs (5 cols) -->
+      <div class="lg:col-span-5 space-y-4">
+
+        <!-- 1. Drum & Leg Configuration -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">1. 드럼 및 도압관 방식 (Drum &amp; Leg Type)</h2>
+            <span id="configBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Closed · Wet Leg</span>
+          </div>
+
+          <label class="block text-xs font-medium text-slate-600 mb-1">드럼 형태 (Drum / Tank Type)</label>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <button id="drumClosedBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm">
+              Closed Drum (밀폐형)
+            </button>
+            <button id="drumOpenBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Open Tank (개방형)
+            </button>
+          </div>
+
+          <label class="block text-xs font-medium text-slate-600 mb-1">레그 / 실 방식 (Leg &amp; Seal Configuration)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-leg="wet" type="button" class="leg-btn py-2 px-2.5 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm">
+              Wet Leg (습식 레그)
+            </button>
+            <button data-leg="dry" type="button" class="leg-btn py-2 px-2.5 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Dry Leg (건식 레그)
+            </button>
+            <button data-leg="seal2" type="button" class="leg-btn py-2 px-2.5 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Diaphragm Seal (2-Seal)
+            </button>
+            <button data-leg="seal1" type="button" class="leg-btn py-2 px-2.5 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+              Diaphragm Seal (1-Seal HP)
+            </button>
+          </div>
+          <p id="legDesc" class="mt-2 text-[11px] text-slate-500 leading-relaxed"></p>
+        </div>
+
+        <!-- 2. Seal Fluid & Major Transmitter Selector -->
+        <div id="sealFluidCard" class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 id="sealCardTitle" class="text-sm font-semibold text-slate-900">2. 실 유체 및 제조사별 Diaphragm Seal</h2>
+            <span id="sealTempBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Wet Leg</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">제조사 / 일반 실 유체 선택 (Vendor &amp; Seal Fluid)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <select id="vendorSelect" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="common">일반 실 유체 (Glycol / Water)</option>
+                  <option value="rosemount">Rosemount (1199 Seal)</option>
+                  <option value="yokogawa">Yokogawa (EJXC / EJAC / EJX118A)</option>
+                  <option value="abb">ABB (266DSH / S26)</option>
+                  <option value="eh">Endress+Hauser (Deltabar)</option>
+                  <option value="custom">직접 입력 (Custom)</option>
+                </select>
+                <select id="fillFluidSelect" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </select>
+              </div>
+              <div id="yokModelWrap" class="hidden mt-2">
+                <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Yokogawa 모델 선택 (GS 01C25W01-01EN 기준)</label>
+                <select id="yokModelSelect" class="w-full bg-indigo-50/60 border border-indigo-200 rounded-lg px-2.5 py-1.5 text-xs font-medium text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="ejxc80_remote">EJXC80A / EJAC80E (Remote / Comb. / Comp. Capillary)</option>
+                  <option value="ejxc80_direct">EJXC80A / EJAC80E (Direct Mounted)</option>
+                  <option value="ejxc81">EJXC81A / EJAC81E (Absolute Pressure)</option>
+                  <option value="ejxc50">EJXC50A / EJAC50E / EJXC40A (Direct / Digital Remote)</option>
+                  <option value="ejx118a">EJX118A (기존 모델)</option>
+                </select>
+              </div>
+              <p id="fillFluidMeta" class="mt-1 text-[11px] text-indigo-700 font-medium"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label id="rhoSealLabel" class="block text-xs font-medium text-slate-700 mb-1">LP 실 유체 밀도 (ρ<sub>LP,seal</sub>)</label>
+                <div class="flex gap-1.5">
+                  <input id="rhoSealVal" type="number" step="any" min="0.1" value="1065" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <select id="rhoSealUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-medium">
+                    <option value="kg/m3">kg/m³</option>
+                    <option value="g/cm3">g/cm³</option>
+                    <option value="sg">SG</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">허용 온도 범위 (Datasheet)</label>
+                <div id="sealTempRangeBox" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs mono text-slate-700">
+                  -50 ~ 100 °C
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Leg Fluid Option (HP leg for Wet/Dry/2-Seal, LP leg for 1-Seal HP) -->
+            <div id="hpLegFluidGroup" class="pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label id="secLegLabel" class="text-xs font-medium text-slate-700">HP 레그 유체 (ρ<sub>HP,leg</sub>)</label>
+                <select id="hpLegMode" class="bg-slate-50 border border-slate-300 rounded px-2 py-0.5 text-[11px] font-medium text-slate-700 disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed">
+                  <option value="proc" selected>공정 액체와 동일 (ρ_proc)</option>
+                  <option value="same_lp">LP 실 유체와 동일 (ρ_LP,seal)</option>
+                  <option value="custom">별도 실 유체 직접 입력</option>
+                </select>
+              </div>
+              <div id="hpCustomWrap" class="hidden flex gap-1.5 mt-1">
+                <input id="rhoHpSealVal" type="number" step="any" min="0.1" value="998.2" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-600">kg/m³</span>
+              </div>
+              <p id="secLegHint" class="hidden mt-1 text-[10px] text-slate-500"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Elevation & Dimension Inputs -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">3. 높이 및 설치 치수 (Level Elevations)</h2>
+            <select id="lenUnit" class="bg-slate-50 border border-slate-300 rounded-md px-2 py-1 text-xs font-medium">
+              <option value="mm" selected>mm</option>
+              <option value="m">m</option>
+              <option value="in">inch</option>
+            </select>
+          </div>
+
+          <div class="mb-3 pb-3 border-b border-slate-100">
+            <div class="text-[11px] font-semibold text-slate-500 mb-1.5">드럼 형상 기준 (Drum Tangent Lines)</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">하단 T.L. (Drum 0점)</label>
+                <input id="drumBtlVal" type="number" step="any" value="0" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <p class="text-[10px] text-slate-400 mt-0.5">Bottom Tangent Line</p>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">상단 T.L. (Drum 위쪽 높이)</label>
+                <input id="drumTtlVal" type="number" step="any" value="2000" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <p class="text-[10px] text-slate-400 mt-0.5">Top Tangent Line</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[11px] font-semibold text-slate-500 mb-1.5">노즐 및 트랜스미터 위치 (Nozzle &amp; LT Elevations)</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">HP 위치 (LRV / 0%)</label>
+              <input id="h0Val" type="number" step="any" value="200" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <p class="text-[10px] text-slate-400 mt-0.5">하단 노즐 높이 (T.L. 좌표계)</p>
+            </div>
+            <div id="hTapGroup">
+              <label class="block text-xs font-medium text-slate-700 mb-1">LP 위치 (URV / 100%)</label>
+              <input id="hTapVal" type="number" step="any" value="1700" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <p class="text-[10px] text-slate-400 mt-0.5">상단 노즐 · 자동: HP + SPAN</p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">SPAN (LP - HP)</label>
+              <input id="hSpanVal" type="number" step="any" min="1" value="1500" class="w-full bg-indigo-50/50 border border-indigo-300 rounded-lg px-2.5 py-1.5 text-sm mono font-semibold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <p class="text-[10px] text-indigo-500 mt-0.5">변경 시 LP 자동 계산</p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">LT 위치 (H<sub>tx</sub>, HP기준)</label>
+              <input id="hTxVal" type="number" step="any" value="-500" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <p id="hTxRangeHint" class="text-[10px] text-slate-400 mt-0.5">BTL-3000 ~ TTL 범위 연동</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Process Fluid & Operating Conditions -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <h2 class="text-sm font-semibold text-slate-900 mb-3">4. 공정 유체 및 운전 조건 (Process Conditions)</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">공정 액체 밀도 (ρ<sub>proc</sub>)</label>
+              <div class="flex gap-1.5">
+                <input id="rhoProcVal" type="number" step="any" min="1" value="950" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="rhoProcUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-medium">
+                  <option value="kg/m3">kg/m³</option>
+                  <option value="g/cm3">g/cm³</option>
+                  <option value="sg">SG</option>
+                </select>
+              </div>
+            </div>
+            <div id="rhoGasGroup">
+              <label class="block text-xs font-medium text-slate-700 mb-1">상부 기체 밀도 (ρ<sub>gas</sub>)</label>
+              <input id="rhoGasVal" type="number" step="any" min="0" value="1.2" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">드럼 운전 압력 (P<sub>op</sub>)</label>
+              <div class="flex gap-1.5">
+                <input id="pOpVal" type="number" step="any" value="5.0" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <select id="pOpUnit" class="w-28 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-medium">
+                  <option value="bar_g" selected>bar(g)</option>
+                  <option value="bar_a">bar(a)</option>
+                  <option value="kPa_g">kPa(g)</option>
+                  <option value="kPa_a">kPa(a)</option>
+                  <option value="MPa_g">MPa(g)</option>
+                  <option value="MPa_a">MPa(a)</option>
+                  <option value="Pa_g">Pa(g)</option>
+                  <option value="Pa_a">Pa(a)</option>
+                  <option value="mbar_g">mbar(g)</option>
+                  <option value="mbar_a">mbar(a)</option>
+                  <option value="kgcm2_g">kgf/cm²(g)</option>
+                  <option value="kgcm2_a">kgf/cm²(a)</option>
+                  <option value="psi_g">psi(g)</option>
+                  <option value="psi_a">psi(a)</option>
+                  <option value="mmH2O_g">mmH₂O(g)</option>
+                  <option value="inH2O_g">inH₂O(g)</option>
+                  <option value="mmHg_a">mmHg(a)/Torr</option>
+                  <option value="atm_a">atm(a)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-medium text-slate-700">공정 / 외기 온도</label>
+                <select id="tUnit" class="bg-slate-50 border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-700">
+                  <option value="C" selected>°C</option>
+                  <option value="F">°F</option>
+                  <option value="K">K</option>
+                  <option value="R">°R</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="tProcVal" type="number" step="any" value="85" title="공정 온도" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="tAmbVal" type="number" step="any" value="25" title="외기 온도" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Datasheet Tag Info -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-slate-900">5. 데이터시트 태그 정보 (Tag &amp; Notes)</h2>
+            <button id="toggleDsBtn" type="button" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium">접기/펼치기</button>
+          </div>
+          <div id="dsFieldsBody" class="grid grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Tag No.</label>
+              <input id="dsTagNo" type="text" value="475-LT-0101" class="w-full border border-slate-300 rounded px-2 py-1 mono text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Service / Equipment</label>
+              <input id="dsService" type="text" value="KO DRUM LEVEL" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Process Fluid Name</label>
+              <input id="dsFluid" type="text" value="Hydrocarbon / Water" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Job # / Spec # / Rev</label>
+              <input id="dsJobSpec" type="text" value="J-001 / SPEC-LT-01 / Rev.0" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Notes</label>
+              <input id="dsNotes" type="text" value="" placeholder="특이사항 입력 (비워두면 자동 요약 표시)" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sketch, Results & Chart (7 cols) -->
+      <div class="lg:col-span-7 space-y-4">
+
+        <!-- KPIs -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">레벨 교정 계산 결과 (Calibration Summary)</h2>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-500">출력 단위:</span>
+              <select id="dpOutUnit" class="bg-slate-50 border border-slate-300 rounded-md px-2 py-1 text-xs font-medium">
+                <option value="mmH2O" selected>mmH₂O</option>
+                <option value="inH2O">inH₂O (60°F)</option>
+                <option value="kPa">kPa</option>
+                <option value="mbar">mbar</option>
+                <option value="bar">bar</option>
+                <option value="psi">psi</option>
+                <option value="kgcm2">kgf/cm²</option>
+                <option value="Pa">Pa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-indigo-50/80 border border-indigo-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-indigo-700">LRV (0% Level · 4 mA)</div>
+              <div id="kpiLrvVal" class="text-xl font-bold text-indigo-950 mono mt-0.5">-</div>
+              <div id="kpiLrvSub" class="text-[11px] text-indigo-600 mono mt-0.5">-</div>
+            </div>
+            <div class="bg-indigo-50/80 border border-indigo-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-indigo-700">URV (100% Level · 20 mA)</div>
+              <div id="kpiUrvVal" class="text-xl font-bold text-indigo-950 mono mt-0.5">-</div>
+              <div id="kpiUrvSub" class="text-[11px] text-indigo-600 mono mt-0.5">-</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">Calibrated Span (URV - LRV)</div>
+              <div id="kpiSpanVal" class="text-xl font-bold text-slate-900 mono mt-0.5">-</div>
+              <div id="kpiSpanSub" class="text-[11px] text-slate-500 mono mt-0.5">-</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">Zero Shift (Elevation / Supp.)</div>
+              <div id="kpiShiftVal" class="text-base font-bold text-slate-900 mono mt-0.5">-</div>
+              <div id="kpiShiftSub" class="text-[11px] text-slate-500 mt-0.5">-</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">테스트 레벨 ΔP (@ <span id="simPctLabel">50</span>%)</div>
+              <div id="kpiSimVal" class="text-base font-bold text-emerald-700 mono mt-0.5">-</div>
+              <div id="kpiSimMa" class="text-[11px] text-emerald-600 mono mt-0.5">12.00 mA</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <div class="text-[11px] font-medium text-slate-500">드럼 운전압력 (P<sub>op</sub>)</div>
+              <div id="kpiPopVal" class="text-base font-bold text-slate-900 mono mt-0.5">-</div>
+              <div id="kpiPopSub" class="text-[11px] text-slate-500 mono mt-0.5">-</div>
+            </div>
+          </div>
+
+          <!-- Interactive Level Simulator Slider -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
+            <span class="text-xs font-medium text-slate-700">레벨 시뮬레이션 (0~100%):</span>
+            <input id="simSlider" type="range" min="0" max="100" value="50" class="flex-1 min-w-[140px] accent-indigo-600" />
+            <span id="simHeightLabel" class="text-xs mono font-semibold text-indigo-700 w-28 text-right">- mm</span>
+          </div>
+
+          <!-- Validation Warnings -->
+          <div id="validationBox" class="mt-3 space-y-1.5"></div>
+        </div>
+
+        <!-- Interactive Level Sketch SVG -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-slate-900">레벨 설치 스케치 (Interactive Level Sketch)</h2>
+            <span id="sketchSubtitle" class="text-[11px] text-slate-500"></span>
+          </div>
+          <div class="mb-2.5 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+            <span class="text-[11px] font-medium text-slate-600 whitespace-nowrap">트랜스미터 위치 (H<sub>tx</sub>) 조절:</span>
+            <input id="hTxSlider" type="range" min="-5000" max="3000" step="50" value="-500" class="flex-1 accent-indigo-600" />
+            <span id="hTxSliderLabel" class="text-[11px] mono font-semibold text-indigo-700 w-16 text-right">-500 mm</span>
+          </div>
+          <div class="bg-slate-50 rounded-lg border border-slate-200 p-2 flex items-center justify-center">
+            <svg id="levelSketchSvg" viewBox="0 0 640 320" class="w-full h-auto max-h-[340px]"></svg>
+          </div>
+        </div>
+
+        <!-- Multi-Unit LRV / URV / Span Table -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <h2 class="text-sm font-semibold text-slate-900 mb-2.5">다중 단위 교정표 (LRV / URV / Span)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-1.5 pr-3 font-medium">압력 단위</th>
+                  <th class="py-1.5 px-3 text-right font-medium">LRV (0% · 4mA)</th>
+                  <th class="py-1.5 px-3 text-right font-medium">URV (100% · 20mA)</th>
+                  <th class="py-1.5 pl-3 text-right font-medium">Span</th>
+                </tr>
+              </thead>
+              <tbody id="multiUnitBody" class="divide-y divide-slate-100 mono"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Level vs DP Chart -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-slate-900">레벨(%) vs 차압(ΔP) 특성 곡선</h2>
+            <span class="text-[11px] text-slate-500">4 ~ 20 mA Linear</span>
+          </div>
+          <div class="relative h-52">
+            <canvas id="levelChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Unified Suite Footer -->
+  <footer class="sj-suite-footer">
+    <div class="sj-suite-footer-inner">
+      <span>LT-301 · DP Level Sketch &amp; Calibration Calculator (Wet/Dry Leg &amp; Diaphragm Seal) · Engineering Tool Suite</span>
+      <span class="sj-suite-footer-credit">produced by Sangju</span>
+    </div>
+  </footer>
+
+  <!-- A4 Datasheet Modal -->
+  <div id="datasheetModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 overflow-y-auto p-4 sm:p-6">
+    <div id="datasheetToolbar" class="max-w-[210mm] mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 bg-slate-800 text-white px-4 py-2.5 rounded-lg shadow">
+      <div class="text-xs sm:text-sm font-medium">A4 Level Sketch Data Sheet 미리보기 (인쇄 대화상자에서 'PDF로 저장' 선택)</div>
+      <div class="flex items-center gap-2">
+        <button id="printPdfBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded transition">
+          A4 PDF 저장 / 인쇄
+        </button>
+        <button id="closeDsModalBtn" type="button" class="bg-slate-600 hover:bg-slate-500 text-white text-xs font-medium px-3 py-1.5 rounded transition">
+          닫기
+        </button>
+      </div>
+    </div>
+    <div id="datasheetSheet" class="a4-sheet max-w-full mx-auto bg-white text-slate-900 shadow-xl border border-slate-300 text-[11px] leading-snug"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & VENDOR FILL FLUID DATABASE (GROUNDED IN DATASHEETS)
+    // =========================================================================
+    const G_ACCEL = 9.80665;
+    const ATM_PA = 101325;
+
+    const DP_TO_PA = {
+      Pa: 1,
+      kPa: 1000,
+      mbar: 100,
+      bar: 100000,
+      mmH2O: 9.80665,
+      inH2O: 248.84,
+      psi: 6894.757293,
+      kgcm2: 98066.5
+    };
+
+    const DP_LABELS = {
+      mmH2O: 'mmH₂O',
+      inH2O: 'inH₂O (60°F)',
+      kPa: 'kPa',
+      mbar: 'mbar',
+      bar: 'bar',
+      psi: 'psi',
+      kgcm2: 'kgf/cm²',
+      Pa: 'Pa'
+    };
+
+    const P1_UNITS = {
+      bar_g: { factor: 100000, gauge: true, label: 'bar(g)' },
+      bar_a: { factor: 100000, gauge: false, label: 'bar(a)' },
+      kPa_g: { factor: 1000, gauge: true, label: 'kPa(g)' },
+      kPa_a: { factor: 1000, gauge: false, label: 'kPa(a)' },
+      MPa_g: { factor: 1e6, gauge: true, label: 'MPa(g)' },
+      MPa_a: { factor: 1e6, gauge: false, label: 'MPa(a)' },
+      Pa_g: { factor: 1, gauge: true, label: 'Pa(g)' },
+      Pa_a: { factor: 1, gauge: false, label: 'Pa(a)' },
+      mbar_g: { factor: 100, gauge: true, label: 'mbar(g)' },
+      mbar_a: { factor: 100, gauge: false, label: 'mbar(a)' },
+      kgcm2_g: { factor: 98066.5, gauge: true, label: 'kgf/cm²(g)' },
+      kgcm2_a: { factor: 98066.5, gauge: false, label: 'kgf/cm²(a)' },
+      psi_g: { factor: 6894.757293, gauge: true, label: 'psi(g)' },
+      psi_a: { factor: 6894.757293, gauge: false, label: 'psi(a)' },
+      mmH2O_g: { factor: 9.80665, gauge: true, label: 'mmH₂O(g)' },
+      inH2O_g: { factor: 248.84, gauge: true, label: 'inH₂O(g)' },
+      mmHg_a: { factor: 133.322387, gauge: false, label: 'mmHg(a)' },
+      atm_a: { factor: 101325, gauge: false, label: 'atm(a)' }
+    };
+
+    const T_LABELS = { C: '°C', F: '°F', K: 'K', R: '°R' };
+    function tempToC(val, unit) {
+      if (unit === 'F') return (val - 32) * 5 / 9;
+      if (unit === 'K') return val - 273.15;
+      if (unit === 'R') return (val - 491.67) * 5 / 9;
+      return val;
+    }
+    function cToTemp(c, unit) {
+      if (unit === 'F') return c * 9 / 5 + 32;
+      if (unit === 'K') return c + 273.15;
+      if (unit === 'R') return (c + 273.15) * 9 / 5;
+      return c;
+    }
+
+    const VENDOR_FLUIDS = {
+      common: [
+        { id: 'eg50', name: 'Ethylene Glycol 50% (EG/Water)', sg: 1.065, tMin: -35, tMax: 105, note: 'Wet Leg 동파방지 표준' },
+        { id: 'pg50', name: 'Propylene Glycol 50% (PG/Water)', sg: 1.040, tMin: -30, tMax: 105, note: '친환경/식품 부동액' },
+        { id: 'water', name: 'Water / Condensate (20°C)', sg: 0.9982, tMin: 0, tMax: 100, note: '스팀 드럼 응축수 Wet Leg' }
+      ],
+      rosemount: [
+        { id: 'rmt_s200', name: 'Silicone 200 (General Purpose)', sg: 0.934, tMin: -45, tMax: 205, note: 'Rosemount 1199 표준 (9.5 cSt)' },
+        { id: 'rmt_tt300', name: 'Tri-Therm 300 (Wide Temp / Food)', sg: 0.795, tMin: -40, tMax: 300, note: 'NSF HT1, 광범위 온도 (8.6 cSt)' },
+        { id: 'rmt_s704', name: 'Silicone 704 (High Temp)', sg: 1.070, tMin: 0, tMax: 315, note: '고온용 실리콘 오일 (39 cSt)' },
+        { id: 'rmt_s705', name: 'Silicone 705 (Extra High Temp)', sg: 1.090, tMin: 20, tMax: 370, note: '초고온용 (175 cSt)' },
+        { id: 'rmt_ut805', name: 'UltraTherm 805 (Extreme Temp)', sg: 1.200, tMin: 20, tMax: 410, note: '최고 410°C 연속 운전' },
+        { id: 'rmt_neobee', name: 'Neobee M-20 (Sanitary / Food)', sg: 0.940, tMin: -15, tMax: 225, note: 'FDA 식품/위생용' }
+      ],
+      yokogawa: [], // Populated dynamically from YOKOGAWA_MODELS
+      abb: [
+        { id: 'abb_pmx200', name: 'Silicone Oil PMX-200 / DC 200', sg: 0.935, tMin: -40, tMax: 250, note: 'ABB S26 표준 (266DSH 센서 121°C)' },
+        { id: 'abb_pd5', name: 'Silicone Oil Baysilone PD5', sg: 0.934, tMin: -85, tMax: 250, note: 'ABB S26 극저온/광범위 (5 cSt)' },
+        { id: 'abb_galden', name: 'Inert Oil Galden G5 (O₂/Inert)', sg: 1.820, tMin: -20, tMax: 100, note: '불소계 불활성 오일 (산소/염소)' }
+      ],
+      eh: [
+        { id: 'eh_ak100', name: 'Silicone Oil AK 100 (Standard)', sg: 0.970, tMin: -40, tMax: 250, note: 'Deltabar FMD77/78 표준' },
+        { id: 'eh_voltalef', name: 'Inert Oil Voltalef 1A (O₂/Ultra Pure)', sg: 1.920, tMin: -20, tMax: 100, note: '산소 및 초고순도 가스용' },
+        { id: 'eh_neobee', name: 'Vegetable Oil Neobee (Food)', sg: 0.940, tMin: -15, tMax: 225, note: '위생/식품용 식물성 오일' },
+        { id: 'eh_dc704', name: 'High Temp Oil DC 704', sg: 1.070, tMin: 0, tMax: 315, note: '고온 공정용' }
+      ],
+      custom: [
+        { id: 'custom', name: '사용자 직접 입력 (Custom)', sg: 1.000, tMin: -100, tMax: 450, note: '밀도 직접 입력' }
+      ]
+    };
+
+    // Grounded in Yokogawa GS 01C25W01-01EN (Dec. 29, 2023-00) pp.14–16
+    const YOKOGAWA_MODELS = {
+      ejxc80_remote: [
+        { id: 'ej80r_a', name: 'Code A: Silicone Oil (General Use)', sg: 1.07, tMin: -10, tMax: 315, aMin: -10, aMax: 60, note: 'Table 1-1a · Amb -10~60°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej80r_b', name: 'Code B: Silicone Oil (General Use)', sg: 0.94, tMin: -40, tMax: 210, aMin: -30, aMax: 60, note: 'Table 1-1a · Amb -30~60°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej80r_f', name: 'Code F: Silicone Oil (Low Temp)', sg: 0.88, tMin: -70, tMax: 100, aMin: -30, aMax: 60, note: 'Table 1-1a · Amb -30~60°C · 100 kPa abs ~ flange rating' },
+        { id: 'ej80r_d', name: 'Code D: Fluorinated Oil (Oil-prohibited)', sg: 1.91, tMin: -20, tMax: 120, aMin: -10, aMax: 60, note: 'Table 1-1a · SG 1.90~1.92 · Amb -10~60°C · 51 kPa abs ~ flange rating' },
+        { id: 'ej80r_e', name: 'Code E: Ethylene Glycol (Low Temp)', sg: 1.09, tMin: -50, tMax: 100, aMin: -40, aMax: 60, note: 'Table 1-1a · Amb -40~60°C · 100 kPa abs ~ flange rating' },
+        { id: 'ej80r_p', name: 'Code P: Propylene Glycol', sg: 1.04, tMin: -10, tMax: 120, aMin: -10, aMax: 60, note: 'Table 1-1a · Amb -10~60°C · 100 kPa abs ~ flange rating' },
+        { id: 'ej80r_1', name: 'Code 1: Silicone Oil (High Temp & High Vac)', sg: 1.07, tMin: -10, tMax: 250, aMin: -10, aMax: 60, note: 'Table 1-1a · Amb -10~60°C · 0.013 kPa abs ~ flange rating' },
+        { id: 'ej80r_2', name: 'Code 2: Silicone Oil (High Temp & High Vac)', sg: 1.09, tMin: 10, tMax: 315, aMin: 10, aMax: 60, note: 'Table 1-1a · Amb 10~60°C · 0.013 kPa abs ~ flange rating' },
+        { id: 'ej80r_4', name: 'Code 4: Silicone Oil (High Vacuum)', sg: 1.07, tMin: -10, tMax: 100, aMin: -10, aMax: 60, note: 'Table 1-1a · Amb -10~60°C · 0.013 kPa abs ~ flange rating' }
+      ],
+      ejxc80_direct: [
+        { id: 'ej80d_a', name: 'Code A: Silicone Oil (General Use)', sg: 1.07, tMin: -10, tMax: 315, aMin: -10, aMax: 85, note: 'Table 1-2a · Amb -10~85°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej80d_b', name: 'Code B: Silicone Oil (General Use)', sg: 0.94, tMin: -40, tMax: 210, aMin: -40, aMax: 85, note: 'Table 1-2a · Amb -40~85°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej80d_f', name: 'Code F: Silicone Oil (Low Temp)', sg: 0.88, tMin: -70, tMax: 100, aMin: -40, aMax: 85, note: 'Table 1-2a · Amb -40~85°C · 100 kPa abs ~ flange rating' },
+        { id: 'ej80d_d', name: 'Code D: Fluorinated Oil (Oil-prohibited)', sg: 1.91, tMin: -20, tMax: 120, aMin: -20, aMax: 80, note: 'Table 1-2a · SG 1.90~1.92 · Amb -20~80°C · 51 kPa abs ~ flange rating' },
+        { id: 'ej80d_e', name: 'Code E: Ethylene Glycol (Low Temp)', sg: 1.09, tMin: -50, tMax: 100, aMin: -40, aMax: 85, note: 'Table 1-2a · Amb -40~85°C · 100 kPa abs ~ flange rating' },
+        { id: 'ej80d_p', name: 'Code P: Propylene Glycol', sg: 1.04, tMin: -10, tMax: 120, aMin: -10, aMax: 85, note: 'Table 1-2a · Amb -10~85°C · 100 kPa abs ~ flange rating' }
+      ],
+      ejxc81: [
+        { id: 'ej81_a', name: 'Code A: Silicone Oil (General Use)', sg: 1.07, tMin: -10, tMax: 315, aMin: -10, aMax: 60, note: 'Table 2 · Abs · Amb -10~60°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej81_b', name: 'Code B: Silicone Oil (General Use)', sg: 0.94, tMin: -30, tMax: 210, aMin: -30, aMax: 60, note: 'Table 2 · Abs · Amb -30~60°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej81_1', name: 'Code 1: Silicone Oil (High Temp & High Vac)', sg: 1.07, tMin: -10, tMax: 250, aMin: -10, aMax: 60, note: 'Table 2 · Abs · Amb -10~60°C · 0.013 kPa abs ~ flange rating' },
+        { id: 'ej81_2', name: 'Code 2: Silicone Oil (High Temp & High Vac)', sg: 1.09, tMin: 10, tMax: 315, aMin: 10, aMax: 60, note: 'Table 2 · Abs · Amb 10~60°C · 0.013 kPa abs ~ flange rating' },
+        { id: 'ej81_4', name: 'Code 4: Silicone Oil (High Vacuum)', sg: 1.07, tMin: -10, tMax: 100, aMin: -10, aMax: 60, note: 'Table 2 · Abs · Amb -10~60°C · 0.013 kPa abs ~ flange rating' }
+      ],
+      ejxc50: [
+        { id: 'ej50_a', name: 'Code A: Silicone Oil (General Use)', sg: 1.07, tMin: -10, tMax: 315, aMin: -10, aMax: 85, note: 'Table 3-1a · Amb -10~85°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej50_b', name: 'Code B: Silicone Oil (General Use)', sg: 0.94, tMin: -40, tMax: 210, aMin: -40, aMax: 85, note: 'Table 3-1a · Amb -40~85°C · 2.7 kPa abs ~ flange rating' },
+        { id: 'ej50_f', name: 'Code F: Silicone Oil (Low Temp)', sg: 0.88, tMin: -70, tMax: 100, aMin: -40, aMax: 85, note: 'Table 3-1a · Amb -40~85°C · 100 kPa abs ~ flange rating' },
+        { id: 'ej50_d', name: 'Code D: Fluorinated Oil (Oil-prohibited)', sg: 1.91, tMin: -20, tMax: 120, aMin: -20, aMax: 80, note: 'Table 3-1a · SG 1.90~1.92 · Amb -20~80°C · 51 kPa abs ~ flange rating' },
+        { id: 'ej50_e', name: 'Code E: Ethylene Glycol (Low Temp)', sg: 1.09, tMin: -50, tMax: 100, aMin: -40, aMax: 85, note: 'Table 3-1a · Amb -40~85°C · 100 kPa abs ~ flange rating' },
+        { id: 'ej50_p', name: 'Code P: Propylene Glycol', sg: 1.04, tMin: -10, tMax: 120, aMin: -10, aMax: 85, note: 'Table 3-1a · Amb -10~85°C · 100 kPa abs ~ flange rating' }
+      ],
+      ejx118a: [
+        { id: 'yok_b', name: 'Code B: Silicone Oil (General)', sg: 0.940, tMin: -30, tMax: 180, aMin: -15, aMax: 60, note: 'EJX118A 일반용 (Ambient -15~60°C)' },
+        { id: 'yok_a', name: 'Code A: Silicone Oil (Gen/High)', sg: 1.070, tMin: -10, tMax: 250, aMin: -10, aMax: 60, note: 'EJX118A 고온/일반 (2.7 kPa abs~)' },
+        { id: 'yok_c', name: 'Code C/2: Silicone Oil (High Temp)', sg: 1.090, tMin: 10, tMax: 310, aMin: 10, aMax: 60, note: 'EJX118A 고온/진공용' },
+        { id: 'yok_d', name: 'Code D: Fluorinated Oil (O₂/Inert)', sg: 1.910, tMin: -20, tMax: 120, aMin: -10, aMax: 60, note: '산소/금유(Oil-prohibited) 서비스' },
+        { id: 'yok_e', name: 'Code E: Ethylene Glycol (Low Temp)', sg: 1.065, tMin: -50, tMax: 100, aMin: -40, aMax: 60, note: '저온용 (-50°C 대응)' }
+      ]
+    };
+
+    function getActiveFluidList(vendor) {
+      if (vendor === 'yokogawa') {
+        const m = document.getElementById('yokModelSelect').value || 'ejxc80_remote';
+        return YOKOGAWA_MODELS[m] || YOKOGAWA_MODELS.ejxc80_remote;
+      }
+      return VENDOR_FLUIDS[vendor] || [];
+    }
+
+    const LEG_DESCS = {
+      wet: 'LP(저압) 도압관이 기준 유체(응축수 또는 Glycol 등 Seal Fluid)로 채워진 방식입니다. 스팀 드럼이나 응축성 가스가 있는 밀폐 드럼에 주로 사용되며 일반적으로 LRV가 음수(-)가 됩니다.',
+      dry: 'LP 도압관이 건조한 기체/대기로 채워진 방식입니다. 비응축성 가스 블랭킷이 있는 드럼 또는 개방형 탱크(Open Tank)에 적용합니다.',
+      seal2: 'HP/LP 양쪽 모두 Diaphragm Seal과 Capillary로 연결된 방식입니다. 양쪽 Capillary의 실 유체 높이가 상쇄되므로 트랜스미터 설치 높이(H_tx) 변화의 영향을 받지 않습니다.',
+      seal1: 'HP 측에만 Diaphragm Seal을 사용하고 LP 측은 건식(Dry) 또는 대기 개방(Open)으로 연결하는 방식입니다.'
+    };
+
+    const PRESETS = {
+      steam_drum: { drum: 'closed', leg: 'wet', vendor: 'common', fluid: 'water', btl: 0, ttl: 1600, h0: 200, hSpan: 1200, hTap: 1400, hTx: -500, rhoProc: 712, rhoGas: 46.2, pOp: 85, pUnit: 'bar_g', tProc: 300, tAmb: 25 },
+      hc_seal: { drum: 'closed', leg: 'seal2', vendor: 'rosemount', fluid: 'rmt_s200', btl: 0, ttl: 2600, h0: 300, hSpan: 2000, hTap: 2300, hTx: -600, rhoProc: 680, rhoGas: 5.5, pOp: 12, pUnit: 'bar_g', tProc: 120, tAmb: 25 },
+      open_water: { drum: 'open', leg: 'seal1', vendor: 'common', fluid: 'water', btl: 0, ttl: 3500, h0: 200, hSpan: 3000, hTap: 3200, hTx: -400, rhoProc: 998.2, rhoGas: 0, pOp: 0, pUnit: 'bar_g', tProc: 20, tAmb: 25 },
+      acid_seal: { drum: 'closed', leg: 'wet', vendor: 'common', fluid: 'eg50', btl: 0, ttl: 2000, h0: 200, hSpan: 1500, hTap: 1700, hTx: -500, rhoProc: 1120, rhoGas: 1.5, pOp: 2.5, pUnit: 'bar_g', tProc: 60, tAmb: 20 }
+    };
+
+    // =========================================================================
+    // 2. STATE
+    // =========================================================================
+    const state = {
+      drum: 'closed', // 'closed' | 'open'
+      leg: 'wet',     // 'wet' | 'dry' | 'seal2' | 'seal1'
+      chart: null,
+      lastCalc: null
+    };
+
+    // =========================================================================
+    // 3. LEVEL PHYSICS & CALCULATIONS
+    // =========================================================================
+    function getLenInMeters(val) {
+      const u = document.getElementById('lenUnit').value;
+      if (u === 'm') return val;
+      if (u === 'in') return val * 0.0254;
+      return val / 1000;
+    }
+
+    function fmtLenFromM(m) {
+      const u = document.getElementById('lenUnit').value;
+      if (u === 'm') return `${(m).toFixed(3)} m`;
+      if (u === 'in') return `${(m / 0.0254).toFixed(2)} in`;
+      return `${(m * 1000).toFixed(1)} mm`;
+    }
+
+    function fmt(val, dec = 2) {
+      if (!isFinite(val)) return '-';
+      return val.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function getInputs() {
+      const drumBtl_m = getLenInMeters(parseFloat(document.getElementById('drumBtlVal').value) || 0);
+      const drumTtl_m = Math.max(drumBtl_m + 0.05, getLenInMeters(parseFloat(document.getElementById('drumTtlVal').value) || 0));
+      const hHp_m = getLenInMeters(parseFloat(document.getElementById('h0Val').value) || 0);
+      const hSpan_m = getLenInMeters(parseFloat(document.getElementById('hSpanVal').value) || 0);
+      const hLp_m = state.drum === 'open' ? (hHp_m + hSpan_m) : getLenInMeters(parseFloat(document.getElementById('hTapVal').value) || 0);
+      const h0_m = 0;
+      const hTap_m = Math.max(0, hLp_m - hHp_m);
+      const hTx_m = getLenInMeters(parseFloat(document.getElementById('hTxVal').value) || 0);
+
+      const rhoP_raw = parseFloat(document.getElementById('rhoProcVal').value) || 0;
+      const rhoP_u = document.getElementById('rhoProcUnit').value;
+      const rhoProc = rhoP_u === 'kg/m3' ? rhoP_raw : rhoP_raw * 1000;
+
+      const rhoGas = state.drum === 'open' ? 0 : (parseFloat(document.getElementById('rhoGasVal').value) || 0);
+
+      const rhoS_raw = parseFloat(document.getElementById('rhoSealVal').value) || 0;
+      const rhoS_u = document.getElementById('rhoSealUnit').value;
+      const rhoSeal = rhoS_u === 'kg/m3' ? rhoS_raw : rhoS_raw * 1000;
+
+      const hpLegMode = document.getElementById('hpLegMode').value;
+      let rhoHpLeg = rhoProc;
+      let rhoLpLeg = rhoSeal;
+      let isLpLiquid = (state.leg === 'wet' || state.leg === 'seal2') && state.drum === 'closed';
+
+      if (state.leg === 'seal2') {
+        // 2-Seal: both HP & LP are factory-filled with the exact same seal fluid
+        rhoHpLeg = rhoSeal;
+        rhoLpLeg = rhoSeal;
+        isLpLiquid = state.drum === 'closed';
+      } else if (state.leg === 'seal1') {
+        // 1-Seal HP: main rhoSeal is HP seal fluid; secondary selector configures LP leg (dry default or custom liquid)
+        rhoHpLeg = rhoSeal;
+        if (state.drum === 'open') {
+          rhoLpLeg = 0;
+          isLpLiquid = false;
+        } else if (hpLegMode === 'custom') {
+          rhoLpLeg = parseFloat(document.getElementById('rhoHpSealVal').value) || rhoSeal;
+          isLpLiquid = true;
+        } else {
+          rhoLpLeg = rhoGas;
+          isLpLiquid = false;
+        }
+      } else if (state.leg === 'wet') {
+        rhoLpLeg = rhoSeal;
+        if (hpLegMode === 'same_lp') {
+          rhoHpLeg = rhoSeal;
+        } else if (hpLegMode === 'custom') {
+          rhoHpLeg = parseFloat(document.getElementById('rhoHpSealVal').value) || rhoProc;
+        } else {
+          rhoHpLeg = rhoProc;
+        }
+      } else {
+        // Dry Leg
+        rhoLpLeg = rhoGas;
+        isLpLiquid = false;
+        if (hpLegMode === 'custom') {
+          rhoHpLeg = parseFloat(document.getElementById('rhoHpSealVal').value) || rhoProc;
+        } else {
+          rhoHpLeg = rhoProc;
+        }
+      }
+
+      const pOp_raw = parseFloat(document.getElementById('pOpVal').value) || 0;
+      const pOp_info = P1_UNITS[document.getElementById('pOpUnit').value];
+      const pOp_abs_Pa = state.drum === 'open' ? ATM_PA : (pOp_raw * pOp_info.factor + (pOp_info.gauge ? ATM_PA : 0));
+
+      const tUnit = document.getElementById('tUnit').value;
+      const tProcRaw = parseFloat(document.getElementById('tProcVal').value) || 0;
+      const tAmbRaw = parseFloat(document.getElementById('tAmbVal').value) || 0;
+      const tProc = tempToC(tProcRaw, tUnit);
+      const tAmb = tempToC(tAmbRaw, tUnit);
+      const pOpUnit = document.getElementById('pOpUnit').value;
+      const simPct = parseFloat(document.getElementById('simSlider').value) || 0;
+      const dpOutUnit = document.getElementById('dpOutUnit').value;
+
+      return { drumBtl_m, drumTtl_m, h0_m, hHp_m, hLp_m, hSpan_m, hTap_m, hTx_m, rhoProc, rhoGas, rhoSeal, rhoHpLeg, rhoLpLeg, isLpLiquid, hpLegMode, pOp_raw, pOpUnit, pOp_abs_Pa, tUnit, tProcRaw, tAmbRaw, tProc, tAmb, simPct, dpOutUnit };
+    }
+
+    function getTxLimitsM(drumBtl_m, drumTtl_m, hHp_m) {
+      // Lower limit: Bottom T.L. - 3000 mm; Upper limit: Top T.L. (Drum top)
+      // Expressed in H_tx coordinates (relative to HP nozzle)
+      return {
+        minTx_m: (drumBtl_m - 3.0) - hHp_m,
+        maxTx_m: drumTtl_m - hHp_m
+      };
+    }
+
+    function mToCurrentUnit(m) {
+      const u = document.getElementById('lenUnit').value;
+      if (u === 'm') return m;
+      if (u === 'in') return m / 0.0254;
+      return m * 1000;
+    }
+
+    function syncTxBounds(inp) {
+      const { minTx_m, maxTx_m } = getTxLimitsM(inp.drumBtl_m, inp.drumTtl_m, inp.hHp_m);
+      const minMm = Math.round(minTx_m * 1000);
+      const maxMm = Math.round(maxTx_m * 1000);
+      const slider = document.getElementById('hTxSlider');
+      slider.min = minMm;
+      slider.max = maxMm;
+
+      const curMm = Math.round(inp.hTx_m * 1000);
+      const clampedMm = Math.max(minMm, Math.min(maxMm, curMm));
+      slider.value = clampedMm;
+      document.getElementById('hTxSliderLabel').textContent = `${clampedMm} mm`;
+
+      const hint = document.getElementById('hTxRangeHint');
+      if (hint) {
+        hint.textContent = `BTL-3000 ~ TTL (${fmtLenFromM(minTx_m)} ~ ${fmtLenFromM(maxTx_m)})`;
+      }
+      if (clampedMm !== curMm) {
+        inp.hTx_m = clampedMm / 1000;
+        document.getElementById('hTxVal').value = Number(mToCurrentUnit(inp.hTx_m).toFixed(2));
+      }
+      return { minTx_m, maxTx_m };
+    }
+
+    function calcDpAtLevel(H_m, inp) {
+      // Returns ΔP = P_HP - P_LP in Pascals
+      if (state.drum === 'open') {
+        return inp.rhoProc * G_ACCEL * H_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m;
+      }
+      // Closed Drum
+      if (state.leg === 'dry') {
+        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m;
+      }
+      if (state.leg === 'wet') {
+        // HP leg has rhoHpLeg, LP wet leg has rhoSeal
+        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m - inp.rhoSeal * G_ACCEL * (inp.hTap_m - inp.hTx_m);
+      }
+      if (state.leg === 'seal2') {
+        // If same fluid, hTx cancels; if different HP/LP seal fluids, (rhoSeal - rhoHpLeg)*g*hTx applies!
+        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m - inp.rhoSeal * G_ACCEL * (inp.hTap_m - inp.hTx_m);
+      }
+      if (state.leg === 'seal1') {
+        // HP is diaphragm seal (rhoHpLeg). LP is dry gas by default, or custom liquid leg if selected.
+        if (inp.isLpLiquid) {
+          return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m - inp.rhoLpLeg * G_ACCEL * (inp.hTap_m - inp.hTx_m);
+        }
+        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m;
+      }
+      return 0;
+    }
+
+    // =========================================================================
+    // 4. SVG LEVEL SKETCH RENDERER
+    // =========================================================================
+    function renderLevelSketch(inp, lrv_Pa, urv_Pa) {
+      const svg = document.getElementById('levelSketchSvg');
+      const u = inp.dpOutUnit;
+      const f = DP_TO_PA[u];
+      const uLbl = DP_LABELS[u];
+
+      // Cylindrical section between Bottom Tangent Line (tlBot = drumBtl_m) and Top Tangent Line (tlTop = drumTtl_m)
+      const tlTop = 64, tlBot = 224, cylH = tlBot - tlTop; // 160px
+      const headH = 26;
+      const drumX = 152, drumW = 172;
+      const drumH = Math.max(0.05, inp.drumTtl_m - inp.drumBtl_m);
+
+      // Map physical elevations (relative to Drum BTL..TTL) to SVG Y
+      const mapY = (h_m) => {
+        const raw = tlBot - ((h_m - inp.drumBtl_m) / drumH) * cylH;
+        return Math.max(tlTop - 22, Math.min(tlBot + 22, raw));
+      };
+
+      const y0 = mapY(inp.hHp_m);     // HP Nozzle (LRV / 0%)
+      const y100 = mapY(inp.hLp_m);   // LP Nozzle (URV / 100%)
+      const curH = inp.hHp_m + inp.hSpan_m * (inp.simPct / 100);
+      const yCur = mapY(curH);
+      const yTapTop = y100;
+      const drumBot = y0;             // HP Nozzle connection Y
+
+      // Transmitter vertical position bound to [BTL - 3000 mm, TTL]
+      const { minTx_m, maxTx_m } = getTxLimitsM(inp.drumBtl_m, inp.drumTtl_m, inp.hHp_m);
+      const txElev_m = Math.max(inp.drumBtl_m - 3.0, Math.min(inp.drumTtl_m, inp.hHp_m + inp.hTx_m));
+      const yTx = txElev_m >= inp.drumBtl_m
+        ? tlBot - ((txElev_m - inp.drumBtl_m) / drumH) * cylH
+        : tlBot + ((inp.drumBtl_m - txElev_m) / 3.0) * (290 - tlBot);
+      const txX = 435;
+
+      // Drum shell with elliptical heads above/below Tangent Lines
+      const drumShell = state.drum === 'open'
+        ? `<path d="M ${drumX} ${tlTop} V ${tlBot} A ${drumW/2} ${headH} 0 0 0 ${drumX+drumW} ${tlBot} V ${tlTop}" fill="none" stroke="#334155" stroke-width="2.5"/>
+           <line x1="${drumX}" y1="${tlTop}" x2="${drumX+drumW}" y2="${tlTop}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+           <line x1="${drumX}" y1="${tlBot}" x2="${drumX+drumW}" y2="${tlBot}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+           <text x="${drumX-5}" y="${tlTop+3}" text-anchor="end" font-size="8.5" fill="#475569" font-weight="600">TTL ${fmtLenFromM(inp.drumTtl_m)}</text>
+           <text x="${drumX-5}" y="${tlBot+3}" text-anchor="end" font-size="8.5" fill="#475569" font-weight="600">BTL ${fmtLenFromM(inp.drumBtl_m)}</text>
+           <text x="${drumX+drumW/2}" y="${tlTop-18}" text-anchor="middle" font-size="10" fill="#0284c7" font-weight="600">OPEN TO ATMOSPHERE</text>`
+        : `<path d="M ${drumX} ${tlTop} A ${drumW/2} ${headH} 0 0 1 ${drumX+drumW} ${tlTop} V ${tlBot} A ${drumW/2} ${headH} 0 0 1 ${drumX} ${tlBot} Z" fill="none" stroke="#334155" stroke-width="2.5"/>
+           <line x1="${drumX}" y1="${tlTop}" x2="${drumX+drumW}" y2="${tlTop}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+           <line x1="${drumX}" y1="${tlBot}" x2="${drumX+drumW}" y2="${tlBot}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+           <text x="${drumX-5}" y="${tlTop+3}" text-anchor="end" font-size="8.5" fill="#475569" font-weight="600">TTL ${fmtLenFromM(inp.drumTtl_m)}</text>
+           <text x="${drumX-5}" y="${tlBot+3}" text-anchor="end" font-size="8.5" fill="#475569" font-weight="600">BTL ${fmtLenFromM(inp.drumBtl_m)}</text>
+           <text x="${drumX+drumW/2}" y="${tlTop-33}" text-anchor="middle" font-size="10" fill="#475569" font-weight="600">CLOSED DRUM (${fmt(inp.pOp_abs_Pa/100000, 2)} bar(a))</text>`;
+
+      // Liquid fill (from bottom of cylindrical shell up to current level)
+      const liqBot = Math.max(tlBot, yCur);
+      const liqH = Math.max(0, liqBot - yCur);
+      const liquidRect = `<rect x="${drumX+2}" y="${yCur}" width="${drumW-4}" height="${liqH}" fill="rgba(59, 130, 246, 0.25)"/>
+                          <line x1="${drumX+2}" y1="${yCur}" x2="${drumX+drumW-2}" y2="${yCur}" stroke="#2563eb" stroke-width="2"/>`;
+
+      // Impulse / Capillary line colors:
+      // Process liquid = #2563eb (blue), Wet LP = #10b981 (emerald), Seal LP = #f59e0b (amber),
+      // Dry/ATM LP = #94a3b8 (slate), Custom separate HP fluid = #8b5cf6 (violet - distinct from all others)
+      let lpColor = '#94a3b8';
+      let lpDash = 'stroke-dasharray="4 3"';
+      let lpLabelText = 'Dry';
+      if (state.leg === 'wet') {
+        lpColor = '#10b981';
+        lpDash = '';
+        lpLabelText = 'Wet';
+      } else if (state.leg === 'seal2') {
+        lpColor = '#f59e0b';
+        lpDash = '';
+        lpLabelText = 'Seal';
+      } else if (state.leg === 'seal1' && inp.isLpLiquid) {
+        lpColor = '#8b5cf6'; // distinct violet for separate custom LP fluid
+        lpDash = '';
+        lpLabelText = `별도 ${fmt(inp.rhoLpLeg, 0)} kg/m³`;
+      }
+
+      let hpColor = '#2563eb';
+      let hpTag = '공정유체';
+      if (state.leg === 'seal2') {
+        hpColor = '#f59e0b'; // matches LP Seal (#f59e0b)
+        hpTag = 'LP동일 Seal';
+      } else if (state.leg === 'seal1') {
+        hpColor = '#f59e0b'; // HP Seal fluid
+        hpTag = 'HP Seal';
+      } else if (inp.hpLegMode === 'same_lp') {
+        hpColor = state.leg === 'wet' ? '#10b981' : '#10b981';
+        hpTag = 'LP동일';
+      } else if (inp.hpLegMode === 'custom') {
+        hpColor = '#8b5cf6'; // distinct violet for separate custom HP fluid
+        hpTag = '별도유체';
+      }
+
+      let lpLine = '';
+      if (state.drum === 'open') {
+        lpLine = `<line x1="${txX+22}" y1="${yTx-12}" x2="${txX+22}" y2="${yTx-34}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+                  <text x="${txX+26}" y="${yTx-28}" font-size="9.5" fill="#64748b">LP: ATM (Open)</text>`;
+      } else {
+        const lpAnim = inp.isLpLiquid
+          ? `<polyline points="${drumX+drumW},${yTapTop} ${txX+22},${yTapTop} ${txX+22},${yTx-14}" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" class="anim-flow"/>`
+          : '';
+        lpLine = `<polyline points="${drumX+drumW},${yTapTop} ${txX+22},${yTapTop} ${txX+22},${yTx-14}" fill="none" stroke="${lpColor}" stroke-width="2.5" ${lpDash}/>
+                  ${lpAnim}
+                  <circle cx="${drumX+drumW}" cy="${yTapTop}" r="4" fill="${lpColor}"/>
+                  <text x="${drumX+drumW+8}" y="${yTapTop-6}" font-size="10" fill="${lpColor}" font-weight="bold">LP Nozzle (${lpLabelText})</text>`;
+      }
+
+      // Diaphragm Seal flange symbols at actual HP / LP nozzle positions
+      let sealBadges = '';
+      if (state.leg === 'seal2' || state.leg === 'seal1') {
+        sealBadges += `<rect x="${drumX+drumW-3}" y="${drumBot-9}" width="8" height="18" rx="1" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>`;
+      }
+      if (state.leg === 'seal2' && state.drum === 'closed') {
+        sealBadges += `<rect x="${drumX+drumW-3}" y="${yTapTop-9}" width="8" height="18" rx="1" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>`;
+      }
+
+      const midLblY = (y0 - y100 > 34) ? Math.max(y100 + 18, Math.min(y0 - 10, (yCur + y0) / 2 + 4)) : (y0 + y100) / 2 + 4;
+
+      svg.innerHTML = `
+        <!-- Liquid & Drum -->
+        ${liquidRect}
+        ${drumShell}
+
+        <!-- HP (0% / LRV) & LP (100% / URV) Nozzle Level Markers -->
+        <line x1="${drumX}" y1="${y100}" x2="${drumX+drumW}" y2="${y100}" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="${drumX+drumW/2}" y="${y100-5}" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700">LP(100%): ${fmtLenFromM(inp.hLp_m)}</text>
+        <line x1="${drumX}" y1="${y0}" x2="${drumX+drumW}" y2="${y0}" stroke="#059669" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="${drumX+drumW/2}" y="${y0+12}" text-anchor="middle" font-size="9" fill="#059669" font-weight="700">HP(0%): ${fmtLenFromM(inp.hHp_m)}</text>
+
+        <!-- Current Level Label -->
+        <text x="${drumX+drumW/2}" y="${midLblY}" text-anchor="middle" font-size="10" fill="#1d4ed8" font-weight="bold">${inp.simPct}% (${fmtLenFromM(curH)})</text>
+
+        <!-- Nozzle Span Dimension Callout on Left -->
+        <line x1="80" y1="${y0}" x2="80" y2="${y100}" stroke="#475569" stroke-width="1.2"/>
+        <line x1="75" y1="${y0}" x2="85" y2="${y0}" stroke="#475569" stroke-width="1.2"/>
+        <line x1="75" y1="${y100}" x2="85" y2="${y100}" stroke="#475569" stroke-width="1.2"/>
+        <text x="72" y="${(y0+y100)/2+3}" text-anchor="end" font-size="8.5" fill="#334155" font-weight="600">Span ${fmtLenFromM(inp.hSpan_m)}</text>
+
+        <!-- Transmitter Vertical Guide Rail -->
+        <line x1="${txX+6}" y1="45" x2="${txX+6}" y2="295" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="3 3"/>
+        <line x1="${drumX+drumW}" y1="${drumBot}" x2="${txX+30}" y2="${drumBot}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 2"/>
+
+        <!-- HP Impulse / Capillary Line (with animated pulse) -->
+        <polyline points="${drumX+drumW},${drumBot} ${txX-12},${drumBot} ${txX-12},${yTx}" fill="none" stroke="${hpColor}" stroke-width="2.5"/>
+        <polyline points="${drumX+drumW},${drumBot} ${txX-12},${drumBot} ${txX-12},${yTx}" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" class="anim-flow"/>
+        <circle cx="${drumX+drumW}" cy="${drumBot}" r="4" fill="${hpColor}"/>
+        <text x="${drumX+drumW+8}" y="${drumBot+14}" font-size="10" fill="${hpColor}" font-weight="bold">HP Nozzle (${fmt(inp.rhoHpLeg,0)} kg/m³ · ${hpTag})</text>
+
+        <!-- LP Line -->
+        ${lpLine}
+        ${sealBadges}
+
+        <!-- DP Transmitter -->
+        <rect x="${txX-16}" y="${yTx-16}" width="44" height="32" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="${txX+6}" y="${yTx+4}" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">LT</text>
+        <text x="${txX+34}" y="${yTx-8}" font-size="9.5" fill="#334155" font-weight="700">H_tx: ${fmtLenFromM(inp.hTx_m)}</text>
+        <text x="${txX+34}" y="${yTx+5}" font-size="9.5" fill="#4f46e5" font-weight="700">Low(4mA): ${fmt(lrv_Pa/f, 1)} ${uLbl}</text>
+        <text x="${txX+34}" y="${yTx+18}" font-size="9.5" fill="#dc2626" font-weight="700">High(20mA): ${fmt(urv_Pa/f, 1)} ${uLbl}</text>
+      `;
+    }
+
+    // =========================================================================
+    // 5. CHART, TABLES & MAIN CALCULATION
+    // =========================================================================
+    const activePointLabelPlugin = {
+      id: 'activePointLabel',
+      afterDatasetsDraw(chart) {
+        const meta = chart.getDatasetMeta(1);
+        if (!meta || !meta.data || !meta.data[0]) return;
+        const pt = meta.data[0];
+        const info = chart.$activePointInfo;
+        if (!info) return;
+
+        const { ctx, chartArea } = chart;
+        const line1 = `${info.dpText}`;
+        const line2 = `Level ${info.pct}% (${info.levelText})`;
+        ctx.save();
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        const w1 = ctx.measureText(line1).width;
+        ctx.font = '500 10px "Inter", sans-serif';
+        const w2 = ctx.measureText(line2).width;
+        const boxW = Math.max(w1, w2) + 12;
+        const boxH = 32;
+
+        // Place label to the right of dot, flip left if near right edge
+        let bx = pt.x + 10;
+        if (bx + boxW > chartArea.right) {
+          bx = pt.x - boxW - 10;
+        }
+        let by = pt.y - boxH / 2;
+        by = Math.max(chartArea.top + 2, Math.min(chartArea.bottom - boxH - 2, by));
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(line1, bx + 6, by + 5);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '500 10px "Inter", sans-serif';
+        ctx.fillText(line2, bx + 6, by + 18);
+        ctx.restore();
+      }
+    };
+
+    function updateChart(lrv_Pa, urv_Pa, u, simPct, sim_Pa, curDisp_m) {
+      const f = DP_TO_PA[u];
+      const uLbl = DP_LABELS[u];
+      const lineData = [0, 0.25, 0.5, 0.75, 1].map(r => ({
+        x: r * 100,
+        y: (lrv_Pa + (urv_Pa - lrv_Pa) * r) / f
+      }));
+      const curPoint = [{ x: simPct, y: sim_Pa / f }];
+      const info = {
+        dpText: `${fmt(sim_Pa / f, 2)} ${uLbl}`,
+        pct: simPct,
+        levelText: fmtLenFromM(curDisp_m)
+      };
+
+      if (state.chart) {
+        state.chart.data.datasets[0].data = lineData;
+        state.chart.data.datasets[0].label = `ΔP (${uLbl})`;
+        state.chart.data.datasets[1].data = curPoint;
+        state.chart.options.scales.y.title.text = uLbl;
+        state.chart.$activePointInfo = info;
+        state.chart.update('none');
+        return;
+      }
+
+      const ctx = document.getElementById('levelChart').getContext('2d');
+      state.chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          datasets: [
+            {
+              label: `ΔP (${uLbl})`,
+              data: lineData,
+              borderColor: '#4f46e5',
+              backgroundColor: 'rgba(79, 70, 229, 0.1)',
+              fill: true,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#4f46e5',
+              tension: 0
+            },
+            {
+              label: '현재 시뮬레이션 위치',
+              data: curPoint,
+              showLine: false,
+              pointRadius: 7,
+              pointHoverRadius: 8,
+              pointBackgroundColor: '#059669',
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: {
+            legend: { display: true, labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                title: (items) => `Level ${items[0].parsed.x}%`,
+                label: (item) => `${fmt(item.parsed.y, 2)} ${uLbl}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 25, callback: (v) => `${v}%` },
+              title: { display: true, text: 'Level (%)', font: { size: 11 } }
+            },
+            y: { title: { display: true, text: uLbl, font: { size: 11 } } }
+          }
+        },
+        plugins: [activePointLabelPlugin]
+      });
+      state.chart.$activePointInfo = info;
+      state.chart.update('none');
+    }
+
+    function runCalculation() {
+      const inp = getInputs();
+      if (inp.rhoProc <= 0 || inp.hSpan_m <= 0) return;
+      syncTxBounds(inp);
+
+      const lrv_Pa = calcDpAtLevel(inp.h0_m, inp);
+      const urv_Pa = calcDpAtLevel(inp.h0_m + inp.hSpan_m, inp);
+      const span_Pa = urv_Pa - lrv_Pa;
+      const curH_m = inp.h0_m + inp.hSpan_m * (inp.simPct / 100);
+      const curDisp_m = inp.hHp_m + inp.hSpan_m * (inp.simPct / 100);
+      const sim_Pa = calcDpAtLevel(curH_m, inp);
+      const simMa = 4 + 16 * (inp.simPct / 100);
+
+      const u = inp.dpOutUnit;
+      const f = DP_TO_PA[u];
+      const uLbl = DP_LABELS[u];
+
+      document.getElementById('kpiLrvVal').textContent = `${fmt(lrv_Pa / f, 2)} ${uLbl}`;
+      document.getElementById('kpiLrvSub').textContent = `${fmt(lrv_Pa / 1000, 3)} kPa`;
+      document.getElementById('kpiUrvVal').textContent = `${fmt(urv_Pa / f, 2)} ${uLbl}`;
+      document.getElementById('kpiUrvSub').textContent = `${fmt(urv_Pa / 1000, 3)} kPa`;
+      document.getElementById('kpiSpanVal').textContent = `${fmt(span_Pa / f, 2)} ${uLbl}`;
+      document.getElementById('kpiSpanSub').textContent = `${fmt(span_Pa / 1000, 3)} kPa`;
+
+      const shiftType = lrv_Pa < -1e-3 ? 'Zero Elevation (-)' : lrv_Pa > 1e-3 ? 'Zero Suppression (+)' : 'Zero Based (0)';
+      document.getElementById('kpiShiftVal').textContent = shiftType;
+      document.getElementById('kpiShiftSub').textContent = `0% 오프셋: ${fmt(lrv_Pa / f, 2)} ${uLbl}`;
+
+      document.getElementById('simPctLabel').textContent = inp.simPct;
+      document.getElementById('kpiSimVal').textContent = `${fmt(sim_Pa / f, 2)} ${uLbl}`;
+      document.getElementById('kpiSimMa').textContent = `${simMa.toFixed(2)} mA`;
+      document.getElementById('simHeightLabel').textContent = fmtLenFromM(curDisp_m);
+
+      const pInfo = P1_UNITS[inp.pOpUnit] || P1_UNITS.bar_g;
+      const pDisp = state.drum === 'open' ? 0 : inp.pOp_raw;
+      document.getElementById('kpiPopVal').textContent = state.drum === 'open' ? '0.00 bar(g)' : `${fmt(pDisp, pInfo.factor >= 1e5 ? 3 : 2)} ${pInfo.label}`;
+      document.getElementById('kpiPopSub').textContent = `${fmt(inp.pOp_abs_Pa / 1000, 1)} kPa(a) · ${fmt(inp.pOp_abs_Pa / 1e6, 4)} MPa(a)`;
+
+      // Multi-unit table
+      const units = ['mmH2O', 'inH2O', 'kPa', 'mbar', 'bar', 'psi', 'kgcm2'];
+      document.getElementById('multiUnitBody').innerHTML = units.map(uk => {
+        const fk = DP_TO_PA[uk];
+        const dec = (uk === 'bar' || uk === 'kgcm2') ? 4 : 2;
+        return `
+          <tr>
+            <td class="py-1.5 pr-3 font-sans font-medium text-slate-700">${DP_LABELS[uk]}</td>
+            <td class="py-1.5 px-3 text-right">${fmt(lrv_Pa / fk, dec)}</td>
+            <td class="py-1.5 px-3 text-right">${fmt(urv_Pa / fk, dec)}</td>
+            <td class="py-1.5 pl-3 text-right font-semibold text-indigo-700">${fmt(span_Pa / fk, dec)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Validation Checks
+      const checks = [];
+      const vendor = document.getElementById('vendorSelect').value;
+      const fluidId = document.getElementById('fillFluidSelect').value;
+      const fluidObj = getActiveFluidList(vendor).find(x => x.id === fluidId);
+
+      if (state.leg === 'wet' || state.leg === 'seal2' || state.leg === 'seal1') {
+        if (fluidObj) {
+          const tLbl = T_LABELS[inp.tUnit] || '°C';
+          if (inp.tProc < fluidObj.tMin || inp.tProc > fluidObj.tMax) {
+            checks.push({ level: 'err', msg: `공정 온도(${fmt(inp.tProcRaw, 1)}${tLbl} / ${fmt(inp.tProc, 1)}°C)가 선택된 실 유체 허용 범위(${fluidObj.tMin} ~ ${fluidObj.tMax}°C)를 벗어났습니다.` });
+          } else {
+            checks.push({ level: 'ok', msg: `공정 온도(${fmt(inp.tProcRaw, 1)}${tLbl})가 실 유체 허용 범위(${fluidObj.tMin} ~ ${fluidObj.tMax}°C) 내에 있습니다.` });
+          }
+          if (typeof fluidObj.aMin === 'number' && typeof fluidObj.aMax === 'number') {
+            if (inp.tAmb < fluidObj.aMin || inp.tAmb > fluidObj.aMax) {
+              checks.push({ level: 'err', msg: `외기 온도(${fmt(inp.tAmbRaw, 1)}${tLbl} / ${fmt(inp.tAmb, 1)}°C)가 선택된 모델의 외기 허용 범위(${fluidObj.aMin} ~ ${fluidObj.aMax}°C)를 벗어났습니다.` });
+            }
+          }
+        }
+      }
+      if (inp.hHp_m < inp.drumBtl_m || inp.hLp_m > inp.drumTtl_m) {
+        checks.push({ level: 'warn', msg: `노즐 위치(HP ${fmtLenFromM(inp.hHp_m)} ~ LP ${fmtLenFromM(inp.hLp_m)})가 드럼 T.L. 범위(${fmtLenFromM(inp.drumBtl_m)} ~ ${fmtLenFromM(inp.drumTtl_m)})를 벗어났습니다.` });
+      }
+      if (state.drum === 'closed' && (inp.h0_m + inp.hSpan_m) > inp.hTap_m) {
+        checks.push({ level: 'warn', msg: `100% 레벨(${fmtLenFromM(inp.h0_m + inp.hSpan_m)})이 상부 Tap 거리(${fmtLenFromM(inp.hTap_m)})보다 높습니다.` });
+      }
+      if (inp.rhoSeal >= inp.rhoProc && (state.leg === 'wet' || state.leg === 'seal2')) {
+        checks.push({ level: 'ok', msg: `실 유체 밀도(${fmt(inp.rhoSeal, 1)} kg/m³) ≥ 공정 밀도(${fmt(inp.rhoProc, 1)} kg/m³): LRV/URV가 음수(-) 범위로 형성됩니다.` });
+      }
+      if (state.leg === 'seal2' && inp.pOp_abs_Pa < ATM_PA && inp.hTap_m > 0) {
+        checks.push({ level: 'warn', msg: `진공 운전(${fmt(inp.pOp_abs_Pa/1000, 1)} kPa(a)) 시 상부 Diaphragm Seal에 Capillary 수두 음압이 걸리므로 트랜스미터를 하부 Tap 아래에 설치하세요.` });
+      }
+
+      document.getElementById('validationBox').innerHTML = checks.map(c => {
+        const cls = c.level === 'ok' ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : c.level === 'warn' ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-rose-50 text-rose-800 border-rose-200';
+        const icon = c.level === 'ok' ? '✓' : '!';
+        return `<div class="text-xs px-3 py-1.5 rounded-lg border ${cls} flex items-center gap-2"><span class="font-bold">${icon}</span><span>${c.msg}</span></div>`;
+      }).join('');
+
+      document.getElementById('configBadge').textContent = `${state.drum === 'closed' ? 'Closed' : 'Open'} · ${state.leg.toUpperCase()}`;
+      document.getElementById('sketchSubtitle').textContent = `${state.drum === 'closed' ? '밀폐형 드럼' : '개방형 탱크'} | ${fluidObj ? fluidObj.name : ''}`;
+
+      state.lastCalc = { inp, lrv_Pa, urv_Pa, span_Pa, fluidObj };
+      renderLevelSketch(inp, lrv_Pa, urv_Pa);
+      updateChart(lrv_Pa, urv_Pa, u, inp.simPct, sim_Pa, curDisp_m);
+    }
+
+    // =========================================================================
+    // 6. A4 DATASHEET BUILDER
+    // =========================================================================
+    function buildDatasheet() {
+      const lc = state.lastCalc;
+      if (!lc) return;
+      const { inp, lrv_Pa, urv_Pa, span_Pa, fluidObj } = lc;
+      const u = inp.dpOutUnit;
+      const f = DP_TO_PA[u];
+      const uLbl = DP_LABELS[u];
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      const tagNo = document.getElementById('dsTagNo').value || '-';
+      const service = document.getElementById('dsService').value || '-';
+      const fluidName = document.getElementById('dsFluid').value || '-';
+      const jobSpec = document.getElementById('dsJobSpec').value || '-';
+      const customNotes = document.getElementById('dsNotes').value.trim();
+      const vSel = document.getElementById('vendorSelect');
+      const vendorText = vSel.value === 'yokogawa'
+        ? `Yokogawa · ${document.getElementById('yokModelSelect').selectedOptions[0].text}`
+        : vSel.selectedOptions[0].text;
+      const noteLine = customNotes || `1. Calibration Range: ${fmt(lrv_Pa/f, 2)} to ${fmt(urv_Pa/f, 2)} ${uLbl} (Span: ${fmt(span_Pa/f, 2)} ${uLbl}) | 4~20 mA DC`;
+
+      const svgClone = document.getElementById('levelSketchSvg').outerHTML.replace('class="w-full h-auto max-h-[340px]"', 'style="width:100%; height:auto; min-height:105mm; max-height:132mm; display:block; margin:0 auto;"');
+
+      document.getElementById('datasheetSheet').innerHTML = `
+        <div class="text-right text-[10px] text-slate-500 mb-1">Level Calculation</div>
+        <table class="a4-table border border-slate-800">
+          <colgroup>
+            <col style="width: 18%;">
+            <col style="width: 32%;">
+            <col style="width: 17%;">
+            <col style="width: 17%;">
+            <col style="width: 16%;">
+          </colgroup>
+          <tr>
+            <td colspan="2" class="border border-slate-800 p-2.5 align-top">
+              <div class="text-[11px] text-slate-600">Data sheet for</div>
+              <div class="text-base font-bold tracking-wide mt-1">LEVEL TRANSMITTER (DP TYPE)</div>
+            </td>
+            <td class="border border-slate-800 p-2 align-top text-center">
+              <div class="grid grid-cols-3 border-b border-slate-400 pb-0.5 font-semibold text-[9.5px]"><span>NO</span><span>BY</span><span>DATE</span></div>
+              <div class="grid grid-cols-3 pt-1 mono text-[9.5px]"><span>0</span><span>SJL</span><span>${todayStr}</span></div>
+            </td>
+            <td colspan="2" class="border border-slate-800 p-2 align-top text-[10px] space-y-0.5">
+              <div><span class="font-semibold">JOB / SPEC:</span> ${jobSpec}</div>
+              <div><span class="font-semibold">DATE:</span> ${todayStr}</div>
+              <div><span class="font-semibold">BY:</span> Sangju Lee</div>
+            </td>
+          </tr>
+          <tr class="bg-slate-50">
+            <td colspan="2" class="border border-slate-800 p-2 space-y-0.5">
+              <div><span class="inline-block w-24 font-semibold">Tag. No. :</span> <span class="mono font-bold">${tagNo}</span></div>
+              <div><span class="inline-block w-24 font-semibold">Service :</span> ${service}</div>
+            </td>
+            <td colspan="3" class="border border-slate-800 p-2 space-y-0.5">
+              <div><span class="inline-block w-28 font-semibold">Drum / Leg Type :</span> ${state.drum.toUpperCase()} / ${state.leg.toUpperCase()}</div>
+              <div><span class="inline-block w-28 font-semibold">Process Fluid :</span> ${fluidName}</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-slate-800 p-2 font-bold bg-slate-100 align-top">PROCESS &amp; SEAL</td>
+            <td colspan="4" class="border border-slate-800 p-2">
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+                <div><span class="inline-block w-36 text-slate-600">Process Liquid ρ :</span> <span class="mono font-semibold">${fmt(inp.rhoProc, 2)} kg/m³</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Upper Gas Density :</span> <span class="mono">${fmt(inp.rhoGas, 2)} kg/m³</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Operating Pressure :</span> <span class="mono">${state.drum === 'open' ? '0 bar(g) (ATM)' : `${fmt(inp.pOp_raw, 3)} ${(P1_UNITS[inp.pOpUnit]||P1_UNITS.bar_g).label} (${fmt(inp.pOp_abs_Pa/1e6, 4)} MPa(a))`}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Proc / Amb Temp :</span> <span class="mono">${fmt(inp.tProcRaw, 1)} ${T_LABELS[inp.tUnit]||'°C'} / ${fmt(inp.tAmbRaw, 1)} ${T_LABELS[inp.tUnit]||'°C'} (${fmt(inp.tProc, 1)}°C / ${fmt(inp.tAmb, 1)}°C)</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Vendor / Seal System :</span> ${vendorText}</div>
+                <div><span class="inline-block w-36 text-slate-600">Fill / Seal Fluid :</span> ${fluidObj ? fluidObj.name : 'Custom'}</div>
+                <div><span class="inline-block w-36 text-slate-600">HP / LP Leg Density :</span> <span class="mono font-semibold">${fmt(inp.rhoHpLeg, 1)} / ${inp.isLpLiquid ? fmt(inp.rhoLpLeg, 1) : 'Dry'} kg/m³</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Fluid Temp Limit :</span> <span class="mono">${fluidObj ? fluidObj.tMin + ' ~ ' + fluidObj.tMax + ' °C' : '-'}</span></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-slate-800 p-2 font-bold bg-slate-100 align-top">CALIBRATION</td>
+            <td colspan="4" class="border border-slate-800 p-2">
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+                <div><span class="inline-block w-36 text-slate-600">Drum BTL (0점) :</span> <span class="mono">${fmtLenFromM(inp.drumBtl_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Drum TTL (상단 T.L.) :</span> <span class="mono">${fmtLenFromM(inp.drumTtl_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">HP Pos. (LRV / 0%) :</span> <span class="mono">${fmtLenFromM(inp.hHp_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">LP Pos. (URV / 100%) :</span> <span class="mono">${state.drum === 'open' ? 'Open Top' : fmtLenFromM(inp.hLp_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Level Span (LP - HP) :</span> <span class="mono">${fmtLenFromM(inp.hSpan_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">LT Position (H_tx) :</span> <span class="mono">${fmtLenFromM(inp.hTx_m)}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">LRV (0% · 4 mA) :</span> <span class="mono font-bold">${fmt(lrv_Pa/f, 3)} ${uLbl}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">URV (100% · 20 mA) :</span> <span class="mono font-bold">${fmt(urv_Pa/f, 3)} ${uLbl}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Calibrated Span :</span> <span class="mono font-bold">${fmt(span_Pa/f, 3)} ${uLbl}</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Span (kPa) :</span> <span class="mono">${fmt(span_Pa/1000, 3)} kPa</span></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="border border-slate-800 p-2 font-bold bg-slate-100 align-top">LEVEL SKETCH</td>
+            <td colspan="4" class="border border-slate-800 p-3 text-center align-middle" style="height: 118mm;">
+              ${svgClone}
+            </td>
+          </tr>
+          <tr style="height: 100%;">
+            <td colspan="5" class="border border-slate-800 p-2.5 align-top">
+              <div class="h-full flex flex-col justify-between min-h-[24mm]">
+                <div>
+                  <div class="font-bold mb-1">Notes</div>
+                  <div class="mono text-[10px] text-slate-800">${noteLine}</div>
+                </div>
+                <div class="pt-3 mt-3 border-t border-slate-200 flex justify-between items-end text-[9.5px] text-slate-600">
+                  <span class="font-semibold text-slate-800">Produced by Sangju Lee (toomang1@naver.com)</span>
+                  <span>PRINTED: ${todayStr}</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // 7. EVENT BINDINGS & INIT
+    // =========================================================================
+    function populateFillFluids(selectedId = null) {
+      const vendor = document.getElementById('vendorSelect').value;
+      document.getElementById('yokModelWrap').classList.toggle('hidden', vendor !== 'yokogawa');
+      const sel = document.getElementById('fillFluidSelect');
+      const list = getActiveFluidList(vendor);
+      sel.innerHTML = list.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+      if (selectedId && list.some(f => f.id === selectedId)) {
+        sel.value = selectedId;
+      }
+      applySelectedFillFluid();
+    }
+
+    function applySelectedFillFluid() {
+      const vendor = document.getElementById('vendorSelect').value;
+      const fluidId = document.getElementById('fillFluidSelect').value;
+      const item = getActiveFluidList(vendor).find(f => f.id === fluidId);
+      if (!item) return;
+
+      if (vendor !== 'custom') {
+        const u = document.getElementById('rhoSealUnit').value;
+        const val = u === 'kg/m3' ? item.sg * 1000 : item.sg;
+        document.getElementById('rhoSealVal').value = Number(val.toFixed(4));
+      }
+      document.getElementById('sealTempRangeBox').textContent = `${item.tMin} ~ ${item.tMax} °C`;
+      document.getElementById('fillFluidMeta').textContent = `SG: ${item.sg} (${(item.sg * 1000).toFixed(1)} kg/m³) · ${item.note}`;
+      runCalculation();
+    }
+
+    function setDrum(drum) {
+      state.drum = drum;
+      const cBtn = document.getElementById('drumClosedBtn');
+      const oBtn = document.getElementById('drumOpenBtn');
+      if (drum === 'closed') {
+        cBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm';
+        oBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      } else {
+        oBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm';
+        cBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      }
+      const isOpen = drum === 'open';
+      document.getElementById('hTapGroup').classList.toggle('hidden', isOpen);
+      document.getElementById('rhoGasGroup').classList.toggle('hidden', isOpen);
+      document.querySelector('[data-leg="dry"]').classList.toggle('hidden', isOpen);
+      document.querySelector('[data-leg="seal2"]').classList.toggle('hidden', isOpen);
+      if (isOpen && (state.leg === 'dry' || state.leg === 'seal2')) {
+        setLeg('seal1');
+        return;
+      }
+      if (state.leg === 'seal1') {
+        setLeg('seal1');
+        return;
+      }
+      runCalculation();
+    }
+
+    function setLeg(leg) {
+      state.leg = leg;
+      document.querySelectorAll('.leg-btn').forEach(btn => {
+        if (btn.dataset.leg === leg) {
+          btn.className = 'leg-btn py-2 px-2.5 rounded-lg text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm';
+        } else {
+          btn.className = 'leg-btn py-2 px-2.5 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+        }
+      });
+      document.getElementById('legDesc').textContent = LEG_DESCS[leg];
+      const needsSeal = leg !== 'dry';
+      document.getElementById('sealFluidCard').classList.toggle('opacity-50', !needsSeal);
+      document.getElementById('sealTempBadge').textContent = leg === 'wet' ? 'Wet Leg' : leg === 'dry' ? 'Dry (미사용)' : 'Diaphragm Seal';
+      const titleEl = document.getElementById('sealCardTitle');
+      const lblEl = document.getElementById('rhoSealLabel');
+      const secLbl = document.getElementById('secLegLabel');
+      const secSel = document.getElementById('hpLegMode');
+      const secHint = document.getElementById('secLegHint');
+      secSel.disabled = false;
+      secHint.classList.add('hidden');
+
+      if (leg === 'wet') {
+        titleEl.textContent = '2. LP 레그 유체 / Seal Fluid (Wet Leg)';
+        lblEl.innerHTML = 'LP 레그 유체 밀도 (ρ<sub>LP,wet</sub>)';
+        secLbl.innerHTML = 'HP 레그 유체 (ρ<sub>HP,leg</sub>)';
+        secSel.innerHTML = `
+          <option value="proc" selected>공정 액체와 동일 (ρ_proc)</option>
+          <option value="same_lp">LP 실 유체와 동일 (ρ_LP,seal)</option>
+          <option value="custom">별도 실 유체 직접 입력</option>
+        `;
+        secSel.value = 'proc';
+      } else if (leg === 'dry') {
+        titleEl.textContent = '2. 실 유체 및 제조사별 Diaphragm Seal (Dry 미사용)';
+        lblEl.innerHTML = 'LP 실 유체 밀도 (ρ<sub>LP,seal</sub>)';
+        secLbl.innerHTML = 'HP 레그 유체 (ρ<sub>HP,leg</sub>)';
+        secSel.innerHTML = `
+          <option value="proc" selected>공정 액체와 동일 (ρ_proc)</option>
+          <option value="custom">별도 실 유체 직접 입력</option>
+        `;
+        secSel.value = 'proc';
+      } else if (leg === 'seal2') {
+        titleEl.textContent = '2. 실 유체 및 제조사별 Diaphragm Seal (2-Seal)';
+        lblEl.innerHTML = 'HP/LP 실 유체 밀도 (ρ<sub>seal</sub>)';
+        secLbl.innerHTML = 'HP 레그 유체 (ρ<sub>HP,leg</sub>)';
+        secSel.innerHTML = `<option value="same_lp" selected>LP 실 유체와 동일 (변경 불가)</option>`;
+        secSel.value = 'same_lp';
+        secSel.disabled = true;
+        secHint.textContent = '2-Seal 방식은 HP/LP 양측 캐필러리에 동일한 실 유체가 공장 봉입됩니다.';
+        secHint.classList.remove('hidden');
+      } else {
+        titleEl.textContent = '2. 실 유체 및 제조사별 Diaphragm Seal (1-Seal HP)';
+        lblEl.innerHTML = 'HP 실 유체 밀도 (ρ<sub>HP,seal</sub>)';
+        secLbl.innerHTML = 'LP 레그 유체 (ρ<sub>LP,leg</sub>)';
+        if (state.drum === 'open') {
+          secSel.innerHTML = `<option value="dry" selected>대기 개방 (ATM)</option>`;
+          secSel.value = 'dry';
+          secSel.disabled = true;
+        } else {
+          secSel.innerHTML = `
+            <option value="dry" selected>Dry (기체/건식 레그)</option>
+            <option value="custom">별도 실 유체 직접 입력</option>
+          `;
+          secSel.value = 'dry';
+        }
+      }
+      document.getElementById('hpCustomWrap').classList.add('hidden');
+      runCalculation();
+    }
+
+    document.getElementById('drumClosedBtn').addEventListener('click', () => setDrum('closed'));
+    document.getElementById('drumOpenBtn').addEventListener('click', () => setDrum('open'));
+    document.querySelectorAll('.leg-btn').forEach(btn => btn.addEventListener('click', () => setLeg(btn.dataset.leg)));
+
+    document.getElementById('vendorSelect').addEventListener('change', () => populateFillFluids());
+    document.getElementById('yokModelSelect').addEventListener('change', () => populateFillFluids());
+    document.getElementById('fillFluidSelect').addEventListener('change', applySelectedFillFluid);
+    document.getElementById('hpLegMode').addEventListener('change', (e) => {
+      document.getElementById('hpCustomWrap').classList.toggle('hidden', e.target.value !== 'custom');
+      runCalculation();
+    });
+    document.getElementById('rhoHpSealVal').addEventListener('input', runCalculation);
+
+    // Sync H_tx slider <-> H_tx input
+    document.getElementById('hTxSlider').addEventListener('input', (e) => {
+      const mm = parseFloat(e.target.value);
+      const lenU = document.getElementById('lenUnit').value;
+      const converted = lenU === 'm' ? mm / 1000 : lenU === 'in' ? mm / 25.4 : mm;
+      document.getElementById('hTxVal').value = Number(converted.toFixed(2));
+      document.getElementById('hTxSliderLabel').textContent = `${mm} mm`;
+      runCalculation();
+    });
+
+    document.getElementById('hTxVal').addEventListener('input', () => {
+      runCalculation();
+    });
+
+
+
+    document.getElementById('presetSelect').addEventListener('change', (e) => {
+      const p = PRESETS[e.target.value];
+      if (!p) return;
+      document.getElementById('lenUnit').value = 'mm';
+      document.getElementById('drumBtlVal').value = p.btl;
+      document.getElementById('drumTtlVal').value = p.ttl;
+      document.getElementById('h0Val').value = p.h0;
+      document.getElementById('hSpanVal').value = p.hSpan;
+      document.getElementById('hTapVal').value = p.hTap;
+      document.getElementById('hTxVal').value = p.hTx;
+      document.getElementById('hTxSliderLabel').textContent = `${p.hTx} mm`;
+      document.getElementById('rhoProcVal').value = p.rhoProc;
+      document.getElementById('rhoProcUnit').value = 'kg/m3';
+      document.getElementById('rhoGasVal').value = p.rhoGas;
+      document.getElementById('pOpVal').value = p.pOp;
+      document.getElementById('pOpUnit').value = p.pUnit;
+      document.getElementById('tUnit').value = 'C';
+      prevTUnit = 'C';
+      document.getElementById('tProcVal').value = p.tProc;
+      document.getElementById('tAmbVal').value = p.tAmb;
+      document.getElementById('vendorSelect').value = p.vendor;
+      setDrum(p.drum);
+      setLeg(p.leg);
+      populateFillFluids(p.fluid);
+    });
+
+    // Linked elevation formulas:
+    // HP or LP changed -> SPAN = LP - HP
+    // SPAN changed -> LP = HP + SPAN
+    document.getElementById('h0Val').addEventListener('input', () => {
+      const hp = parseFloat(document.getElementById('h0Val').value) || 0;
+      const lp = parseFloat(document.getElementById('hTapVal').value) || 0;
+      if (state.drum === 'open') {
+        const span = parseFloat(document.getElementById('hSpanVal').value) || 0;
+        document.getElementById('hTapVal').value = Number((hp + span).toFixed(4));
+      } else {
+        document.getElementById('hSpanVal').value = Number((lp - hp).toFixed(4));
+      }
+      runCalculation();
+    });
+    document.getElementById('hTapVal').addEventListener('input', () => {
+      const hp = parseFloat(document.getElementById('h0Val').value) || 0;
+      const lp = parseFloat(document.getElementById('hTapVal').value) || 0;
+      document.getElementById('hSpanVal').value = Number((lp - hp).toFixed(4));
+      runCalculation();
+    });
+    document.getElementById('hSpanVal').addEventListener('input', () => {
+      const hp = parseFloat(document.getElementById('h0Val').value) || 0;
+      const span = parseFloat(document.getElementById('hSpanVal').value) || 0;
+      document.getElementById('hTapVal').value = Number((hp + span).toFixed(4));
+      runCalculation();
+    });
+
+    ['drumBtlVal', 'drumTtlVal', 'lenUnit', 'hTxVal', 'rhoProcVal', 'rhoProcUnit', 'rhoGasVal', 'rhoSealVal', 'rhoSealUnit', 'pOpVal', 'pOpUnit', 'tProcVal', 'tAmbVal', 'tUnit', 'dpOutUnit', 'simSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runCalculation);
+      document.getElementById(id).addEventListener('change', runCalculation);
+    });
+
+    document.getElementById('toggleDsBtn').addEventListener('click', () => {
+      document.getElementById('dsFieldsBody').classList.toggle('hidden');
+    });
+    document.getElementById('extractionBtn').addEventListener('click', () => {
+      buildDatasheet();
+      document.getElementById('datasheetModal').classList.remove('hidden');
+    });
+    document.getElementById('closeDsModalBtn').addEventListener('click', () => {
+      document.getElementById('datasheetModal').classList.add('hidden');
+    });
+    document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+
+    let prevTUnit = 'C';
+    document.getElementById('tUnit').addEventListener('change', (e) => {
+      const nextU = e.target.value;
+      const pEl = document.getElementById('tProcVal');
+      const aEl = document.getElementById('tAmbVal');
+      const pC = tempToC(parseFloat(pEl.value) || 0, prevTUnit);
+      const aC = tempToC(parseFloat(aEl.value) || 0, prevTUnit);
+      pEl.value = Number(cToTemp(pC, nextU).toFixed(2));
+      aEl.value = Number(cToTemp(aC, nextU).toFixed(2));
+      prevTUnit = nextU;
+      runCalculation();
+    });
+
+    // Init
+    setLeg('wet');
+    populateFillFluids('eg50');
+  </script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>
