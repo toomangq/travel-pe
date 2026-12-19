@@ -1,0 +1,2 @@
+// TRAVEL P.E. 관리자 키 — scripts/set_admin_key.py 가 만든다. GitHub 토큰을 관리자 비밀번호로 암호화한 것 (원문 없음).
+window.TRAVELPE_ADMIN = {"v": 1, "iter": 600000, "salt": "G23i+WSRSXq+oSve27BQTQ==", "iv": "PVfvjcjyuLKveTds", "data": "dPx0f46MX+5JmLxc0UXAfMkUPI6sL+82diwSKK8OGKdU5oo7pLm04IHpLUIi09qMVk0mkrmGb9zc1/e3HP/be1/nlqw/ZOrfbhPZFP9XwGQPulGMfCSYnDETdD8K5qa07XPdJaX+CeagQ575Bg==", "repo": "toomangq/travel-pe", "branch": "main"};
