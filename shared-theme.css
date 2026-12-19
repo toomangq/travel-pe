@@ -1,6 +1,6 @@
 /* ==========================================================================
    TRAVEL P.E. (트래블기술사) — Unified Design System
-   produced by Sangju
+   produced by Travel P.E.
    Shared across index.html (Main Portal), travel.html, instrumentation.html,
    the engineering tool pages and travel/world/<slug>/ blog pages.
    ========================================================================== */
@@ -302,5 +302,37 @@
   }
   .sj-nav-link {
     padding: 7px 8px;
+  }
+}
+
+/* ==========================================================================
+   Calculation disclaimer — engineering tool pages (body.sj-tool-page)
+   Screen: line in the suite footer. Print / PDF: bottom margin of every A4
+   page via a named page, so travel/blog pages are not affected.
+   ========================================================================== */
+.sj-calc-disclaimer {
+  flex-basis: 100%;
+  font-family: var(--sj-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.dark .sj-calc-disclaimer {
+  color: #fbbf24;
+}
+
+@media print {
+  html body.sj-tool-page {
+    page: sj-tool;
+  }
+}
+
+@page sj-tool {
+  @bottom-center {
+    content: "모든 계산은 사용자가 직접 검토/검증 필요합니다.";
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    font-size: 8pt;
+    color: #475569;
   }
 }

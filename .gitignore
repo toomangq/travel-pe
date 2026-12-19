@@ -4,3 +4,4 @@ desktop.ini
 *.tmp
 *.bak
 *.edited-*.html
+.omc/

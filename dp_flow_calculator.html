@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP Flow Element Calculator (Orifice · Venturi · Nozzle · Pitot) · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Sangju</title>
-  <meta name="description" content="Orifice·Venturi·Nozzle·Pitot 차압식 유량계 구경·유량·차압 계산 (ISO 5167) — TRAVEL P.E. (트래블기술사) 2. 계측제어 Engineering Tool | produced by Sangju" />
+  <title>DP Flow Element Calculator (Orifice · Venturi · Nozzle · Pitot) · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.</title>
+  <meta name="description" content="Orifice·Venturi·Nozzle·Pitot 차압식 유량계 구경·유량·차압 계산 (ISO 5167) — TRAVEL P.E. (트래블기술사) 2. 계측제어 Engineering Tool | produced by Travel P.E." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="shared-theme.css" />
   <style id="sj-offline-and-print-styles">
@@ -140,7 +140,7 @@
 
     /* =========================================================================
        A4 PRINT / PDF STYLES — BOTH DIRECT PRINT & DATASHEET EXTRACTION MODAL
-       Guarantees "produced by Sangju" is visibly rendered at the top of A4 PDF.
+       Guarantees "produced by Travel P.E." is visibly rendered at the top of A4 PDF.
        ========================================================================= */
     @media print {
       * {
@@ -273,7 +273,7 @@
       </div>
       <div class="sj-portal-credit" aria-label="Author attribution">
         <span class="sj-portal-credit-dot" aria-hidden="true"></span>
-        <span>produced by Sangju</span>
+        <span>produced by Travel P.E.</span>
       </div>
     </div>
   </nav>
@@ -284,7 +284,7 @@
       <div class="sj-print-banner-title">FE-201 · DP Flow Element Calculation Report (ISO 5167 / ASME MFC-3M)</div>
       <div id="printBannerMeta" style="font-size:10px;color:#475569;margin-top:2px;">Orifice · Venturi · Flow Nozzle · Pitot Tube</div>
     </div>
-    <div class="sj-print-banner-credit">produced by Sangju</div>
+    <div class="sj-print-banner-credit">produced by Travel P.E.</div>
   </div>
 
   <!-- Header -->
@@ -296,7 +296,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-semibold leading-tight">DP Flow Element Calculator</h1>
-          <p class="text-xs text-slate-400">ISO 5167-2/3/4 · ASME MFC-3M / MFC-12M 차압 유량계 계산기 · <span class="text-sky-300 font-medium">produced by Sangju</span></p>
+          <p class="text-xs text-slate-400">ISO 5167-2/3/4 · ASME MFC-3M / MFC-12M 차압 유량계 계산기 · <span class="text-sky-300 font-medium">produced by Travel P.E.</span></p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2 sj-no-print">
@@ -884,8 +884,9 @@
 
   <footer class="sj-suite-footer">
     <div class="sj-suite-footer-inner">
+      <span class="sj-calc-disclaimer">⚠ 모든 계산은 사용자가 직접 검토/검증 필요합니다.</span>
       <span>FE-201 · DP Flow Element Calculator (ISO 5167-2/3/4 · ASME MFC-3M / MFC-12M) · Engineering Tool Suite</span>
-      <span class="sj-suite-footer-credit">produced by Sangju</span>
+      <span class="sj-suite-footer-credit">produced by Travel P.E.</span>
     </div>
   </footer>
 
@@ -2750,7 +2751,7 @@
         const dpLabel = DP_LABELS[lc.inp.dp_unit] || lc.inp.dp_unit;
         const tagNo = (document.getElementById('dsTagNo').value || 'FE-201').replace(/[^a-zA-Z0-9_-]/g, '_');
         const lines = [
-          'FE-201 DP Flow Element Calculation Summary (produced by Sangju)',
+          'FE-201 DP Flow Element Calculation Summary (produced by Travel P.E.)',
           `Tag No,${document.getElementById('dsTagNo').value || '-'}`,
           `Element,${lc.elemMeta.name}`,
           `Standard,${lc.elemMeta.std}`,
@@ -2855,7 +2856,7 @@
 
         document.getElementById('datasheetSheet').innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:6px;margin-bottom:8px;">
-            <span class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:#0f172a;">produced by Sangju</span>
+            <span class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.03em;color:#0f172a;">produced by Travel P.E.</span>
             <span style="font-size:10px;font-weight:600;color:#475569;">FE-201 · Flow Element Calculation &amp; Data Sheet</span>
           </div>
           <table class="a4-table border border-slate-800">
@@ -2985,7 +2986,7 @@
                     <div class="mono text-[9.5px] text-slate-800 leading-relaxed">${noteLine}</div>
                   </div>
                   <div class="pt-3 mt-3 border-t border-slate-200 flex justify-between items-end text-[9.5px] text-slate-600">
-                    <span class="font-semibold text-slate-800">produced by Sangju (toomang1@naver.com)</span>
+                    <span class="font-semibold text-slate-800">Produced by Travel P.E.</span>
                     <span>ISO 5167 / ASME MFC-3M · PRINTED: ${todayStr}</span>
                   </div>
                 </div>
