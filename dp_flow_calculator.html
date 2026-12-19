@@ -7,6 +7,7 @@
   <meta name="description" content="Orifice·Venturi·Nozzle·Pitot 차압식 유량계 구경·유량·차압 계산 (ISO 5167) — TRAVEL P.E. (트래블기술사) 2. 계측제어 Engineering Tool | produced by Travel P.E." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="shared-theme.css" />
+  <script src="assets/tool-print.js"></script>
   <style id="sj-offline-and-print-styles">
     /* Core typography & offline-safe base layout (cleanly overridden by Tailwind CDN when online) */
     *, *::before, *::after { box-sizing: border-box; }
@@ -106,7 +107,6 @@
     .sj-print-banner { display: none; }
 
     /* A4 Datasheet Layout */
-    @page { size: A4 portrait; margin: 10mm; }
     .a4-sheet {
       width: 210mm;
       max-width: 100%;
@@ -142,96 +142,6 @@
        A4 PRINT / PDF STYLES — BOTH DIRECT PRINT & DATASHEET EXTRACTION MODAL
        Guarantees "produced by Travel P.E." is visibly rendered at the top of A4 PDF.
        ========================================================================= */
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        display: block !important;
-      }
-      .sj-portal-bar,
-      .sj-suite-footer,
-      .sj-no-print,
-      #converterDrawer,
-      #datasheetToolbar {
-        display: none !important;
-      }
-
-      /* Mode 1: Standard Page Print (Ctrl+P / headless Chrome print when modal is closed) */
-      body:not(.sj-datasheet-open) header.sj-unified-header,
-      body:not(.sj-datasheet-open) #datasheetModal {
-        display: none !important;
-      }
-      body:not(.sj-datasheet-open) .sj-print-banner {
-        display: flex !important;
-        visibility: visible !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        padding: 0 0 8px 0 !important;
-        margin: 0 0 12px 0 !important;
-        border-bottom: 2px solid #0f1b2d !important;
-        color: #0f172a !important;
-      }
-      body:not(.sj-datasheet-open) main {
-        display: block !important;
-        visibility: visible !important;
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      body:not(.sj-datasheet-open) .sj-main-grid {
-        display: block !important;
-      }
-      body:not(.sj-datasheet-open) .sj-main-grid > div {
-        margin-bottom: 10px !important;
-      }
-      body:not(.sj-datasheet-open) .sj-print-card {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        margin-bottom: 8px !important;
-      }
-      body:not(.sj-datasheet-open) .sj-input-column {
-        display: none !important;
-      }
-      body:not(.sj-datasheet-open) #printInputSummary {
-        display: block !important;
-        visibility: visible !important;
-      }
-
-      /* Mode 2: A4 Datasheet Extraction Modal Print */
-      body.sj-datasheet-open .sj-print-banner,
-      body.sj-datasheet-open header.sj-unified-header,
-      body.sj-datasheet-open main {
-        display: none !important;
-      }
-      body.sj-datasheet-open #datasheetModal {
-        display: block !important;
-        visibility: visible !important;
-        position: static !important;
-        inset: auto !important;
-        width: 100% !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        overflow: visible !important;
-      }
-      body.sj-datasheet-open #datasheetSheet {
-        display: flex !important;
-        visibility: visible !important;
-        box-shadow: none !important;
-        border: none !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: 274mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-    }
   </style>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -320,9 +230,7 @@
         <button id="exportCsvBtn" type="button" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-medium px-3 py-1.5 rounded-md transition border border-slate-600">
           CSV 저장
         </button>
-        <button id="extractionBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-md transition shadow-sm">
-          Extraction (A4 PDF)
-        </button>
+        <button type="button" class="sj-print-btn" data-sj-print title="A4 데이터시트 미리보기 → 인쇄 창에서 'PDF로 저장'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>A4 PDF 저장 / 인쇄</span></button>
       </div>
     </div>
   </header>
@@ -731,7 +639,7 @@
             </div>
             <div class="col-span-2">
               <label class="block text-[11px] font-medium text-slate-600 mb-0.5">By / Chk / Apr</label>
-              <input id="dsSign" type="text" value="BY: SJL  |  CHK: -  |  APR: -" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
+              <input id="dsSign" type="text" value="BY: TPE  |  CHK: -  |  APR: -" class="w-full border border-slate-300 rounded px-2 py-1 text-xs" />
             </div>
             <div class="col-span-2">
               <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Notes</label>
@@ -891,20 +799,9 @@
   </footer>
 
   <!-- A4 Datasheet Extraction Modal -->
-  <div id="datasheetModal" class="hidden sj-modal-overlay fixed inset-0 z-50 bg-slate-900/75 overflow-y-auto p-4 sm:p-6">
-    <div id="datasheetToolbar" class="max-w-[210mm] mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 bg-slate-800 text-white px-4 py-2.5 rounded-lg shadow">
-      <div class="text-xs sm:text-sm font-medium">A4 Flow Element Data Sheet 미리보기 (인쇄 대화상자에서 'PDF로 저장' 선택)</div>
-      <div class="flex items-center gap-2">
-        <button id="printPdfBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded transition">
-          A4 PDF 저장 / 인쇄
-        </button>
-        <button id="closeDsModalBtn" type="button" class="bg-slate-600 hover:bg-slate-500 text-white text-xs font-medium px-3 py-1.5 rounded transition">
-          닫기
-        </button>
-      </div>
-    </div>
-    <div id="datasheetSheet" class="a4-sheet max-w-full mx-auto bg-white text-slate-900 shadow-xl border border-slate-300 text-[11px] leading-snug">
-    </div>
+  <!-- A4 data sheet: shown in the shared A4 preview (assets/tool-print.js) -->
+  <div id="datasheetModal" hidden>
+    <div id="datasheetSheet" class="a4-sheet max-w-full bg-white text-slate-900 border border-slate-300 text-[11px] leading-snug"></div>
   </div>
 
   <script>
@@ -2875,7 +2772,7 @@
               </td>
               <td class="border border-slate-800 p-2 align-top text-center">
                 <div class="grid grid-cols-3 border-b border-slate-400 pb-1 font-semibold text-[9.5px]"><span>NO</span><span>BY</span><span>DATE</span></div>
-                <div class="grid grid-cols-3 pt-1.5 mono text-[9.5px]"><span>0</span><span>SJL</span><span>${todayStr}</span></div>
+                <div class="grid grid-cols-3 pt-1.5 mono text-[9.5px]"><span>0</span><span>TPE</span><span>${todayStr}</span></div>
               </td>
               <td colspan="2" class="border border-slate-800 p-2 align-top text-[10px] space-y-1">
                 <div><span class="font-semibold">JOB / SPEC:</span> ${jobSpec}</div>
@@ -2999,26 +2896,16 @@
       document.getElementById('toggleDsFieldsBtn').addEventListener('click', () => {
         document.getElementById('dsFieldsBody').classList.toggle('hidden');
       });
-      document.getElementById('extractionBtn').addEventListener('click', () => {
-        buildDatasheet();
-        document.getElementById('datasheetModal').classList.remove('hidden');
-        document.body.classList.add('sj-datasheet-open');
-      });
-      document.getElementById('closeDsModalBtn').addEventListener('click', () => {
-        document.getElementById('datasheetModal').classList.add('hidden');
-        document.body.classList.remove('sj-datasheet-open');
-      });
-      document.getElementById('printPdfBtn').addEventListener('click', () => {
-        buildDatasheet();
-        window.print();
-      });
-
-      // Keep datasheet fresh if user triggers print while modal is open
-      window.addEventListener('beforeprint', () => {
-        if (document.body.classList.contains('sj-datasheet-open')) {
+      // A4 preview + print: shared form for all tools (assets/tool-print.js)
+      SJPrint.setup({
+        title: 'A4 Flow Element 데이터시트 미리보기',
+        badge: 'A4 세로 · 1장',
+        render: () => {
           buildDatasheet();
+          return SJPrint.borrow(document.getElementById('datasheetSheet'));
         }
       });
+
 
       // Initialize
       populateElementTypes();

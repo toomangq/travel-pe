@@ -322,13 +322,219 @@
   color: #fbbf24;
 }
 
+/* ==========================================================================
+   A4 preview / print — one form for all engineering tools (assets/tool-print.js)
+   Portrait A4 (Trend Viewer: landscape), margins 10mm (bottom 12mm),
+   disclaimer in the bottom margin of every printed page.
+   ========================================================================== */
+.sj-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #e11d48;
+  color: #ffffff;
+  font-family: var(--sj-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.sj-print-btn:hover { background: #f43f5e; }
+.sj-print-btn:focus-visible, .sjp-modal button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+
+.sjp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 23, 42, 0.78);
+  font-family: var(--sj-font-sans);
+}
+.sjp-modal[hidden] { display: none !important; }
+body.sjp-open { overflow: hidden; }
+
+.sjp-bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.sjp-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sjp-ico {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: #e11d48;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sjp-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sjp-title { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: #ffffff; }
+.sjp-badge {
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);
+}
+.sjp-badge:empty { display: none; }
+.sjp-note { margin: 2px 0 0; font-size: 11px; color: #94a3b8; }
+.sjp-bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sjp-controls:empty { display: none; }
+.sjp-controls { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #e2e8f0; }
+.sjp-btn-print {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 8px; border: 0;
+  background: #e11d48; color: #ffffff;
+  font: 600 12px/1.2 var(--sj-font-sans);
+  cursor: pointer;
+}
+.sjp-btn-print:hover { background: #f43f5e; }
+.sjp-btn-print:disabled { opacity: 0.45; cursor: not-allowed; }
+.sjp-btn-close {
+  width: 30px; height: 30px; border-radius: 8px; border: 0;
+  background: transparent; color: #cbd5e1; font-size: 15px; cursor: pointer;
+}
+.sjp-btn-close:hover { background: #334155; color: #ffffff; }
+
+.sjp-desk {
+  flex: 1;
+  overflow: auto;
+  padding: 24px 16px;
+  background: rgba(71, 85, 105, 0.92);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.sjp-scaler { flex: none; position: relative; }
+.sjp-paper {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: 10mm 10mm 12mm;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transform-origin: top left;
+}
+.sjp-modal.sjp-landscape .sjp-paper { width: 297mm; height: 210mm; }
+.sjp-fit { overflow: hidden; }
+.sjp-fit.sjp-nofit { overflow: visible; }
+.sjp-paper:has(.sjp-nofit) { height: auto; min-height: 297mm; }
+.sjp-content { transform-origin: top left; }
+.sjp-paper-foot {
+  position: absolute;
+  left: 0; right: 0; bottom: 3.5mm;
+  text-align: center;
+  font: 8pt/1 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  color: #475569;
+}
+.sjp-msg { margin: 40mm 0 0; text-align: center; font-size: 14px; color: #475569; }
+
+/* DP Flow / DP Level / Thermowell data sheets were drawn as a whole A4 page
+   (210 x 297mm with their own padding): in the sheet they fill the printable box. */
+.sjp-content .a4-sheet {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 274mm !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Report title banner at the top of a sheet (PID, Trend) */
+.sjp-content .sj-print-banner {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 7px;
+  margin: 0 0 10px;
+  border-bottom: 2px solid #0f1b2d;
+  font-family: var(--sj-font-sans);
+  color: #0f172a;
+  background: #ffffff;
+}
+.sjp-content .sj-print-banner-left { display: flex; flex-direction: column; gap: 2px; }
+.sjp-content .sj-print-banner-title { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: #0f172a; }
+.sjp-content .sj-print-banner-meta { font-size: 9.5px; color: #475569; font-family: var(--sj-font-mono); }
+.sjp-content .sj-print-banner-credit {
+  font-family: var(--sj-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f1b2d;
+  white-space: nowrap;
+}
+
+.sjp-compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  cursor: pointer;
+  user-select: none;
+}
+.sjp-compare[hidden] { display: none; }
+.sjp-compare input { accent-color: #e11d48; }
+
 @media print {
-  html body.sj-tool-page {
-    page: sj-tool;
+  html body.sj-tool-page { page: sj-tool; }
+  html body.sj-tool-page.sjp-landscape { page: sj-tool-landscape; }
+
+  html body.sjp-open { overflow: visible !important; background: #ffffff !important; display: block !important; min-height: 0 !important; }
+  html body.sjp-open > *:not(#sjp-modal) { display: none !important; }
+  html body.sjp-open #sjp-modal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: none !important;
+    visibility: visible !important;
   }
+  html body.sjp-open #sjp-modal * { visibility: visible !important; }
+  html body.sjp-open #sjp-modal .sjp-bar,
+  html body.sjp-open #sjp-modal .sjp-paper-foot,
+  html body.sjp-open #sjp-modal .sjp-msg { display: none !important; }
+  html body.sjp-open #sjp-modal .sjp-desk { display: block !important; padding: 0 !important; overflow: visible !important; background: none !important; }
+  html body.sjp-open #sjp-modal .sjp-scaler { width: auto !important; height: auto !important; }
+  html body.sjp-open #sjp-modal .sjp-paper {
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    padding: 0 !important; box-shadow: none !important; transform: none !important;
+  }
+  html body.sjp-open #sjp-modal .sjp-fit:not(.sjp-nofit) { break-inside: avoid; page-break-inside: avoid; }
+  html body.sj-tool-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 @page sj-tool {
+  size: A4 portrait;
+  margin: 10mm 10mm 12mm;
+  @bottom-center {
+    content: "모든 계산은 사용자가 직접 검토/검증 필요합니다.";
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+}
+
+@page sj-tool-landscape {
+  size: A4 landscape;
+  margin: 10mm 10mm 12mm;
   @bottom-center {
     content: "모든 계산은 사용자가 직접 검토/검증 필요합니다.";
     font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;

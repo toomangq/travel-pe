@@ -7,6 +7,7 @@
   <meta name="description" content="DCS PID 루프 분석·튜닝 시뮬레이터 (오프라인) — TRAVEL P.E. (트래블기술사) 2. 계측제어 Engineering Tool | produced by Travel P.E." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="shared-theme.css" />
+  <script src="assets/tool-print.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -1051,13 +1052,6 @@
       color: #475569;
     }
 
-    @media print {
-      @page { size: A4 portrait; margin: 9mm; }
-      body { background: #ffffff !important; color: #0f172a !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      header, .vendor-bar, .subnav, main, .sj-portal-bar, .sj-suite-footer, #toast-container, #paste-modal { display: none !important; }
-      .sj-print-banner { display: flex !important; margin-bottom: 8px !important; padding-bottom: 6px !important; }
-      #pdf-print-sheet { display: block !important; width: 100% !important; }
-    }
 
   </style>
 </head>
@@ -1120,7 +1114,7 @@
       <div class="header-actions">
         <button id="btn-open-paste" type="button" class="btn btn-ghost-dark">Excel 붙여넣기</button>
         <button id="btn-download-sample" type="button" class="btn btn-ghost-dark">샘플 CSV 다운로드</button>
-        <button id="btn-print-pdf" type="button" class="btn btn-ghost-dark" title="A4 인쇄 또는 PDF로 저장">A4 인쇄 / PDF</button>
+        <button type="button" class="sj-print-btn" data-sj-print title="A4 보고서 미리보기 → 인쇄 창에서 'PDF로 저장'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>A4 PDF 저장 / 인쇄</span></button>
         <label for="file-input" class="btn btn-primary">Excel / CSV 업로드</label>
         <input id="file-input" type="file" accept=".xlsx,.csv,.tsv,.txt" class="hidden" />
       </div>
@@ -4624,12 +4618,26 @@
         loadLoopPreset(pr.key, true);
         showToast(`${pr.name} 프리셋 데이터를 복원했습니다.`, 'info');
       });
-      document.getElementById('btn-print-pdf').addEventListener('click', () => {
-        buildPrintReportSheet();
-        window.print();
-      });
-      window.addEventListener('beforeprint', () => {
-        buildPrintReportSheet();
+      // A4 preview + print: shared form for all tools (assets/tool-print.js)
+      SJPrint.setup({
+        title: 'A4 PID 엔지니어링 보고서 미리보기',
+        badge: 'A4 세로 · 1장',
+        emptyMessage: '먼저 데이터를 불러오고 시뮬레이션을 실행하세요.',
+        render: () => {
+          if (!state.lastSim || !state.lastSim.tuned) return null;
+          buildPrintReportSheet();
+          const sheet = document.getElementById('pdf-print-sheet');
+          const wrap = document.createElement('div');
+          wrap.appendChild(document.querySelector('.sj-print-banner').cloneNode(true));
+          const home = document.createComment('sjp-home');
+          sheet.parentNode.insertBefore(home, sheet);
+          wrap.appendChild(sheet);
+          sheet.style.display = 'block';
+          return {
+            node: wrap,
+            restore: () => { sheet.style.display = ''; home.parentNode.insertBefore(sheet, home); home.remove(); }
+          };
+        }
       });
       document.getElementById('btn-run-analysis').addEventListener('click', () => {
         runFullAnalysis(true);

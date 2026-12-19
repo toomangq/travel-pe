@@ -7,6 +7,7 @@
   <meta name="description" content="플랜트 DCS/Historian Raw 트렌드 데이터 뷰어 — TRAVEL P.E. (트래블기술사) 2. 계측제어 Engineering Tool | produced by Travel P.E." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="shared-theme.css" />
+  <script src="assets/tool-print.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -105,90 +106,6 @@
     /* Print-only summary text inside table cells */
     .print-only-val { display: none; }
 
-    @media print {
-      @page { size: A4 landscape; margin: 8mm 10mm; }
-      html, body, html.dark, html.dark body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .sj-portal-bar,
-      .sj-suite-footer,
-      header,
-      #sidebar,
-      #sidebarBackdrop,
-      #toastContainer,
-      #dropOverlay,
-      #loadingOverlay,
-      #pasteModal,
-      #toolbarSection,
-      #boxZoomHint,
-      #cursorModeHint,
-      #overviewContainer,
-      #chartHelpFooter,
-      #sharedYControlBar,
-      .no-print {
-        display: none !important;
-      }
-      .sj-print-banner {
-        display: flex !important;
-        visibility: visible !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 12px !important;
-        padding: 0 0 8px 0 !important;
-        margin: 0 0 10px 0 !important;
-        border-bottom: 2px solid #0f1b2d !important;
-        color: #0f172a !important;
-        background: #ffffff !important;
-      }
-      .sj-print-banner-left { display: flex; flex-direction: column; gap: 2px; }
-      .sj-print-banner-title { font-size: 13px !important; font-weight: 700 !important; color: #0f172a !important; }
-      .sj-print-banner-meta { font-size: 9.5px !important; color: #475569 !important; font-family: 'JetBrains Mono', ui-monospace, monospace !important; }
-      .sj-print-banner-credit {
-        display: inline-block !important;
-        visibility: visible !important;
-        font-family: 'JetBrains Mono', ui-monospace, monospace !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        color: #0f1b2d !important;
-        background: #f1f5f9 !important;
-        border: 1px solid #cbd5e1 !important;
-        padding: 3px 10px !important;
-        border-radius: 4px !important;
-        white-space: nowrap !important;
-      }
-      main {
-        padding: 0 !important;
-        gap: 8px !important;
-        width: 100% !important;
-      }
-      section {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        border-radius: 6px !important;
-        break-inside: avoid;
-      }
-      #chartWrapper {
-        height: 290px !important;
-      }
-      #chartTooltip { display: none !important; }
-      #yControlTableBody tr, #statsTable thead tr {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-      #statsTable th, #statsTable td {
-        padding: 4px 6px !important;
-        font-size: 10px !important;
-        color: #0f172a !important;
-        border-bottom: 1px solid #e2e8f0 !important;
-      }
-      #statsTable .hidden { display: table-cell !important; }
-      .screen-only-input { display: none !important; }
-      .print-only-val { display: inline !important; }
-    }
   </style>
 </head>
 <body class="sj-tool-page bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
@@ -357,11 +274,7 @@
         <span class="hidden sm:inline">붙여넣기</span>
       </button>
 
-      <button id="btnPrintPdf" type="button" title="현재 트렌드 리포트 A4 가로 인쇄 또는 PDF 저장"
-        class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-slate-800 border border-slate-700 hover:bg-slate-700 transition">
-        <i data-lucide="printer" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span>인쇄 / PDF</span>
-      </button>
+      <button type="button" class="sj-print-btn" data-sj-print title="A4 가로 트렌드 리포트 미리보기 → 인쇄 창에서 'PDF로 저장'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>A4 PDF 저장 / 인쇄</span></button>
 
       <button id="btnUpload" type="button"
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-sky-600 hover:bg-sky-500 active:scale-[0.99] transition shadow-sm">
@@ -1851,7 +1764,6 @@
         btnUpload: document.getElementById('btnUpload'),
         btnLoadSample: document.getElementById('btnLoadSample'),
         btnPasteData: document.getElementById('btnPasteData'),
-        btnPrintPdf: document.getElementById('btnPrintPdf'),
         btnTheme: document.getElementById('btnTheme'),
         iconThemeMoon: document.getElementById('iconThemeMoon'),
         iconThemeSun: document.getElementById('iconThemeSun'),
@@ -3537,12 +3449,29 @@
         drawMainChart();
       }
 
-      function triggerPrintReport() {
+      // Sheet for the shared A4 preview: banner + chart + statistics, light colours, canvases as images
+      function buildPrintSheet() {
+        if (!state.selectedTags || state.selectedTags.length === 0) return null;
+        const html = document.documentElement;
+        const wasDark = html.classList.contains('dark');
+        html.classList.remove('dark');
         enterPrintMode();
-        setTimeout(() => {
-          window.print();
-          setTimeout(exitPrintMode, 300);
-        }, 60);
+        const wrap = document.createElement('div');
+        wrap.className = 'trend-print-sheet';
+        wrap.appendChild(document.querySelector('.sj-print-banner').cloneNode(true));
+        const chartSection = els.mainCanvas.closest('section');
+        const statsSection = document.getElementById('statsTable').closest('section');
+        [chartSection, statsSection].forEach(sec => {
+          const copy = SJPrint.snapshot(sec);
+          copy.querySelectorAll('[data-sjp-id="boxZoomHint"],[data-sjp-id="cursorModeHint"],[data-sjp-id="overviewContainer"],[data-sjp-id="chartHelpFooter"],[data-sjp-id="sharedYControlBar"],[data-sjp-id="chartTooltip"],.no-print,.screen-only-input').forEach(el => el.remove());
+          copy.querySelectorAll('[data-sjp-id="statsTable"] .hidden').forEach(el => el.classList.remove('hidden'));
+          copy.querySelectorAll('.print-only-val').forEach(el => { el.style.display = 'inline'; });
+          copy.querySelectorAll('[data-sjp-id="chartWrapper"]').forEach(el => { el.style.height = 'auto'; });
+          copy.style.cssText += ';background:#fff;border:1px solid #cbd5e1;box-shadow:none;border-radius:6px;margin-bottom:8px;';
+          wrap.appendChild(copy);
+        });
+        exitPrintMode();
+        return { node: wrap, restore: () => { if (wasDark) html.classList.add('dark'); } };
       }
 
       // --- Canvas Mouse/Pointer Interactions ---
@@ -3791,9 +3720,14 @@
         els.btnLoadSample.addEventListener('click', () => {
           loadSelectedSample(els.sampleSelect.value, false);
         });
-        els.btnPrintPdf.addEventListener('click', triggerPrintReport);
-        window.addEventListener('beforeprint', enterPrintMode);
-        window.addEventListener('afterprint', exitPrintMode);
+        // A4 preview + print: shared form for all tools (assets/tool-print.js) — landscape for the trend
+        SJPrint.setup({
+          title: 'A4 트렌드 리포트 미리보기',
+          badge: 'A4 가로 · 1장',
+          orientation: 'landscape',
+          emptyMessage: '먼저 데이터를 불러오고 태그를 선택하세요.',
+          render: buildPrintSheet
+        });
 
         els.sheetSelect.addEventListener('change', (e) => {
           if (!state.workbook) return;
