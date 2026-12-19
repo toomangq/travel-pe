@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../shared-theme.css" />
   <link rel="stylesheet" href="../../assets/travel.css" />
+  <script src="../../assets/i18n/en-portal.js"></script>
+  <script src="../../assets/i18n.js"></script>
 </head>
 <body>
   <!-- Unified Global Portal Bar -->
@@ -153,25 +155,27 @@
       const ROOT = '../../';
       const HREF_OK = /^travel\/world\/[a-z0-9_]+\/index\.html$/;   // only links publish.py makes
       const HERO_OK = /^travel\/world\/[a-z0-9_]+\/[a-z0-9_]+\.webp$/;
+      const HREF_EN_OK = /^travel\/world\/[a-z0-9_]+\/index\.en\.html$/;   // English edition (publish.py)
+      const L = window.TPE_I18N || { en: false, pick: (o, f) => f === 'name' ? o.name_ko : o[f] };
       const stories = Array.isArray(window.TRAVEL_STORIES) ? window.TRAVEL_STORIES : [];
       const grid = document.getElementById('story-grid');
       const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
       stories.forEach(s => {
         if (!s || s.hidden || !HREF_OK.test(s.href || '')) return;
         const a = el('a', 'story-card');
-        a.href = ROOT + s.href;
+        a.href = ROOT + (L.en && HREF_EN_OK.test(s.href_en || '') ? s.href_en : s.href);
         a.dataset.story = s.slug;
         const photo = el('div', 'story-photo');
         if (HERO_OK.test(s.hero || '')) {
           const img = el('img');
-          img.src = ROOT + s.hero; img.alt = `${s.name_ko} 대표 사진`; img.loading = 'lazy'; img.decoding = 'async';
+          img.src = ROOT + s.hero; img.alt = L.en ? `${L.pick(s, 'name')} — cover photo` : `${s.name_ko} 대표 사진`; img.loading = 'lazy'; img.decoding = 'async';
           photo.append(img);
         }
         photo.append(el('span', 'story-iso', [s.iso, String(s.name_en || '').toUpperCase()].filter(Boolean).join(' · ')));
         const body = el('div', 'story-body');
-        const name = el('div', 'story-name', s.name_ko);
+        const name = el('div', 'story-name', L.pick(s, 'name'));
         name.append(el('small', '', String(s.name_en || '').toUpperCase()));
-        body.append(name, el('div', 'story-title', s.title || ''), el('p', 'story-sub', s.subtitle || ''));
+        body.append(name, el('div', 'story-title', L.pick(s, 'title')), el('p', 'story-sub', L.pick(s, 'subtitle')));
         const foot = el('div', 'story-foot');
         foot.append(el('span', '', '이야기 읽기 →'), el('span', '', s.published || ''));
         body.append(foot);

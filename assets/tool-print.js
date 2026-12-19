@@ -130,6 +130,7 @@
     fitBox.hidden = false;
     modal.querySelector('.sjp-btn-print').disabled = false;
     content.appendChild(node);
+    if (window.TPE_I18N && window.TPE_I18N.en) window.TPE_I18N.apply(modal);   // English mode: swap now, then fit (assets/i18n.js)
     fit();
     scalePaper();
     // re-fit when pictures finish loading (their height changes the page)

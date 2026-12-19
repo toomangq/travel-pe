@@ -13,6 +13,9 @@
 (() => {
   const HREF_OK = /^travel\/world\/[a-z0-9_]+\/index\.html$/;   // only links publish.py makes (root-relative)
   const iso3 = x => String(x).padStart(3, '0');
+  // English mode (assets/i18n.js): country names, labels and links to the English edition (stories.js href_en)
+  const EN = !!(window.TPE_I18N && window.TPE_I18N.en);
+  const nameOf = s => (EN && s.name_en) || s.name_ko || '';
   const SEOUL = [126.98, 37.57];
   const clampLat = v => Math.max(-60, Math.min(60, v));
   const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -36,7 +39,8 @@
       if (!s || s.hidden || !HREF_OK.test(s.href || '')) return null;
       const f = s.iso_num != null ? byIso.get(iso3(s.iso_num)) || null : null;
       const c = s.center || (f ? d3.geoCentroid(f) : null);
-      return c ? { s, f, c, href: o.root + s.href } : null;
+      const en = EN && /^travel\/world\/[a-z0-9_]+\/index\.en\.html$/.test(s.href_en || '');
+      return c ? { s, f, c, href: o.root + (en ? s.href_en : s.href) } : null;
     }).filter(Boolean);
 
     const tip = wrap.querySelector('.globe-tip');
@@ -103,8 +107,8 @@
           }
         }
         ctx.font = `${lit ? 700 : 600} 12px 'Noto Sans KR', 'Inter', sans-serif`;
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,13,23,.85)'; ctx.strokeText(p.s.name_ko, x + 8, y - 8);
-        ctx.fillStyle = lit ? '#ffffff' : '#fde68a'; ctx.fillText(p.s.name_ko, x + 8, y - 8);
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,13,23,.85)'; ctx.strokeText(nameOf(p.s), x + 8, y - 8);
+        ctx.fillStyle = lit ? '#ffffff' : '#fde68a'; ctx.fillText(nameOf(p.s), x + 8, y - 8);
       }
       if (spot) {
         if (spot.f) {
@@ -161,8 +165,8 @@
 
     function setLabel(p) {
       if (!label) return;
-      const text = p ? `${p.s.name_ko} · ${String(p.s.name_en || '').toUpperCase()}`
-        : hub ? `${pins.length} COUNTRIES` : `${pins.length} COUNTRIES · 해외 나라별 이야기`;
+      const text = p ? (EN ? String(p.s.name_en || p.s.name_ko).toUpperCase() : `${p.s.name_ko} · ${String(p.s.name_en || '').toUpperCase()}`)
+        : hub ? `${pins.length} COUNTRIES` : `${pins.length} COUNTRIES · ${EN ? 'WORLD STORIES' : '해외 나라별 이야기'}`;
       label.textContent = hub ? `STORY GLOBE · ${text}` : text;
     }
 
@@ -226,7 +230,7 @@
         tip.hidden = !p;
         if (p) {
           const b = wrap.getBoundingClientRect();
-          tip.textContent = `${p.s.name_ko} 이야기 읽기 →`;
+          tip.textContent = EN ? `Read the ${nameOf(p.s)} story →` : `${p.s.name_ko} 이야기 읽기 →`;
           tip.style.left = `${ev.clientX - b.left + 14}px`;
           tip.style.top = `${ev.clientY - b.top + 10}px`;
         }

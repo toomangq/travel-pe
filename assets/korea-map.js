@@ -13,6 +13,9 @@
 //   returns { places, focus(slug), release() } or null (no canvas / libraries missing → wrap gets .globe-off)
 (() => {
   const HREF_OK = /^travel\/korea\/[a-z0-9_]+\/index\.html$/;
+  // English mode (assets/i18n.js): city / province names in English
+  const EN = !!(window.TPE_I18N && window.TPE_I18N.en);
+  const nameOf = s => (EN && s.name_en) || s.name_ko || '';
   const NEIGHBOURS = new Set(['156', '408', '392', '643']);   // China, North Korea, Japan, Russia (110m, context only)
 
   function mount(wrap, opts) {
@@ -73,19 +76,19 @@
         ctx.beginPath(); ctx.arc(x, y, lit ? 5 : 4, 0, 7); ctx.fill();
         ctx.strokeStyle = lit ? '#e0f2fe' : 'rgba(252,211,77,.95)'; ctx.lineWidth = 1.2; ctx.stroke();
         ctx.font = `${lit ? 700 : 600} 12px 'Noto Sans KR', 'Inter', sans-serif`;
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,13,23,.85)'; ctx.strokeText(p.s.name_ko, x + 10, y - 8);
-        ctx.fillStyle = lit ? '#ffffff' : '#fde68a'; ctx.fillText(p.s.name_ko, x + 10, y - 8);
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,13,23,.85)'; ctx.strokeText(nameOf(p.s), x + 10, y - 8);
+        ctx.fillStyle = lit ? '#ffffff' : '#fde68a'; ctx.fillText(nameOf(p.s), x + 10, y - 8);
       }
     }
 
     function setLabel(text) { if (label) label.textContent = text; }
-    const idle = () => places.length ? `${places.length} CITIES · 국내 도시별 이야기` : '17 시·도 · 도시 이야기 준비 중';
+    const idle = () => places.length ? `${places.length} CITIES · ${EN ? 'KOREA CITY STORIES' : '국내 도시별 이야기'}` : (EN ? '17 PROVINCES · CITY STORIES COMING SOON' : '17 시·도 · 도시 이야기 준비 중');
     const cardEls = () => Array.from(document.querySelectorAll(o.cards));
     const linkCard = p => cardEls().forEach(el => el.classList.toggle('is-linked', !!p && el.dataset.place === p.s.slug));
     function focus(slug) {
       const p = places.find(x => x.s.slug === slug);
       if (!p) return;
-      active = p; setLabel(`${p.s.name_ko} · ${String(p.s.name_en || '').toUpperCase()}`); linkCard(p); draw();
+      active = p; setLabel(EN ? String(nameOf(p.s)).toUpperCase() : `${p.s.name_ko} · ${String(p.s.name_en || '').toUpperCase()}`); linkCard(p); draw();
     }
     function release() { active = null; setLabel(idle()); linkCard(hover); draw(); }
     cardEls().forEach(el => {
@@ -114,7 +117,8 @@
       if (place !== hover || prov !== hoverProv) { hover = place; hoverProv = prov; linkCard(place || active); draw(); }
       cvs.style.cursor = place ? 'pointer' : 'default';
       if (tip) {
-        const text = place ? `${place.s.name_ko} 이야기 읽기 →` : prov ? prov.properties.name_ko : '';
+        const text = place ? (EN ? `Read the ${nameOf(place.s)} story →` : `${place.s.name_ko} 이야기 읽기 →`)
+          : prov ? (EN && prov.properties.name_en) || prov.properties.name_ko : '';
         tip.hidden = !text;
         if (text) {
           const b = wrap.getBoundingClientRect();

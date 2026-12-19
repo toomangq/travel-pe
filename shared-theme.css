@@ -532,6 +532,34 @@ body.sjp-open { overflow: hidden; }
   }
 }
 
+/* English mode (assets/i18n.js sets <html lang="en">): the same pages with the disclaimer in English */
+@media print {
+  html[lang="en"] body.sj-tool-page { page: sj-tool-en; }
+  html[lang="en"] body.sj-tool-page.sjp-landscape { page: sj-tool-landscape-en; }
+}
+
+@page sj-tool-en {
+  size: A4 portrait;
+  margin: 10mm 10mm 12mm;
+  @bottom-center {
+    content: "All calculations must be reviewed and verified by the user.";
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+}
+
+@page sj-tool-landscape-en {
+  size: A4 landscape;
+  margin: 10mm 10mm 12mm;
+  @bottom-center {
+    content: "All calculations must be reviewed and verified by the user.";
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+}
+
 @page sj-tool-landscape {
   size: A4 landscape;
   margin: 10mm 10mm 12mm;

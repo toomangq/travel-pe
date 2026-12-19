@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared-theme.css" />
   <link rel="stylesheet" href="assets/travel.css" />
+  <script src="assets/i18n/en-portal.js"></script>
+  <script src="assets/i18n.js"></script>
 </head>
 <body>
   <!-- Unified Global Portal Bar -->
@@ -252,23 +254,25 @@
       const HREF_OK = /^travel\/world\/[a-z0-9_]+\/index\.html$/;   // only links publish.py makes
       const stories = (Array.isArray(window.TRAVEL_STORIES) ? window.TRAVEL_STORIES : []).filter(s => s && !s.hidden && HREF_OK.test(s.href || ''));
       const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+      const L = window.TPE_I18N || { en: false, pick: (o, f) => f === 'name' ? o.name_ko : o[f] };
+      const HREF_EN_OK = /^travel\/world\/[a-z0-9_]+\/index\.en\.html$/;   // English edition (publish.py)
       const n = stories.length;
       const nn = String(n).padStart(2, '0');
       document.getElementById('meta-countries').textContent = `${nn} Countries`;
       document.getElementById('world-chip').textContent = `${nn} Countries`;
       document.getElementById('tab-world-count').textContent = String(n);
       const names = document.getElementById('world-names');
-      stories.forEach(s => names.append(el('span', 'spec-tag is-country', s.name_ko)));
+      stories.forEach(s => names.append(el('span', 'spec-tag is-country', L.pick(s, 'name'))));
       if (!n) names.append(el('span', 'spec-tag', '첫 나라 준비 중'));
 
       const strip = document.getElementById('hub-strip');
       stories.forEach(s => {
         const a = el('a', 'strip-cell');
-        a.href = ROOT + s.href;
+        a.href = ROOT + (L.en && HREF_EN_OK.test(s.href_en || '') ? s.href_en : s.href);
         a.dataset.story = s.slug;
         const tag = el('div', 'strip-tag');
         tag.append(el('span', '', s.iso || ''), el('span', '', String(s.name_en || '').toUpperCase()));
-        a.append(tag, el('div', 'strip-val', s.name_ko), el('div', 'strip-sub', s.title || ''));
+        a.append(tag, el('div', 'strip-val', L.pick(s, 'name')), el('div', 'strip-sub', L.pick(s, 'title')));
         strip.append(a);
       });
       strip.hidden = !n;
@@ -294,7 +298,7 @@
       world.addEventListener('mouseleave', worldOff);
       world.addEventListener('blur', worldOff);
       const korea = document.getElementById('card-korea');
-      const koreaOn = () => globe.lookAt([127.8, 36.4], '대한민국', 410);
+      const koreaOn = () => globe.lookAt([127.8, 36.4], L.en ? 'South Korea' : '대한민국', 410);
       korea.addEventListener('mouseenter', koreaOn);
       korea.addEventListener('focus', koreaOn);
       korea.addEventListener('mouseleave', () => globe.release());

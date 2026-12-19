@@ -185,7 +185,7 @@
   }
 
   // ---------- blog page save ----------
-  const BLOG_PATH = /^travel\/(world|korea)\/[a-z0-9_]+\/index\.html$/;
+  const BLOG_PATH = /^travel\/(world|korea)\/[a-z0-9_]+\/index(\.en)?\.html$/;   // Korean page or its English edition
   const CHANGED = '저장소의 이 페이지가 이 탭을 연 뒤에 바뀌었습니다 (다른 곳에서 저장했거나 publish.py로 다시 올림, 또는 사이트 반영 전). 그래도 이 내용으로 덮어쓸까요?';
   /** The repo copy of a blog page with only #article, .hero-text and the #blog-data JSON replaced.
       parts = { article, hero } (already sanitized by the page) + data (the page's DATA to save).
