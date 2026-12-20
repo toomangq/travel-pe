@@ -13,7 +13,7 @@ window.TRAVEL_STORIES = [
     "hero": "travel/world/guatemala/fc71cab355fa.webp",
     "href": "travel/world/guatemala/index.html",
     "href_en": "travel/world/guatemala/index.en.html",
-    "published": "2026-12-19"
+    "published": "2026-12-06"
   },
   {
     "slug": "mexico",
@@ -28,7 +28,7 @@ window.TRAVEL_STORIES = [
     "hero": "travel/world/mexico/840d9498ebfd.webp",
     "href": "travel/world/mexico/index.html",
     "href_en": "travel/world/mexico/index.en.html",
-    "published": "2026-12-19"
+    "published": "2026-12-20"
   },
   {
     "slug": "slovenia",
@@ -43,6 +43,6 @@ window.TRAVEL_STORIES = [
     "hero": "travel/world/slovenia/5f88bb5f2387.webp",
     "href": "travel/world/slovenia/index.html",
     "href_en": "travel/world/slovenia/index.en.html",
-    "published": "2026-12-19"
+    "published": "2026-12-13"
   }
 ];
