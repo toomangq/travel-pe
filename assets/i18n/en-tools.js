@@ -1,4 +1,4 @@
-// English dictionary shared by the six engineering tools (assets/i18n.js): portal bar, footer disclaimer and the
+// English dictionary shared by the seven engineering tools (assets/i18n.js): portal bar, footer disclaimer and the
 // common A4 preview window (assets/tool-print.js). Each tool also loads its own assets/i18n/en-<tool>.js.
 (window.TPE_EN = window.TPE_EN || {}).more = (window.TPE_EN.more || []).concat([{
   text: {
@@ -23,7 +23,8 @@
     "A4 Level Sketch 데이터시트 미리보기": "A4 Level Sketch datasheet preview",
     "A4 PID 엔지니어링 보고서 미리보기": "A4 PID engineering report preview",
     "A4 Thermowell Wake Frequency 데이터시트 미리보기": "A4 Thermowell Wake Frequency datasheet preview",
-    "A4 트렌드 리포트 미리보기": "A4 trend report preview"
+    "A4 트렌드 리포트 미리보기": "A4 trend report preview",
+    "A4 Displacer LT 계산서 미리보기": "A4 Displacer LT calc sheet preview"
   },
   parts: [["(% 역수)", "(% reciprocal)"]]
 }]);

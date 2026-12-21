@@ -555,6 +555,7 @@
     .tool-card:nth-child(4) { animation-delay: 0.48s; }
     .tool-card:nth-child(5) { animation-delay: 0.58s; }
     .tool-card:nth-child(6) { animation-delay: 0.68s; }
+    .tool-card:nth-child(7) { animation-delay: 0.78s; }
 
     .tool-card:hover,
     .tool-card.is-highlighted {
@@ -630,17 +631,6 @@
       margin-top: 3px;
     }
 
-    .tool-file-chip {
-      font-family: var(--sj-font-mono);
-      font-size: 10.5px;
-      color: #475569;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
 
     .tool-desc {
       font-size: 13.5px;
@@ -697,44 +687,6 @@
       gap: 10px;
     }
 
-    /* Engineering Architecture Note Bar */
-    .architecture-strip {
-      margin-top: 28px;
-      background: #ffffff;
-      border: 1px solid #d5dfe9;
-      border-radius: 12px;
-      padding: 16px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .arch-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      color: #334155;
-    }
-
-    .arch-badge {
-      font-family: var(--sj-font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #0f1b2d;
-      background: #e2e8f0;
-      padding: 4px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .arch-right {
-      font-family: var(--sj-font-mono);
-      font-size: 11.5px;
-      color: #64748b;
-    }
 
     /* Animatic Launch Veil (subtle fast transition into selected tool) */
     .launch-veil {
@@ -946,6 +898,10 @@
           <span class="sj-nav-tag">LT-301</span>
           <span>DP Level</span>
         </a>
+        <a href="displacer_level_calculator.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">LT-302</span>
+          <span>Displacer LT</span>
+        </a>
         <a href="thermowell_wake_calculator.html" class="sj-nav-link" role="menuitem">
           <span class="sj-nav-tag">TW-401</span>
           <span>Thermowell</span>
@@ -981,7 +937,7 @@
         </h1>
         <p class="hero-desc">
           Instrument의 Control Valve 사이징, Orifice &amp; Venturi 차압 유량 계산,
-          DP Level 스케치·교정, Thermowell Wake Frequency 검토, DCS PID 루프 튜닝 시뮬레이션, Raw Trend 데이터 분석 도구입니다.
+          DP Level 스케치·교정, Displacer Level Sizing, Thermowell Wake Frequency 검토, DCS PID 루프 튜닝 시뮬레이션, Raw Trend 데이터 분석 도구입니다.
         </p>
         <div class="hero-actions">
           <a href="#engineering-tools" class="btn-hero-primary">
@@ -991,7 +947,7 @@
               <polyline points="19 12 12 19 5 12"></polyline>
             </svg>
           </a>
-          <span class="btn-hero-secondary">produced by Travel P.E. · 6 Modules</span>
+          <span class="btn-hero-secondary">produced by Travel P.E. · 7 Modules</span>
         </div>
         <div class="hero-meta-row">
           <div class="hero-meta-item">
@@ -1282,19 +1238,19 @@
         <div class="category-kicker">CATEGORY · INSTRUMENT &amp; CONTROL</div>
         <h2 class="category-title">
           <span>Engineering Tool</span>
-          <span class="category-count">06 Modules</span>
+          <span class="category-count">07 Modules</span>
         </h2>
         <p class="category-subtitle">
-          석유화학 플랜트 계장 설계·운전 검토용 6종 엔지니어링 도구를 일관된 인터페이스와 PDF 출력 규격으로 제공합니다.
+          석유화학 플랜트 계장 설계·운전 검토용 7종 엔지니어링 도구를 일관된 인터페이스와 PDF 출력 규격으로 제공합니다.
         </p>
       </div>
 
       <div class="category-tabs" role="tablist" aria-label="Tool categories">
-        <button type="button" class="cat-tab active" role="tab" aria-selected="true">Engineering Tool (6)</button>
+        <button type="button" class="cat-tab active" role="tab" aria-selected="true">Engineering Tool (7)</button>
       </div>
     </div>
 
-    <!-- 4 Standalone Tool Cards -->
+    <!-- 7 Standalone Tool Cards -->
     <div class="tools-grid">
       <!-- 1. Control Valve Sizing Studio -->
       <a href="control_valve_sizing.html" class="tool-card" id="card-valve" data-tool="valve" data-tag="FV-101" data-title="Control Valve Sizing Studio">
@@ -1318,7 +1274,6 @@
                 <p class="tool-ko-name">컨트롤 밸브 Cv 사이징 및 유체 진단 계산기</p>
               </div>
             </div>
-            <span class="tool-file-chip">control_valve_sizing.html</span>
           </div>
           <p class="tool-desc" style="margin-top:14px;">
             액체·기체·스팀 조건에서 제조사별 밸브 DB를 기반으로 요구 Cv 및 예상 개도(%)를 산출하고,
@@ -1328,9 +1283,9 @@
 
         <div class="tool-footer">
           <div class="tool-specs">
-            <span class="spec-tag pdf-tag">A4 PDF 계산서</span>
+            <span class="spec-tag pdf-tag">A4 Sizing Sheet PDF</span>
             <span class="spec-tag">CSV Export</span>
-            <span class="spec-tag">최적 밸브 추천</span>
+            <span class="spec-tag">Valve Recommendation</span>
           </div>
           <span class="tool-launch">
             <span>도구 열기</span>
@@ -1365,7 +1320,6 @@
                 <p class="tool-ko-name">차압식 유량계 구경·유량·차압 계산기</p>
               </div>
             </div>
-            <span class="tool-file-chip">dp_flow_calculator.html</span>
           </div>
           <p class="tool-desc" style="margin-top:14px;">
             Orifice Plate, Venturi Tube, Flow Nozzle의 구경(Beta Ratio)·유량·차압(ΔP) 양방향 계산,
@@ -1376,7 +1330,7 @@
         <div class="tool-footer">
           <div class="tool-specs">
             <span class="spec-tag pdf-tag">A4 Data Sheet PDF</span>
-            <span class="spec-tag">압력 단위 변환기</span>
+            <span class="spec-tag">Pressure Unit Converter</span>
             <span class="spec-tag">Liquid / Gas / Steam</span>
           </div>
           <span class="tool-launch">
@@ -1411,7 +1365,6 @@
                 <p class="tool-ko-name">차압식 레벨 스케치 및 LRV/URV 교정 계산기</p>
               </div>
             </div>
-            <span class="tool-file-chip">dp_level_calculator.html</span>
           </div>
           <p class="tool-desc" style="margin-top:14px;">
             Closed/Open 드럼의 Wet Leg·Dry Leg·Diaphragm Seal(1-Seal/2-Seal) 구성에서 Rosemount·Yokogawa·ABB·E+H
@@ -1435,7 +1388,52 @@
         </div>
       </a>
 
-      <!-- 4. Thermowell Wake Frequency Calculator -->
+      <!-- 4. Displacer Level Transmitter Sizing Studio -->
+      <a href="displacer_level_calculator.html" class="tool-card" id="card-displacer" data-tool="displacer" data-tag="LT-302" data-title="Displacer Level Transmitter Sizing Studio">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="3" />
+                  <line x1="12" y1="2" x2="12" y2="6" />
+                  <rect x="9.5" y="6" width="5" height="12" rx="2.2" />
+                  <path d="M5 13 H9.5 M14.5 13 H19" stroke-dasharray="1.6 1.6" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>LT-302</span>
+                  <span class="tool-std">Archimedes · 4–20 mA</span>
+                </div>
+                <h3 class="tool-name">Displacer Level Transmitter Sizing Studio</h3>
+                <p class="tool-ko-name">부력식 레벨·계면·밀도 트랜스미터 사이징 및 교정 계산기</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc" style="margin-top:14px;">
+            Level·Interface·Density 측정에서 Masoneilan·Fisher·Magnetrol·Eckardt Displacer DB 또는 Custom 제원으로 부력 Span·겉보기 중량을 산출하고,
+            밀도 변동 오차 진단, Dry/Wet 교정값, 제조사 비교 매트릭스 및 A4 계산서 PDF 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Calc Sheet PDF</span>
+            <span class="spec-tag">Vendor Displacer DB</span>
+            <span class="spec-tag">Dry / Wet Calibration</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 5. Thermowell Wake Frequency Calculator -->
       <a href="thermowell_wake_calculator.html" class="tool-card" id="card-thermowell" data-tool="thermowell" data-tag="TW-401" data-title="Thermowell Wake Frequency Calculator">
         <div>
           <div class="tool-card-top">
@@ -1457,7 +1455,6 @@
                 <p class="tool-ko-name">써모웰 고유진동수·와류진동수 공진 검토 계산기</p>
               </div>
             </div>
-            <span class="tool-file-chip">thermowell_wake_calculator.html</span>
           </div>
           <p class="tool-desc" style="margin-top:14px;">
             Tapered·Straight·Stepped 섕크와 Flanged·Threaded·Welded 장착 조건에서 316SS·Inconel 등 재질별 고유진동수(f<sub>n</sub>),
@@ -1481,7 +1478,7 @@
         </div>
       </a>
 
-      <!-- 5. PID Loop Analyzer & Tuning Simulator -->
+      <!-- 6. PID Loop Analyzer & Tuning Simulator -->
       <a href="pid_tuning_simulator_offline.html" class="tool-card" id="card-pid" data-tool="pid" data-tag="TIC-501" data-title="PID Loop Analyzer & Tuning Simulator">
         <div>
           <div class="tool-card-top">
@@ -1503,7 +1500,6 @@
                 <p class="tool-ko-name">공정 모델 식별 및 DCS PID 튜닝 시뮬레이터</p>
               </div>
             </div>
-            <span class="tool-file-chip">pid_tuning_simulator_offline.html</span>
           </div>
           <p class="tool-desc" style="margin-top:14px;">
             폐쇄망·오프라인 환경에서도 Excel/CSV 실측 트렌드로부터 FOPDT 공정 모델(K, τ, θ)을 자동 식별하고,
@@ -1513,9 +1509,9 @@
 
         <div class="tool-footer">
           <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Tuning Report PDF</span>
             <span class="spec-tag">100% Offline Ready</span>
-            <span class="spec-tag pdf-tag">A4 인쇄 / PDF</span>
-            <span class="spec-tag">Excel 복사·붙여넣기</span>
+            <span class="spec-tag">Excel Copy &amp; Paste</span>
           </div>
           <span class="tool-launch">
             <span>도구 열기</span>
@@ -1527,7 +1523,7 @@
         </div>
       </a>
 
-      <!-- 6. Trend Raw Data Viewer -->
+      <!-- 7. Trend Raw Data Viewer -->
       <a href="trend_viewer_v2.html" class="tool-card" id="card-trend" data-tool="trend" data-tag="TR-601" data-title="Trend Raw Data Viewer">
         <div>
           <div class="tool-card-top">
@@ -1546,7 +1542,6 @@
                 <p class="tool-ko-name">플랜트 대용량 Raw 트렌드 데이터 분석기</p>
               </div>
             </div>
-            <span class="tool-file-chip">trend_viewer_v2.html</span>
           </div>
           <p class="tool-desc" style="margin-top:14px;">
             플랜트 DCS/Historian에서 추출한 Excel(.xlsx/.xls/.csv) Raw Data를 드래그 앤 드롭으로 즉시 시각화하고,
@@ -1556,9 +1551,9 @@
 
         <div class="tool-footer">
           <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Trend Report PDF</span>
             <span class="spec-tag">.xlsx / .xls / .csv</span>
             <span class="spec-tag">PNG &amp; CSV Export</span>
-            <span class="spec-tag pdf-tag">A4 인쇄 / PDF</span>
           </div>
           <span class="tool-launch">
             <span>도구 열기</span>
@@ -1571,20 +1566,12 @@
       </a>
     </div>
 
-    <!-- Modular Standalone Architecture Note -->
-    <div class="architecture-strip">
-      <div class="arch-left">
-        <span class="arch-badge">MODULAR ARCHITECTURE</span>
-        <span>6개의 도구는 각각 독립된 HTML 파일로 유지되어 개별 기능 수정이 간편하며, <code style="font-family:var(--sj-font-mono);font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px;">shared-theme.css</code>로 전체 디자인과 상단 포맷을 통합 관리합니다.</span>
-      </div>
-      <div class="arch-right">produced by Travel P.E.</div>
-    </div>
   </main>
 
   <!-- Unified Suite Footer -->
   <footer class="sj-suite-footer">
     <div class="sj-suite-footer-inner">
-      <span>TRAVEL P.E. (트래블기술사) · Category 02: 계측제어 (Engineering Tool · 6 Standalone Modules)</span>
+      <span>TRAVEL P.E. (트래블기술사) · Category 02: 계측제어 (Engineering Tool · 7 Standalone Modules)</span>
       <span class="sj-suite-footer-credit">produced by Travel P.E.</span>
     </div>
   </footer>
@@ -1621,6 +1608,13 @@
           title: 'DP Level Sketch & Calibration Calculator',
           pipe: null,
           sig: 'sig-lt'
+        },
+        displacer: {
+          href: 'displacer_level_calculator.html',
+          tag: 'LT-302',
+          title: 'Displacer Level Transmitter Sizing Studio',
+          pipe: null,
+          sig: null
         },
         thermowell: {
           href: 'thermowell_wake_calculator.html',

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Displacer Level Transmitter Sizing Studio · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.</title>
+  <meta name="description" content="Displacer(부력식) 레벨·계면·밀도 트랜스미터 Sizing, 교정값 및 A4 계산서 — TRAVEL P.E." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="shared-theme.css" />
+  <script src="assets/tool-print.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif; background:#f1f5f9; color:#0f172a; }
+    .font-mono-num { font-family:'JetBrains Mono',ui-monospace,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 1px 2px rgba(15,23,42,.06); overflow:hidden; }
+    .card-h { padding:10px 16px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .card-h h2 { font-size:13px; font-weight:700; color:#1e293b; }
+    .lbl { display:block; font-size:10px; font-weight:600; color:#475569; margin-bottom:2px; }
+    .inp { width:100%; font-size:12px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; background:#fff; }
+    .inp:focus { outline:2px solid #3b82f6; outline-offset:-1px; }
+    .inp.bad { border-color:#e11d48; background:#fff1f2; }
+    .hbtn { display:flex; align-items:center; gap:6px; padding:6px 10px; border-radius:8px; background:#1e293b; border:1px solid #334155; font-size:12px; color:#f1f5f9; }
+    .hbtn:hover { background:#334155; }
+    .seg { padding:6px 0; font-size:12px; font-weight:600; border-radius:6px; color:#475569; }
+    .seg.on { background:#fff; color:#1d4ed8; box-shadow:0 1px 2px rgba(0,0,0,.1); }
+    .useg { padding:4px 8px; border-radius:6px; font-weight:600; color:#cbd5e1; }
+    .useg.on { background:#2563eb; color:#fff; }
+    table.grid-t { width:100%; font-size:12px; text-align:right; }
+    table.grid-t th { font-size:10px; color:#64748b; text-transform:uppercase; background:#f8fafc; padding:7px 10px; border-bottom:1px solid #e2e8f0; }
+    table.grid-t td { padding:6px 10px; border-bottom:1px solid #f1f5f9; }
+    table.grid-t th:first-child, table.grid-t td:first-child { text-align:left; }
+    .pill { font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; }
+    .ok { background:#d1fae5; color:#065f46; } .warn { background:#fef3c7; color:#92400e; }
+    .crit { background:#ffe4e6; color:#9f1239; } .unk { background:#e2e8f0; color:#475569; }
+  </style>
+  <script src="assets/i18n/en-tools.js"></script>
+  <script src="assets/i18n/en-displacer_level_calculator.js"></script>
+  <script src="assets/i18n.js"></script>
+</head>
+<body class="sj-tool-page min-h-screen flex flex-col">
+
+  <nav class="sj-portal-bar" aria-label="Instrument Engineering Suite Navigation">
+    <div class="sj-portal-bar-inner">
+      <div class="sj-portal-left">
+        <a href="index.html" class="sj-portal-brand">TRAVEL P.E. <span class="sj-portal-brand-sub">(트래블기술사)</span></a>
+        <span class="sj-portal-sep" aria-hidden="true"></span>
+        <span class="sj-portal-cat">02 · 계측제어</span>
+      </div>
+      <div class="sj-portal-nav" role="menubar">
+        <a href="index.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">MAIN</span><span>Home</span></a>
+        <a href="travel.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">01</span><span>여행</span></a>
+        <a href="instrumentation.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">02</span><span>계측제어</span></a>
+        <span class="sj-nav-divider" aria-hidden="true"></span>
+        <a href="control_valve_sizing.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">FV-101</span><span>Control Valve</span></a>
+        <a href="dp_flow_calculator.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">FE-201</span><span>DP Flow</span></a>
+        <a href="dp_level_calculator.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">LT-301</span><span>DP Level</span></a>
+        <a href="displacer_level_calculator.html" class="sj-nav-link active" role="menuitem"><span class="sj-nav-tag">LT-302</span><span>Displacer LT</span></a>
+        <a href="thermowell_wake_calculator.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TW-401</span><span>Thermowell</span></a>
+        <a href="pid_tuning_simulator_offline.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TIC-501</span><span>PID Tuning</span></a>
+        <a href="trend_viewer_v2.html" class="sj-nav-link" role="menuitem"><span class="sj-nav-tag">TR-601</span><span>Trend Viewer</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="sj-unified-header bg-slate-900 text-white border-b border-slate-800 lg:sticky lg:top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-sky-600 flex items-center justify-center"><i data-lucide="arrow-up-down" class="w-5 h-5"></i></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold">Displacer Level Transmitter Sizing Studio</h1>
+            <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-slate-800 text-blue-300 border border-slate-700">Archimedes · 4–20 mA</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Level · Interface · Density — 제조사 Displacer 선택 / Custom 입력 / 교정값</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700 text-[11px]">
+          <button id="us-SI" class="useg on" onclick="applyPreset('SI')">SI (mm · N)</button>
+          <button id="us-PLANT" class="useg" onclick="applyPreset('PLANT')">Plant (mm · gf)</button>
+          <button id="us-US" class="useg" onclick="applyPreset('US')">US (in · lbf)</button>
+        </div>
+        <select id="scenario" onchange="applyScenario(this.value)" class="bg-slate-800 border border-slate-700 text-slate-100 text-xs rounded-lg px-2.5 py-1.5">
+          <option value="">예제 시나리오 선택</option>
+          <option value="water">① 물 Level · Masoneilan 12400 · 813 mm</option>
+          <option value="lpg">② LPG Level · Eckardt 144LD · 1200 mm</option>
+          <option value="intf">③ Oil/Water Interface · Fisher 249B · 813 mm</option>
+          <option value="dens">④ Density · Eckardt 144LD · 500 mm</option>
+        </select>
+        <button class="hbtn" onclick="openModal('custom-modal')"><i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-400"></i>Custom DB</button>
+        <button class="hbtn" onclick="openCatalog()"><i data-lucide="table-2" class="w-3.5 h-3.5 text-blue-400"></i>카탈로그 표</button>
+        <button class="hbtn" style="background:#2563eb;border-color:#2563eb" onclick="exportCSV()"><i data-lucide="download" class="w-3.5 h-3.5"></i>CSV</button>
+        <button type="button" class="sj-print-btn" data-sj-print>A4 PDF 저장 / 인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <section class="lg:col-span-4 space-y-3.5">
+
+      <div class="card">
+        <div class="card-h"><h2>1. 공정 조건 및 유체 물성 (Process Data)</h2></div>
+        <div class="p-3.5 space-y-3">
+          <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-lg">
+            <button id="mode-level" class="seg on" onclick="setMode('level')">Level (액면)</button>
+            <button id="mode-interface" class="seg" onclick="setMode('interface')">Interface (계면)</button>
+            <button id="mode-density" class="seg" onclick="setMode('density')">Density (밀도)</button>
+          </div>
+          <p id="mode-help" class="text-[10px] text-slate-500"></p>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="lbl">Tag No.</label><input id="tag" class="inp" value="LT-302" oninput="recalc()"></div>
+            <div><label class="lbl">Service (유체명)</label><input id="service" class="inp" value="Water" oninput="recalc()"></div>
+          </div>
+
+          <div class="bg-blue-50/50 border border-blue-200/80 rounded-lg p-2.5">
+            <span class="text-[10px] font-bold text-blue-900">단위 설정 (Individual Units)</span>
+            <div class="grid grid-cols-5 gap-1.5 mt-1">
+              <div><label class="lbl">길이</label><select id="u-len" class="inp !px-1" onchange="changeUnit('len',this.value)"><option>mm</option><option>in</option></select></div>
+              <div><label class="lbl">힘/중량</label><select id="u-force" class="inp !px-1" onchange="changeUnit('force',this.value)"><option>N</option><option>gf</option><option>lbf</option></select></div>
+              <div><label class="lbl">밀도</label><select id="u-dens" class="inp !px-1" onchange="changeUnit('dens',this.value)"><option>SG</option><option value="kgm3">kg/m³</option><option value="lbft3">lb/ft³</option></select></div>
+              <div><label class="lbl">압력(G)</label><select id="u-press" class="inp !px-1" onchange="changeUnit('press',this.value)"><option value="barg">bar g</option><option value="mpag">MPa g</option><option value="kpag">kPa g</option><option value="kgcm2g">kg/cm² g</option><option value="psig">psig</option></select></div>
+              <div><label class="lbl">온도</label><select id="u-temp" class="inp !px-1" onchange="changeUnit('temp',this.value)"><option value="C">°C</option><option value="F">°F</option></select></div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+            <div class="flex justify-between mb-1"><span class="text-[11px] font-bold text-slate-700">운전 케이스 (Normal = 교정 기준)</span><span class="text-[10px] text-slate-400">밀도: <span class="u-d">SG</span></span></div>
+            <table class="w-full text-[11px]">
+              <thead><tr class="text-[10px] text-slate-500"><th class="text-left w-14">Case</th><th id="th-low">액체 밀도</th><th id="th-up" class="c-up">증기 밀도</th><th class="c-lvl">운전 레벨 %</th></tr></thead>
+              <tbody>
+                <tr><td class="font-semibold">Min</td><td class="p-0.5"><input id="lo-min" type="number" step="any" class="inp font-mono-num" value="0.95" oninput="recalc()"></td><td class="p-0.5 c-up"><input id="up-min" type="number" step="any" class="inp font-mono-num" value="0.0012" oninput="recalc()"></td><td class="p-0.5 c-lvl"><input id="lv-min" type="number" step="any" class="inp font-mono-num" value="20" oninput="recalc()"></td></tr>
+                <tr class="bg-blue-50"><td class="font-bold text-blue-800">Normal</td><td class="p-0.5"><input id="lo-nor" type="number" step="any" class="inp font-mono-num" value="1" oninput="recalc()"></td><td class="p-0.5 c-up"><input id="up-nor" type="number" step="any" class="inp font-mono-num" value="0.0012" oninput="recalc()"></td><td class="p-0.5 c-lvl"><input id="lv-nor" type="number" step="any" class="inp font-mono-num" value="50" oninput="recalc()"></td></tr>
+                <tr><td class="font-semibold">Max</td><td class="p-0.5"><input id="lo-max" type="number" step="any" class="inp font-mono-num" value="1.02" oninput="recalc()"></td><td class="p-0.5 c-up"><input id="up-max" type="number" step="any" class="inp font-mono-num" value="0.0012" oninput="recalc()"></td><td class="p-0.5 c-lvl"><input id="lv-max" type="number" step="any" class="inp font-mono-num" value="80" oninput="recalc()"></td></tr>
+              </tbody>
+            </table>
+            <div id="dens-range" class="hidden grid grid-cols-2 gap-2 mt-2">
+              <div><label class="lbl">4 mA 밀도 (LRV, <span class="u-d">SG</span>)</label><input id="d-lrv" type="number" step="any" class="inp font-mono-num" value="0.8" oninput="recalc()"></div>
+              <div><label class="lbl">20 mA 밀도 (URV, <span class="u-d">SG</span>)</label><input id="d-urv" type="number" step="any" class="inp font-mono-num" value="1.0" oninput="recalc()"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="lbl">설계 압력 (<span class="u-p">bar g</span>)</label><input id="press" type="number" step="any" class="inp font-mono-num" value="10" oninput="recalc()"></div>
+            <div><label class="lbl">운전 온도 (<span class="u-t">°C</span>)</label><input id="temp" type="number" step="any" class="inp font-mono-num" value="40" oninput="recalc()"></div>
+            <div><label class="lbl">요구 측정범위 (<span class="u-l">mm</span>)</label><input id="range" type="number" step="any" class="inp font-mono-num" value="813" oninput="onRange()"></div>
+            <div><label class="lbl">Chamber 내경 (<span class="u-l">mm</span>, 선택)</label><input id="chid" type="number" step="any" class="inp font-mono-num" value="" oninput="recalc()"></div>
+          </div>
+          <div class="c-lvl grid grid-cols-2 gap-2 bg-blue-50/50 border border-blue-200/80 rounded-lg p-2.5">
+            <div class="col-span-2"><label class="lbl">Range 정렬 위치 (L &gt; Range일 때)</label><select id="align" class="inp" onchange="recalc()"><option value="bottom">0%를 Displacer 하단(0%)에 맞춤</option><option value="top">100%를 Displacer 상단(100%)에 맞춤</option><option value="center">Range를 Displacer 중앙에 맞춤</option><option value="user">직접 입력</option></select></div>
+            <div class="col-span-2"><label class="lbl">Displacer 하단에서 Range 0%까지 높이 a (<span class="u-l">mm</span>)</label><input id="a-off" type="number" step="any" class="inp font-mono-num" value="0" oninput="recalc()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>2. Displacer 제조사 및 모델 선택</h2><span id="spec-state" class="pill unk"></span></div>
+        <div class="p-3.5 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="lbl">제조사</label><select id="mfg" class="inp" onchange="onMfg()"></select></div>
+            <div><label class="lbl">모델 / 시리즈</label><select id="model" class="inp" onchange="onModel()"></select></div>
+            <div><label class="lbl">Displacer 사양</label><select id="variant" class="inp" onchange="onVariant()"></select></div>
+            <div><label class="lbl">표준 길이</label><select id="len-sel" class="inp" onchange="onLenSel()"></select></div>
+          </div>
+          <div id="extra-mas" class="grid grid-cols-2 gap-2">
+            <div><label class="lbl">Torque Tube Force</label><select id="mas-force" class="inp" onchange="recalc()"><option value="1">Single (1)</option><option value="2">Double (2)</option><option value="4">Quadruple (4)</option></select></div>
+            <div><label class="lbl">Arm Length</label><select id="mas-arm" class="inp" onchange="recalc()"><option value="4">4 in (표준)</option><option value="8">8 in</option><option value="16">16 in</option></select></div>
+          </div>
+          <div id="extra-fis" class="hidden">
+            <label class="lbl">Torque Tube Wall</label><select id="fis-wall" class="inp" onchange="recalc()"></select>
+          </div>
+
+          <label class="c-lvl flex items-center gap-1.5 text-[11px] font-semibold text-slate-700"><input id="made" type="checkbox" onchange="onMade()"> 주문제작 (Displacer 길이 L = 요구 측정범위)</label>
+
+          <div class="border border-slate-200 rounded-lg p-2.5 bg-slate-50">
+            <div class="text-[11px] font-bold text-slate-700 mb-1">Displacer 제원 (직접 수정 가능 — 명판 값 우선)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="lbl">길이 L (<span class="u-l">mm</span>)</label><input id="d-len" type="number" step="any" class="inp font-mono-num" oninput="onSpecEdit('len')"></div>
+              <div><label class="lbl">외경 Ø (<span class="u-l">mm</span>)</label><input id="d-dia" type="number" step="any" class="inp font-mono-num" oninput="onSpecEdit('dia')"></div>
+              <div><label class="lbl">부피 V (<span class="u-v">cm³</span>)</label><input id="d-vol" type="number" step="any" class="inp font-mono-num" oninput="onSpecEdit('vol')"></div>
+              <div><label class="lbl">공기중 중량 W (<span class="u-f">N</span>)</label><input id="d-wt" type="number" step="any" class="inp font-mono-num" oninput="onSpecEdit('wt')"></div>
+            </div>
+          </div>
+          <div id="source-note" class="text-[10px] text-slate-500 leading-relaxed"></div>
+          <div class="flex gap-2">
+            <button onclick="saveCurrentAsCustom()" class="text-[11px] font-semibold text-blue-600 hover:underline">현재 제원을 Custom DB로 저장</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg:col-span-8 space-y-4">
+      <div class="card">
+        <div class="card-h"><h2>실시간 진단 및 알람 (Engineering Diagnostics)</h2><span id="status" class="pill"></span></div>
+        <div id="alarms" class="p-3.5 space-y-2"></div>
+      </div>
+
+      <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+        <div class="card p-3.5"><div class="text-[11px] text-slate-500 font-semibold">부력 Span ΔF (Normal)</div><div id="k-span" class="text-2xl font-bold font-mono-num">-</div><div id="k-span-sub" class="text-[11px] text-slate-500 font-mono-num">-</div></div>
+        <div class="card p-3.5"><div class="text-[11px] text-slate-500 font-semibold">겉보기 중량 0% → 100%</div><div id="k-wa" class="text-xl font-bold font-mono-num">-</div><div id="k-wa-sub" class="text-[11px] text-slate-500 font-mono-num">-</div></div>
+        <div class="card p-3.5"><div id="k-eq-l" class="text-[11px] text-slate-500 font-semibold">표준 Displacer 환산 SG Span</div><div id="k-eq" class="text-2xl font-bold font-mono-num">-</div><div id="k-eq-sub" class="text-[11px] text-slate-500 font-mono-num">-</div></div>
+        <div class="card p-3.5"><div id="k-err-l" class="text-[11px] text-slate-500 font-semibold">밀도 변동 최대 지시오차</div><div id="k-err" class="text-2xl font-bold font-mono-num">-</div><div id="k-err-sub" class="text-[11px] text-slate-500 font-mono-num">-</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4"><h3 class="text-xs font-bold">겉보기 중량 vs 레벨</h3><p class="text-[11px] text-slate-500">W − 부력 (Min / Normal / Max 밀도)</p><div class="relative h-64"><canvas id="chart-wt"></canvas></div></div>
+        <div class="card p-4"><h3 class="text-xs font-bold">지시값 vs 실제값</h3><p class="text-[11px] text-slate-500">Normal 밀도로 교정했을 때의 지시 편차</p><div class="relative h-64"><canvas id="chart-ind"></canvas></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>운전 케이스별 결과 (Min / Normal / Max)</h2></div>
+        <div class="overflow-x-auto"><table class="grid-t font-mono-num"><thead><tr><th>항목</th><th>Min</th><th>Normal</th><th>Max</th></tr></thead><tbody id="case-body"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>교정 데이터 (Calibration — Normal 밀도 기준)</h2>
+          <label class="text-[11px] text-slate-600 flex items-center gap-1">Wet 시험액 SG <input id="test-sg" type="number" step="any" class="inp !w-20 font-mono-num" value="1" oninput="recalc()"></label></div>
+        <div class="overflow-x-auto"><table class="grid-t font-mono-num"><thead><tr><th>Point</th><th id="cal-h-pos">위치</th><th>출력 mA</th><th>부력</th><th>Dry: 걸어줄 중량</th><th>Wet: 시험액 높이</th></tr></thead><tbody id="cal-body"></tbody></table></div>
+        <p class="px-4 py-2 text-[10px] text-slate-500">Dry 교정은 Displacer 대신 "걸어줄 중량"(고리·와이어 포함)을 매답니다. Wet 교정은 Displacer 하단부터 시험액을 채웁니다(상부는 공기). 실제 절차는 해당 기기 매뉴얼을 따르십시오.</p>
+      </div>
+
+      <div class="card c-lvl">
+        <div class="card-h"><h2>Range 정렬 방식 비교 (Normal 밀도)</h2></div>
+        <div class="overflow-x-auto"><table class="grid-t font-mono-num"><thead><tr><th>정렬</th><th>a</th><th>0% 겉보기 중량</th><th>100% 겉보기 중량</th><th>ΔF</th></tr></thead><tbody id="align-body"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>타 제조사 / 사양 비교 매트릭스 (현재 공정 조건)</h2>
+          <div class="flex gap-2"><button onclick="compareAll()" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-blue-600 text-white">전 제조사 자동 비교</button>
+          <button onclick="clearCompare()" class="text-[11px] px-2 py-1 rounded-md border border-slate-300">초기화</button></div></div>
+        <div class="overflow-x-auto"><table class="grid-t"><thead><tr><th>제조사 / 모델 / 사양</th><th>L</th><th>V</th><th>W</th><th>ΔF</th><th>진단</th><th>적용</th></tr></thead><tbody id="cmp-body"></tbody></table></div>
+        <p class="px-4 py-2 text-[10px] text-slate-500">중량·부피가 공개된 사양(Masoneilan 표준, Eckardt 104DE, Custom DB)만 완전 판정됩니다. Fisher·Magnetrol은 명판 값이 필요합니다. 밀도 변동 오차는 사양과 무관하므로 판정에서 뺐습니다. 비교는 Torque Tube Single / Arm 4 in 기준입니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sj-suite-footer">
+    <div class="sj-suite-footer-inner">
+      <span class="sj-calc-disclaimer">⚠ 모든 계산은 사용자가 직접 검토/검증 필요합니다.</span>
+      <span>LT-302 · Displacer Level Transmitter Sizing Studio</span>
+      <span>카탈로그 값은 선정 참고용입니다. 발주·교정 전 제조사 Data Sheet와 명판을 확인하십시오.</span>
+      <span class="sj-suite-footer-copy">© Travel P.E. · 무단 복제·재배포 금지</span>
+      <span class="sj-suite-footer-credit">produced by Travel P.E.</span>
+    </div>
+  </footer>
+
+  <div id="catalog-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="card-h"><h2 id="catalog-title">카탈로그 표</h2><button onclick="closeModal('catalog-modal')" class="text-slate-500">✕</button></div>
+      <div id="catalog-body" class="p-4 overflow-auto text-xs"></div>
+    </div>
+  </div>
+
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="card-h"><h2>Custom Displacer 추가 / JSON 가져오기</h2><button onclick="closeModal('custom-modal')" class="text-slate-500">✕</button></div>
+      <div class="p-5 overflow-y-auto space-y-3 text-xs">
+        <p class="text-slate-500">이 브라우저(localStorage)에만 저장됩니다. 단위는 <b>mm, cm³, gf(g)</b> 고정입니다. 부피를 비우면 외경×길이로 계산합니다.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="lbl">제조사 *</label><input id="c-mfg" class="inp"></div>
+          <div><label class="lbl">모델 / 사양 *</label><input id="c-model" class="inp"></div>
+          <div><label class="lbl">길이 mm *</label><input id="c-len" type="number" class="inp"></div>
+          <div><label class="lbl">외경 mm</label><input id="c-dia" type="number" class="inp"></div>
+          <div><label class="lbl">부피 cm³</label><input id="c-vol" type="number" class="inp"></div>
+          <div><label class="lbl">공기중 중량 g *</label><input id="c-wt" type="number" class="inp"></div>
+          <div><label class="lbl">허용 최대 중량 g (선택)</label><input id="c-max" type="number" class="inp"></div>
+          <div><label class="lbl">내압 PN / bar g (선택)</label><input id="c-pn" type="number" class="inp"></div>
+        </div>
+        <div id="c-error" class="hidden text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+        <button onclick="saveCustomFromForm()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white font-semibold">저장 및 적용</button>
+        <div class="border-t pt-3">
+          <div class="flex justify-between mb-1"><b>JSON 가져오기 / 내보내기</b><button onclick="exportJson()" class="text-blue-600 hover:underline">현재 Custom DB 내보내기</button></div>
+          <textarea id="c-json" rows="5" class="inp font-mono-num" placeholder='[{"mfg":"ABC","model":"Special 1","len":813,"vol":1500,"wt":2100,"max":2500,"pn":100}]'></textarea>
+          <div class="flex justify-between mt-2">
+            <button onclick="resetCustom()" class="text-rose-600">Custom DB 전체 삭제</button>
+            <button onclick="importJson()" class="px-3 py-1.5 rounded-lg border border-slate-300 font-semibold">JSON 가져오기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ============================ 1. CATALOG ============================
+// 내부 단위: 길이 mm, 부피 cm³, 중량 gf, 밀도 SG(1000 kg/m³ = 1), 압력 bar g, 온도 °C
+const N2GF = 1000 / 9.80665, LBF2GF = 453.59237;
+const SRC = {
+  mas123: { t: 'Masoneilan 12300 Spec Data SD CU3000E (10/00)', u: 'https://www.sirog.net/documentos/masoneilan/instrumentacion/CU3000e[1].pdf' },
+  mas124: { t: 'Masoneilan 12400 Spec Data CU12400 (01/10)', u: 'https://www.candk.com/wp-content/uploads/2019/07/Masoneilan-124000SpecData.pdf' },
+  masman: { t: 'Masoneilan 12400 Instruction Manual', u: 'https://www.insatech.com/media/c1phqd5q/im_bhmn-12400-dlt-manual-19367d-0720-e.pdf' },
+  fisher: { t: 'Fisher Level Instrument Selection Guide D103219X012 (2008)', u: 'https://www.controlvalverepairs.co.uk/wp-content/uploads/2016/07/Level-Bulletin.pdf' },
+  e4: { t: 'Magnetrol E4 Modulevel Bulletin 48-136', u: 'https://www.ametek-measurement.com/-/media/project/oneweb/oneweb/lms/documents/product-catalogs/magnetrol/48-136-e4-modulevel-liquid-level-displacer-transmitter.pdf?la=en&revision=a94d731c-3c32-4621-9d75-3c0888ec8ebc' },
+  eck: { t: 'Foxboro Eckardt 144LD PSS EML0610 A-(en) (07.2008), Displacer 104DE 표', u: 'https://d38005r3ny6olb.cloudfront.net/images/zoo/uploads/eckardt/pss/144LD_1PSS_A_001_en.pdf' }
+};
+
+// Eckardt 104DE: [길이, Ø, V, W(N), PN] — 카탈로그 p.10
+const ECK_LEN = [350,500,750,1000,1200,1500,1800,2000,2500,3000];
+const ECK_IN = [14,32,48,60,72,84,96,120];
+const ECK = [
+  { id:'S100', name:'316L -S PN100 (Level, Δρ 250–1500)', drho:[250,1500], rows:[[60.3,1000,19,100],[48.3,920,17,100],[42.4,1060,21,100],[33.7,890,17,100],[33.7,1070,20,100],[26.9,850,16,100],[26.9,1020,19,100],[26.9,1140,21,100],[21.3,890,20,100],[21.3,1070,24,100]],
+    inch:[[60.3,1020,20,100],[42.4,1150,23,100],[33.7,1090,20,100],[26.9,870,16,100],[26.9,1040,19,100],[26.9,1210,22,100],[21.3,870,20,100],[21.3,1090,25,100]] },
+  { id:'T', name:'316L -T PN40/63 (Interface/Density, Δρ 100–600)', drho:[100,600], rows:[[101.6,2840,38,40,460],[88.9,3100,43,63,580],[76.1,3410,44,63,545],[60.3,2855,41,63,545],[60.3,3425,48,63,675],[51,3065,39,63,460],[42.4,2540,38,63,495],[42.4,2825,41,63,565],[38,2840,37,63,425],[38,3400,45,63,575]],
+    inch:[[101.6,2885,38,40,455],[76.1,3700,47,63,595],[60.3,3480,49,63,680],[51,3115,40,63,465],[42.4,2580,38,63,505],[42.4,3000,44,63,635],[38,2765,37,63,420],[38,3455,46,63,595]] },
+  { id:'S250', name:'316L -S PN250 (Δρ 400–2000)', drho:[400,2000], rows:[[42.4,500,18,250],[42.4,710,24,250],[33.7,670,21,250],[26.9,570,18,250],[26.9,680,22,250],[21.3,540,17,250],[21.3,640,20,250],[21.3,710,22,250],[17.2,580,16,250],[17.2,700,23,250]],
+    inch:[[42.4,510,18,250],[33.7,730,23,250],[26.9,690,22,250],[21.3,540,18,250],[21.3,650,21,250],[21.3,760,23,250],[17.2,570,16,250],[17.2,710,24,250]] },
+  { id:'PTFE', name:'PTFE / PTFE+25%C PN500 (Δρ 200–1500)', drho:[200,1500], rows:[[62,1056,23,500],[51,1021,23,500],[42,1039,24,500],[35,961,21,500],[35,1153,25,500],[30,1060,24,500],[28,1107,25,500],[25,981,22,500],[22.5,993,23,500],[20,942,22,500]],
+    inch:[[62,1074,23,500],[42,1126,26,500],[35,1171,26,500],[30,1076,24,500],[28,1124,26,500],[25,1046,24,500],[22.5,968,22,500],[20,957,22,500]] },
+  { id:'HC', name:'Hastelloy C PN100/160 (Δρ 300–1500)', drho:[300,1500], rows:[[60.3,1000,18,100],[48.3,920,19,100],[48.3,1370,27,100],[33.7,890,19,100],[33.7,1070,22,100],[26.9,850,18,160],[26.9,1020,21,160],[26.9,1140,23,160],[21.3,890,23,160],[21.3,1070,27,160]],
+    inch:[[60.3,1020,18,100],[33.7,720,16,100],[33.7,1090,23,100],[26.9,870,18,100],[26.9,1040,21,160],[26.9,1210,25,160],[21.3,870,23,160],[21.3,1090,25,160]] }
+];
+
+const STD_LEN = [356,813,1219,1524,1829,2134,2438,2743,3048];
+const MAS_LEN_123 = [356,813,1219,1524,1829,2134,2438,3048];
+const MAS_LEN_124 = [356,610,813,1219,1524,1829,2134,2438,3048];
+
+const FIS_WALL = { // Max unbuoyed displacer weight, lb (Table 10)
+  '249':{Thin:3.3,Standard:5.0,Heavy:9.5}, '249C':{Standard:4.0,Heavy:6.4}, '249VS':{Thin:3.0,Standard:5.5},
+  '249L':{Thin:4.5,Standard:8.5}, '249K':{Thin:3.8,Standard:7.3}
+};
+const FIS_MODELS = [
+  ['249 (Caged)','249','CL125/250 · NPS 1½, 2',[356,813]],
+  ['249B / 249BF (Caged)','249','CL150/300/600, PN10/16~100 · NPS 1½, 2'],
+  ['249C (Caged, SST)','249C','CL150/300/600 · NPS 1½, 2'],
+  ['249K (Caged)','249K','CL1500'],
+  ['249L (Caged)','249L','CL2500 · NPS 2'],
+  ['249BP (Cageless, Top)','249','CL150/300/600 NPS 4, CL150/300 NPS 6/8'],
+  ['249CP (Cageless, Top)','249C','CL150~600 · NPS 3'],
+  ['249P (Cageless, Top)','249L','CL900/1500 NPS 4, CL150~2500 NPS 6/8'],
+  ['249VS (Cageless, Side)','249VS','NPS 4 side mounted'],
+  ['249W (Wafer)','249','CL150/300/600 · NPS 3, 4']
+];
+
+const DB = {
+  mas: { name:'Masoneilan (Baker Hughes)', models:[
+    { name:'12400 Series (Digital, Torque Tube)', key:'12400', lens:MAS_LEN_124, sg:[0.15,1.4], temp:[-210,450], src:['mas124','masman'], info:'ANSI 150~2500 / PN 10~420 · 316L Displacer · Inconel 600 Torque Tube',
+      variants:[{id:'std',name:'표준 Displacer 907 cm³ / 1362 g',vol:907,wt:1362},{id:'spc',name:'특수 Displacer (명판 값 입력)'}] },
+    { name:'12300 Series (HART, Torque Tube)', key:'12300', lens:MAS_LEN_123, sg:[0.1,1.4], temp:[-210,450], src:['mas123','masman'], info:'ANSI 150~2500 / PN 16~420 · 316 SS Displacer · Inconel Torque Tube',
+      variants:[{id:'std',name:'표준 907 cm³ / 1362 g (12400 매뉴얼 값)',vol:907,wt:1362,caution:'907 cm³ / 1362 g은 12400 매뉴얼의 표준값입니다. 12300에 그대로 적용되는지는 명판으로 확인하십시오.'},{id:'spc',name:'특수 Displacer (명판 값 입력)'}] }
+  ]},
+  fis: { name:'Fisher (Emerson) 249 + DLC3010', models: FIS_MODELS.map(m => ({
+    name:m[0], wall:m[1], lens:m[3] || STD_LEN, sg:[0.05,1.10], temp:[-198,427], src:['fisher'], info:m[2],
+    variants: m[1] === '249C'
+      ? [{id:'v1016',name:'표준 부피 1016 cm³ (62 in³)',vol:1016}]
+      : [{id:'v1622',name:'부피 1622 cm³ (99 in³)',vol:1622},{id:'v1360',name:'부피 1360 cm³ (83 in³)',vol:1360}] })) },
+  eck: { name:'Foxboro Eckardt 144LD / 244LD', models:[
+    { name:'144LD / 244LD + 104DE (mm 규격)', lens:ECK_LEN, temp:[-196,400], src:['eck'], info:'Torque Tube · Wafer Body DN80/100, 3"/4" · CL150~1500',
+      variants: ECK.map(v => ({ id:v.id, name:v.name, drho:v.drho, table:v.rows, type:v.id })) },
+    { name:'144LD / 244LD + 104DE (inch 규격)', lens:ECK_IN.map(i => Math.round(i*25.4)), temp:[-196,400], src:['eck'], info:'Torque Tube · 14~120 in',
+      variants: ECK.map(v => ({ id:v.id, name:v.name, drho:v.drho, table:v.inch, type:v.id })) }
+  ]},
+  e4: { name:'Magnetrol (AMETEK) E4 Modulevel', models:[
+    { name:'E4 Modulevel (Spring + LVDT)', lens:STD_LEN, temp:[-29,445], src:['e4'], info:'150#~2500# · 316/316L Displacer · 부피/중량 미공개(명판 입력)',
+      variants:[{id:'c1',name:'SG code 1 : 0.55~1.09',sg:[0.55,1.09]},{id:'c0',name:'SG code 0 : 0.23~0.54 (≤600#)',sg:[0.23,0.54]},{id:'c2',name:'SG code 2 : 1.10~2.20 (≤600#)',sg:[1.10,2.20]},{id:'c9',name:'SG code 9 : 특수 제작'}] }
+  ]}
+};
+
+const CUSTOM_KEY = 'tpe_displacer_custom_v1';
+let custom = [];
+try { const j = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); if (Array.isArray(j)) custom = j.map(cleanCustom).filter(Boolean); } catch (e) {}
+
+function cleanCustom(o) {
+  if (!o || typeof o !== 'object') return null;
+  const num = v => (v === '' || v === null || v === undefined) ? null : (Number.isFinite(+v) && +v > 0 ? +v : NaN);
+  const r = { mfg:String(o.mfg || '').trim().slice(0,60), model:String(o.model || '').trim().slice(0,80), len:num(o.len), dia:num(o.dia), vol:num(o.vol), wt:num(o.wt), max:num(o.max), pn:num(o.pn) };
+  if (!r.mfg || !r.model || !r.len || !r.wt || [r.dia,r.max,r.pn,r.vol].some(Number.isNaN)) return null;
+  if (!r.vol && r.dia) r.vol = volFrom(r.dia, r.len);
+  if (!r.vol) return null;
+  if (!r.dia) r.dia = diaFrom(r.vol, r.len);
+  return r;
+}
+
+// ============================ 2. STATE / UNITS ============================
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const units = { len:'mm', force:'N', dens:'SG', press:'barg', temp:'C' };
+// 표시 단위 1개 = 내부 단위 몇 개
+const K = { len:{mm:1,in:25.4}, force:{N:N2GF,gf:1,lbf:LBF2GF}, dens:{SG:1,kgm3:0.001,lbft3:1/62.428}, press:{barg:1,mpag:10,kpag:0.01,kgcm2g:0.980665,psig:0.0689475729}, vol:{mm:1,in:16.387064} };
+const ULBL = { SG:'SG', kgm3:'kg/m³', lbft3:'lb/ft³', barg:'bar g', mpag:'MPa g', kpag:'kPa g', kgcm2g:'kg/cm² g', psig:'psig', C:'°C', F:'°F' };
+let mode = 'level', lenAuto = true, specEdited = false, last = null, compare = [], charts = {};
+
+const sig = (v, n = 7) => Number.isFinite(v) ? String(+v.toPrecision(n)) : '';
+const raw = id => { const s = $(id).value.trim(); return s === '' ? NaN : Number(s); };
+const rd = (id, kind) => {
+  const v = raw(id);
+  if (kind === 'temp') return units.temp === 'F' ? (v - 32) / 1.8 : v;
+  return v * (kind === 'vol' ? K.vol[units.len] : K[kind][units[kind]]);
+};
+const out = (v, kind) => {
+  if (!Number.isFinite(v)) return '';
+  if (kind === 'temp') return sig(units.temp === 'F' ? v * 1.8 + 32 : v);
+  return sig(v / (kind === 'vol' ? K.vol[units.len] : K[kind][units[kind]]));
+};
+const fP = bar => sig(bar / K.press[units.press], 5) + ' ' + ULBL[units.press];
+const fT = c => sig(units.temp === 'F' ? c * 1.8 + 32 : c, 5) + ' ' + ULBL[units.temp];
+const volUnit = () => units.len === 'in' ? 'in³' : 'cm³';
+const fmt = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}) : '-';
+const fF = gf => !Number.isFinite(gf) ? '-' : fmt(gf / K.force[units.force], units.force === 'gf' ? 0 : units.force === 'N' ? 2 : 3) + ' ' + units.force;
+const fL = mm => !Number.isFinite(mm) ? '-' : fmt(mm / K.len[units.len], units.len === 'mm' ? 0 : 2) + ' ' + units.len;
+const fD = sg => !Number.isFinite(sg) ? '-' : sig(sg / K.dens[units.dens], 4) + ' ' + ULBL[units.dens];
+function volFrom(d, L) { return Math.PI * d * d / 4 * L / 1000; }
+function diaFrom(V, L) { return Math.sqrt(4 * V * 1000 / (Math.PI * L)); }
+
+const FIELDS = { len:['range','chid','d-len','d-dia','a-off'], force:['d-wt'], dens:['lo-min','lo-nor','lo-max','up-min','up-nor','up-max','d-lrv','d-urv'], press:['press'], temp:['temp'] };
+function changeUnit(kind, to) {
+  const ids = FIELDS[kind].slice();
+  const vals = ids.map(id => rd(id, kind));
+  const vol = kind === 'len' ? rd('d-vol', 'vol') : NaN;
+  units[kind] = to;
+  ids.forEach((id, i) => { if ($(id).value.trim() !== '') $(id).value = out(vals[i], kind); });
+  if (kind === 'len' && $('d-vol').value.trim() !== '') $('d-vol').value = out(vol, 'vol');
+  $('u-' + kind).value = to;
+  labels(); fillLens(); recalc();
+}
+function applyPreset(p) {
+  const set = { SI:['mm','N','SG','barg','C'], PLANT:['mm','gf','SG','kgcm2g','C'], US:['in','lbf','SG','psig','F'] }[p];
+  ['len','force','dens','press','temp'].forEach((k, i) => changeUnit(k, set[i]));
+  ['SI','PLANT','US'].forEach(x => $('us-' + x).classList.toggle('on', x === p));
+}
+function labels() {
+  const set = (c, t) => document.querySelectorAll('.' + c).forEach(e => e.textContent = t);
+  set('u-l', units.len); set('u-v', volUnit()); set('u-f', units.force); set('u-d', ULBL[units.dens]); set('u-p', ULBL[units.press]); set('u-t', ULBL[units.temp]);
+}
+
+// ============================ 3. SELECTION ============================
+const curModel = () => $('mfg').value === 'custom' ? null : DB[$('mfg').value].models[+$('model').value];
+const curVariant = () => { const m = curModel(); return m ? m.variants[+$('variant').value] : null; };
+const opts = (el, list) => { $(el).innerHTML = list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(''); };
+
+function fillMfg(sel) {
+  opts('mfg', Object.keys(DB).map(k => [k, DB[k].name]).concat([['custom', '사용자 정의 (Custom)']]));
+  $('mfg').value = sel || 'mas';
+}
+function onMfg(keep) {
+  const k = $('mfg').value;
+  if (k === 'custom') {
+    opts('model', custom.length ? custom.map((c, i) => [i, c.mfg + ' — ' + c.model]) : [['-1', '직접 입력 (저장된 항목 없음)']]);
+    if (custom.length) $('model').insertAdjacentHTML('beforeend', '<option value="-1">직접 입력 (빈 칸)</option>');
+  } else opts('model', DB[k].models.map((m, i) => [i, m.name]));
+  onModel(keep);
+}
+function onModel(keep) {
+  const m = curModel();
+  opts('variant', m ? m.variants.map((v, i) => [i, v.name]) : [['0', '사용자 입력']]);
+  lenAuto = true; fillLens(); applySpec(); if (!keep) recalc();
+}
+function onVariant() { applySpec(); recalc(); }
+function fillLens() {
+  const m = curModel(), prev = $('len-sel').value;
+  if (!m) { opts('len-sel', [['', '직접 입력']]); return; }
+  opts('len-sel', m.lens.map(L => [L, units.len === 'mm' ? L + ' mm' : fmt(L / 25.4, 1) + ' in']));
+  if (m.lens.includes(+prev)) $('len-sel').value = prev;
+}
+function autoLen() {
+  const m = curModel(), r = rd('range', 'len');
+  if (!m || !Number.isFinite(r)) return;
+  $('len-sel').value = m.lens.find(L => L >= r - 2) || m.lens[m.lens.length - 1];
+}
+function onLenSel() { lenAuto = false; applySpec(true); recalc(); }
+function onRange() { if (lenAuto && !specEdited && $('mfg').value !== 'custom') applySpec(); syncMade(); recalc(); }
+// 주문제작: L = 요구 측정범위. 부피는 유지하고 외경을 다시 환산한다.
+function syncMade() {
+  const on = $('made').checked && mode !== 'density';
+  $('d-len').disabled = $('len-sel').disabled = on;
+  const r = rd('range', 'len'), V = rd('d-vol', 'vol');
+  if (!on || !(r > 0)) return;
+  $('d-len').value = out(r, 'len');
+  if (V > 0) $('d-dia').value = out(diaFrom(V, r), 'len');
+}
+let lenBeforeMade = NaN;
+function onMade() {
+  if ($('made').checked) { lenBeforeMade = rd('d-len', 'len'); syncMade(); }
+  else {
+    $('d-len').disabled = $('len-sel').disabled = false;
+    if (specEdited || $('mfg').value === 'custom') {
+      // 입력한 부피·중량은 두고 길이만 되돌린다.
+      const V = rd('d-vol', 'vol');
+      $('d-len').value = out(lenBeforeMade, 'len');
+      if (V > 0 && lenBeforeMade > 0) $('d-dia').value = out(diaFrom(V, lenBeforeMade), 'len');
+    } else { lenAuto = true; applySpec(); }
+  }
+  recalc();
+}
+
+// 선택 → 제원 칸 채우기. 카탈로그에 없는 값은 비워 둔다.
+function catalogSpec(m, v, L) {
+  if (v.table) { const r = v.table[m.lens.indexOf(L)]; return { len:L, dia:r[0], vol:r[1], wt:r[2]*N2GF, pn:r[3], rmin:r[4] }; }
+  return { len:L, vol:v.vol ?? NaN, dia:v.vol ? diaFrom(v.vol, L) : NaN, wt:v.wt ?? NaN };
+}
+function applySpec(keepLen) {
+  specEdited = false;
+  const m = curModel();
+  let s = {};
+  if (m) {
+    if (lenAuto && !keepLen) autoLen();
+    s = catalogSpec(m, curVariant(), +$('len-sel').value);
+  } else {
+    const c = custom[+$('model').value];
+    if (c) s = c;
+  }
+  $('d-len').value = out(s.len, 'len'); $('d-dia').value = s.dia ? out(s.dia, 'len') : '';
+  $('d-vol').value = s.vol ? out(s.vol, 'vol') : ''; $('d-wt').value = s.wt ? out(s.wt, 'force') : '';
+  const k = $('mfg').value;
+  $('extra-mas').classList.toggle('hidden', k !== 'mas');
+  $('extra-fis').classList.toggle('hidden', k !== 'fis');
+  if (k === 'fis') {
+    const prev = $('fis-wall').value;
+    opts('fis-wall', Object.entries(FIS_WALL[m.wall]).map(([n, lb]) => [n, `${n} (최대 ${lb} lb)`]));
+    $('fis-wall').value = FIS_WALL[m.wall][prev] ? prev : 'Standard';
+  }
+  syncMade();
+}
+function onSpecEdit(which) {
+  specEdited = true;
+  const L = rd('d-len', 'len'), D = rd('d-dia', 'len'), V = rd('d-vol', 'vol');
+  if ((which === 'dia' || which === 'len') && D > 0 && L > 0) $('d-vol').value = out(volFrom(D, L), 'vol');
+  if (which === 'vol' && V > 0 && L > 0) $('d-dia').value = out(diaFrom(V, L), 'len');
+  recalc();
+}
+
+// ============================ 4. CALCULATION ============================
+function readProcess() {
+  const c = ['min','nor','max'].map(k => ({
+    key:k,
+    lo: rd('lo-' + k, 'dens'),
+    up: mode === 'density' ? 0 : rd('up-' + k, 'dens'),
+    x: mode === 'density' ? 1 : raw('lv-' + k) / 100
+  }));
+  return { mode, cases:c, lrv:rd('d-lrv','dens'), urv:rd('d-urv','dens'), press:rd('press','press'), temp:rd('temp','temp'), range:rd('range','len'), align:$('align').value, offset:rd('a-off','len'), chid:rd('chid','len'), testSg:raw('test-sg') };
+}
+function readSpec() {
+  const s = { len:rd('d-len','len'), dia:rd('d-dia','len'), vol:rd('d-vol','vol'), wt:rd('d-wt','force') };
+  const k = $('mfg').value, m = curModel(), v = curVariant();
+  s.kind = k; s.model = m; s.variant = v;
+  if (k === 'custom') {
+    const c = custom[+$('model').value];
+    s.name = c ? `${c.mfg} ${c.model}` : '사용자 직접 입력';
+    s.max = c?.max; s.pn = c?.pn;
+  } else {
+    s.name = `${DB[k].name} ${m.name} / ${v.name}`;
+    s.sg = v.sg || m.sg; s.temp = m.temp;
+    if (v.table) { const cs = catalogSpec(m, v, +$('len-sel').value); s.pn = cs.pn; s.rmin = cs.rmin; s.drho = v.drho; s.eck = true; }
+    if (k === 'mas') { s.max = 1600 * +$('mas-force').value * 4 / +$('mas-arm').value; s.maxTxt = `Masoneilan 한계식 1600×${$('mas-force').value}×4/${$('mas-arm').value}`; }
+    if (k === 'fis') { s.max = FIS_WALL[m.wall][$('fis-wall').value] * LBF2GF; s.maxTxt = `Fisher Table 10 (${$('fis-wall').value} wall)`; }
+  }
+  return s;
+}
+function validate(p, s) {
+  const e = [], bad = new Set();
+  const need = (ok, ids, msg) => { if (!ok) { e.push(msg); ids.forEach(i => bad.add(i)); } };
+  p.cases.forEach(c => {
+    const n = { min:'Min', nor:'Normal', max:'Max' }[c.key];
+    need(c.lo > 0, ['lo-' + c.key], `${n}: ${mode === 'interface' ? '하부 액체' : '액체'} 밀도를 0보다 큰 값으로 입력하십시오.`);
+    if (mode !== 'density') {
+      need(c.up >= 0, ['up-' + c.key], `${n}: 상부 유체 밀도를 입력하십시오.`);
+      if (c.lo > 0 && c.up >= 0) need(c.lo > c.up, ['lo-' + c.key, 'up-' + c.key], `${n}: 하부 밀도가 상부 밀도보다 커야 합니다.`);
+      need(c.x >= 0 && c.x <= 1, ['lv-' + c.key], `${n}: 운전 레벨은 0~100 %입니다.`);
+    }
+  });
+  if (mode === 'density') need(p.lrv >= 0 && p.urv > p.lrv, ['d-lrv','d-urv'], '밀도 범위는 URV > LRV ≥ 0 이어야 합니다.');
+  need(s.len > 0, ['d-len'], 'Displacer 길이를 입력하십시오.');
+  need(s.vol > 0, ['d-vol'], 'Displacer 부피를 입력하십시오 (명판 값).');
+  need(s.wt > 0, ['d-wt'], 'Displacer 공기중 중량을 입력하십시오 (명판 값). 카탈로그에 공개되지 않은 사양은 비어 있습니다.');
+  if (mode !== 'density') need(p.range > 0, ['range'], '요구 측정범위를 입력하십시오.');
+  if (mode !== 'density' && p.align === 'user' && p.range > 0 && s.len >= p.range) need(p.offset >= 0 && p.offset <= s.len - p.range + 0.5, ['a-off'], `정렬 높이 a는 0 ~ ${fL(s.len - p.range)} 사이여야 Range가 Displacer 안에 들어옵니다.`);
+  need(p.testSg > 0, ['test-sg'], 'Wet 시험액 SG를 입력하십시오.');
+  return { e, bad };
+}
+// Range(R)와 Displacer 하단에서 0%까지의 높이(a). L < R이면 R = L로 제한한다.
+function geo(p, s, align = p.align) {
+  const R = Math.min(p.range, s.len), room = s.len - R;
+  const a = align === 'top' ? room : align === 'center' ? room / 2 : align === 'user' ? Math.min(room, Math.max(0, p.offset || 0)) : 0;
+  return { R, a };
+}
+// 부력(gf) = V(cm³) × SG. x는 Range 기준 레벨(0~1)
+function buoyAt(s, cs, g, x) {
+  const f = Math.min(1, Math.max(0, (g.a + x * g.R) / s.len));
+  return s.vol * (cs.up + f * (cs.lo - cs.up));
+}
+// 교정 기준 (0 %, 100 % 부력)
+function calib(p, s) {
+  const n = p.cases[1];
+  const lo = mode === 'density' ? p.urv : n.lo, up = mode === 'density' ? p.lrv : n.up;
+  if (mode === 'density') return { lo, up, g:{ R:s.len, a:0 }, F0:s.vol * up, F100:s.vol * lo, span:s.vol * (lo - up) };
+  const g = geo(p, s), F0 = buoyAt(s, n, g, 0), F100 = buoyAt(s, n, g, 1);
+  return { lo, up, g, F0, F100, span:F100 - F0 };
+}
+function compute(p, s) {
+  const c = calib(p, s);
+  const buoy = (cs, x) => mode === 'density' ? s.vol * cs.lo : buoyAt(s, cs, c.g, x);
+  const cases = p.cases.map(cs => {
+    const F = buoy(cs, cs.x), ind = (F - c.F0) / c.span;
+    const actual = mode === 'density' ? (cs.lo - p.lrv) / (p.urv - p.lrv) : cs.x;
+    const errAt = mode === 'density' ? 0 : Math.max(...[0,1].map(x => Math.abs((buoy(cs, x) - c.F0) / c.span - x)));
+    return { ...cs, F, wa:s.wt - F, wa0:s.wt - buoy(cs, 0), wa100:s.wt - buoy(cs, 1), ind, actual, mA:Math.min(20.5, Math.max(3.8, 4 + 16 * ind)), err:ind - actual, errMax:errAt };
+  });
+  const cal = [0,0.25,0.5,0.75,1].map(x => {
+    const F = c.F0 + x * c.span, hw = Math.max(0, s.len * (F / s.vol - 0.0012) / (p.testSg - 0.0012));
+    const pos = mode === 'density' ? p.lrv + x * (p.urv - p.lrv) : x * c.g.R;
+    return { x, pos, h:c.g.a + x * c.g.R, mA:4 + 16 * x, F, dry:s.wt - F, wet:hw <= s.len * 1.0005 ? hw : NaN };
+  });
+  return { c, cases, cal, errMax:Math.max(...cases.map(k => k.errMax)) };
+}
+function diagnose(p, s, r) {
+  const a = [], add = (lv, t) => a.push({ lv, t }), addProc = (lv, t) => a.push({ lv, t, proc:true });
+  const allLo = p.cases.map(c => c.lo).concat(mode === 'density' ? [p.urv] : []);
+  const loMax = Math.max(...allLo);
+  const loMin = mode === 'density' ? Math.min(p.lrv, ...allLo) : Math.min(...allLo);
+  const rhoMinAll = mode === 'level' ? Math.min(...p.cases.map(c => c.up)) : mode === 'interface' ? Math.min(...p.cases.map(c => c.up)) : loMin;
+
+  const waMin = s.wt - s.vol * loMax;
+  if (waMin <= 0) add('crit', `Displacer가 뜹니다: 최대 부력 ${fF(s.vol * loMax)} ≥ 중량 ${fF(s.wt)}. 중량을 늘리거나 부피를 줄이십시오.`);
+  else if (waMin < 0.1 * s.wt) add('warn', `만액 시 겉보기 중량이 ${fF(waMin)}로 공기중 중량의 10% 미만입니다. 부상(floating) 여유를 확인하십시오.`);
+
+  if (mode !== 'density') {
+    if (s.len < p.range - 2) add('crit', `Displacer 길이 ${fL(s.len)}가 요구 측정범위 ${fL(p.range)}보다 짧습니다.`);
+    else if (s.len > p.range + 2) add('info', `Range ${fL(p.range)}는 Displacer ${fL(s.len)}의 ${fmt(r.c.g.R / s.len * 100, 1)} %입니다. ΔF = 전체 부력차 × R/L. Displacer 전 구간은 지시 ${fmt(-r.c.g.a / r.c.g.R * 100, 1)} ~ ${fmt((s.len - r.c.g.a) / r.c.g.R * 100, 1)} %에 해당합니다.`);
+    if ($('made').checked) add('info', '주문제작: 부피·중량은 선택한 사양 값을 그대로 두었습니다. 제작 사양(Data Sheet) 값으로 수정하십시오.');
+  }
+  const allow = s.eck ? 25 * N2GF + (mode === 'level' ? 0 : s.vol * rhoMinAll) : s.max;
+  if (allow) {
+    const label = s.eck ? `Eckardt 최대 중량 25 N${mode === 'level' ? '' : ' + 최저밀도 부력'}` : (s.maxTxt || '사용자 입력 한계');
+    if (s.wt > allow * 1.001) add('crit', `중량 ${fF(s.wt)} > 허용 ${fF(allow)} (${label}).`);
+  } else add('unk', '허용 최대 중량 정보가 없어 중량 한계는 확인하지 않았습니다.');
+
+  if (s.eck) {
+    const sn = r.c.span / N2GF;
+    if (sn < 2) add(sn < 1 ? 'crit' : 'warn', `부력 Span ${fmt(sn, 2)} N < 표준 조정범위 2 N (1 N까지는 주문 사양).`);
+    if (sn > 20) add('crit', `부력 Span ${fmt(sn, 2)} N > 조정범위 상한 20 N.`);
+    const dr = (r.c.lo - r.c.up) * 1000;
+    if (dr < s.drho[0] * 0.999 || dr > s.drho[1] * 1.001) add('warn', `Δρ ${fmt(dr, 0)} kg/m³가 이 Displacer 사양의 적용 범위 ${s.drho[0]}~${s.drho[1]} kg/m³ 밖입니다.`);
+    if (s.rmin && loMin * 1000 < s.rmin) add('warn', `하부 액체 밀도 ${fmt(loMin * 1000, 0)} kg/m³ < 이 규격의 ρmin ${s.rmin} kg/m³.`);
+    if (s.variant.type === 'T' && loMax * 1000 > 1350) add('warn', '-T 사양의 하부 액체 최대 밀도는 1350 kg/m³입니다.');
+  }
+  if (s.sg) {
+    const lo = mode === 'density' ? loMin : r.c.lo, hi = mode === 'density' ? loMax : r.c.lo;
+    if (lo < s.sg[0] - 1e-9 || hi > s.sg[1] + 1e-9) add('warn', `액체 SG ${fmt(lo, 3)}~${fmt(hi, 3)}가 제조사 표준 적용범위 ${s.sg[0]}~${s.sg[1]} 밖입니다. 특수 Displacer 여부를 제조사에 확인하십시오.`);
+  }
+  if (s.kind === 'mas' && r.c.lo < 0.2) add('warn', 'Masoneilan: SG 0.2 미만에서는 성능이 사양보다 다소 낮을 수 있습니다.');
+  const dsg = r.c.lo - r.c.up;
+  const eqSpan = r.c.span / 907;
+  if (s.kind === 'mas' && eqSpan < 0.1) add('warn', `표준 Displacer 환산 SG Span ${fmt(eqSpan, 3)}로 감도가 낮습니다. 부피가 큰 특수 Displacer를 검토하십시오.`);
+  if (s.kind === 'fis' && dsg < 0.05) add('crit', `Δ SG ${fmt(dsg, 3)} < DLC3000 최소 차비중 0.05.`);
+  else if (s.kind === 'fis' && mode !== 'density' && dsg * r.c.g.R / s.len < 0.05) add('warn', `Range 구간의 유효 Δ SG ${fmt(dsg * r.c.g.R / s.len, 3)} (Δ SG × R/L)가 0.05 미만입니다. 감도를 확인하십시오.`);
+  else if (mode === 'interface' && dsg < 0.1) add('warn', `계면 Δ SG ${fmt(dsg, 3)}가 작아 감도·밀도 변동 영향이 큽니다.`);
+
+  if (mode !== 'density' && r.errMax > 0.02) addProc(r.errMax > 0.1 ? 'crit' : 'warn', `밀도 변동으로 지시오차가 최대 ${fmt(r.errMax * 100, 1)} % (${fL(r.errMax * r.c.g.R)})입니다. 밀도 보정 또는 교정 기준 밀도를 검토하십시오.`);
+  if (mode === 'interface') add('info', '계면 측정은 Displacer가 항상 완전히 잠겨 있고(상부액 레벨이 Displacer 상단 위), Chamber의 상·하 노즐이 각 상에 연결되어야 합니다.');
+  if (mode === 'density') { add('info', '밀도 측정은 Displacer가 항상 완전히 잠겨 있어야 합니다.'); if (r.cases.some(c => c.actual < -1e-9 || c.actual > 1 + 1e-9)) add('warn', '운전 밀도 중 교정 범위(LRV~URV) 밖의 값이 있습니다.'); }
+
+  if (!Number.isFinite(p.press)) add('unk', '설계 압력이 비어 있어 내압 확인을 하지 않았습니다.');
+  else if (s.pn) {
+    if (p.press > s.pn + 1e-4) add('crit', `설계 압력 ${fP(p.press)} > Displacer 내압 PN ${s.pn} (${fP(s.pn)}).`);
+    else add('info', `Displacer PN ${s.pn} ≥ 설계 압력. 플랜지·Chamber 등급(온도 감압)은 별도 확인하십시오.`);
+  } else add('unk', 'Displacer/Chamber 압력 등급은 자동 확인하지 않았습니다. 주문 등급을 확인하십시오.');
+  if (!Number.isFinite(p.temp)) add('unk', '운전 온도가 비어 있어 온도 범위를 확인하지 않았습니다.');
+  else if (s.temp) {
+    if (p.temp < s.temp[0] - 1e-4 || p.temp > s.temp[1] + 1e-4) add('crit', `운전 온도 ${fT(p.temp)}가 사양 범위 ${fT(s.temp[0])} ~ ${fT(s.temp[1])} 밖입니다.`);
+    if (s.kind === 'mas' && (p.temp > 150 || p.temp < -100)) add('warn', 'Masoneilan: 150 °C 초과 또는 −100 °C 미만은 Extension(spacer)이 필요합니다.');
+    if (s.kind === 'mas' && s.model.key === '12300' && p.temp > 260) add('warn', '12300: 260 °C 초과는 Torque Tube가 Inconel이어야 합니다.');
+    if (s.kind === 'fis' && p.temp > 232) add('warn', 'Fisher: N05500 Torque Tube는 232 °C를 넘는 spring 용도에 사용하지 않습니다. N06600/N10276를 검토하십시오.');
+    if (s.kind === 'e4' && p.temp > 260) add('info', 'E4: Steam 서비스는 −29~260 °C입니다.');
+  }
+  if (p.chid > 0 && s.dia > 0) {
+    const gap = p.chid - s.dia;
+    if (gap <= 0) add('crit', 'Displacer 외경이 Chamber 내경 이상입니다.');
+    else if (gap < 10) add('warn', `Chamber 내경 − Displacer 외경 = ${fmt(gap, 1)} mm < 10 mm (Eckardt 권장 최소치).`);
+  }
+  if (specEdited && s.kind !== 'custom') add('info', '카탈로그 제원을 사용자가 수정했습니다.');
+  if (s.variant?.caution && !specEdited) add('info', s.variant.caution);
+  return a;
+}
+const worst = a => a.some(x => x.lv === 'crit') ? 'crit' : a.some(x => x.lv === 'warn') ? 'warn' : a.some(x => x.lv === 'unk') ? 'unk' : 'ok';
+const STATUS = { ok:'NORMAL', warn:'WARNING', crit:'CRITICAL', unk:'확인 필요' };
+
+// ============================ 5. RENDER ============================
+const ABOX = { crit:'bg-rose-50 border-rose-200 text-rose-800', warn:'bg-amber-50 border-amber-200 text-amber-800', info:'bg-blue-50 border-blue-200 text-blue-800', unk:'bg-slate-50 border-slate-200 text-slate-600', ok:'bg-emerald-50 border-emerald-200 text-emerald-800' };
+const AICON = { crit:'⛔', warn:'⚠', info:'ℹ', unk:'?', ok:'✓' };
+const alarmHtml = (lv, t) => `<div class="border rounded-lg px-3 py-2 text-xs ${ABOX[lv]}">${AICON[lv]} ${esc(t)}</div>`;
+
+function sourceNote(s) {
+  if (s.kind === 'custom') return '출처: 사용자 입력값 (검증되지 않음)';
+  const m = s.model;
+  return `${esc(m.info)}<br>출처: ` + m.src.map(k => `<a class="text-blue-600 underline" target="_blank" rel="noopener" href="${SRC[k].u}">${esc(SRC[k].t)}</a>`).join(' · ')
+    + (s.kind === 'mas' ? '<br>중량 한계식·907 cm³/1362 g은 12400 매뉴얼 검색 발췌 기준(원문 대조 필요). 외경은 부피·길이에서 환산한 등가값입니다.' : '')
+    + (s.kind === 'fis' ? '<br>어느 Sensor에 1622/1360 cm³가 적용되는지는 자료에 명시되지 않았습니다. 외경은 환산값, 중량은 명판 입력.' : '');
+}
+function recalc() {
+  const p = readProcess(), s = readSpec();
+  $('source-note').innerHTML = sourceNote(s);
+  // 자동 정렬이면 a 칸에 계산값을 표시
+  $('a-off').disabled = p.align !== 'user';
+  if (p.align !== 'user' && s.len > 0 && p.range > 0) $('a-off').value = out(geo(p, s).a, 'len');
+  const st = s.kind === 'custom' ? ['unk','USER'] : specEdited ? ['warn','사용자 수정'] : (s.vol > 0 && s.wt > 0) ? ['ok','카탈로그'] : ['unk','명판 입력 필요'];
+  $('spec-state').className = 'pill ' + st[0]; $('spec-state').textContent = st[1];
+
+  const { e, bad } = validate(p, s);
+  document.querySelectorAll('main .inp').forEach(el => el.classList.toggle('bad', bad.has(el.id)));
+  if (e.length) {
+    last = null;
+    $('status').className = 'pill crit'; $('status').textContent = '입력 확인';
+    $('alarms').innerHTML = e.map(t => alarmHtml('crit', t)).join('');
+    ['k-span','k-span-sub','k-wa','k-wa-sub','k-eq','k-eq-sub','k-err','k-err-sub'].forEach(i => $(i).textContent = '-');
+    $('case-body').innerHTML = $('cal-body').innerHTML = $('align-body').innerHTML = '';
+    Object.values(charts).forEach(c => { c.data.datasets = []; c.update('none'); });
+    renderCompare(); return;
+  }
+  const r = compute(p, s), alarms = diagnose(p, s, r);
+  last = { p, s, r, alarms };
+  const w = worst(alarms);
+  $('status').className = 'pill ' + w; $('status').textContent = STATUS[w];
+  const shown = alarms.slice().sort((a, b) => 'crit warn unk info'.indexOf(a.lv) - 'crit warn unk info'.indexOf(b.lv));
+  $('alarms').innerHTML = (w === 'ok' ? alarmHtml('ok', '선택한 Displacer가 확인한 항목에서 조건을 만족합니다.') : '') + shown.map(x => alarmHtml(x.lv, x.t)).join('');
+
+  const n = r.cases[1];
+  $('k-span').textContent = fF(r.c.span);
+  $('k-span-sub').textContent = `ρ차 ${fD(r.c.lo - r.c.up)} × V` + (mode !== 'density' && s.len > r.c.g.R ? ` × R/L (${fmt(r.c.g.R / s.len, 3)})` : '');
+  $('k-wa').textContent = `${fF(s.wt - r.c.F0)} → ${fF(s.wt - r.c.F100)}`;
+  $('k-wa-sub').textContent = `W ${fF(s.wt)} · 운전점 ${fF(n.wa)}`;
+  if (s.kind === 'mas') { $('k-eq-l').textContent = '표준(907 cm³) 환산 SG Span'; $('k-eq').textContent = fmt(r.c.span / 907, 3); $('k-eq-sub').textContent = '1.000 = 표준 Displacer + 물'; }
+  else if (s.eck) { $('k-eq-l').textContent = 'Span / 상한 20 N'; $('k-eq').textContent = fmt(r.c.span / N2GF / 20 * 100, 1) + ' %'; $('k-eq-sub').textContent = `Turndown ${fmt(20 * N2GF / r.c.span, 1)} : 1`; }
+  else { $('k-eq-l').textContent = '부력 / 공기중 중량'; $('k-eq').textContent = fmt(r.c.span / s.wt * 100, 1) + ' %'; $('k-eq-sub').textContent = 'Span ÷ W'; }
+  $('k-err-l').textContent = mode === 'density' ? 'Normal 밀도 지시값' : '밀도 변동 최대 지시오차';
+  if (mode === 'density') {
+    $('k-err').textContent = fmt(n.ind * 100, 1) + ' %'; $('k-err-sub').textContent = `출력 ${fmt(n.mA, 2)} mA`;
+  } else {
+    $('k-err').textContent = '±' + fmt(r.errMax * 100, 1) + ' %'; $('k-err-sub').textContent = '≈ ' + fL(r.errMax * r.c.g.R) + ' (0~100% 전 구간)';
+  }
+  $('case-body').innerHTML = caseRows(r).map(row => `<tr><td class="font-sans text-slate-600">${esc(row[0])}</td>${row.slice(1).map((v, i) => `<td class="${i === 1 ? 'bg-blue-50/50 font-semibold' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('');
+  $('cal-h-pos').textContent = mode === 'density' ? '밀도' : mode === 'interface' ? '계면 위치 (0% 기준)' : '레벨 (0% 기준)';
+  if (mode !== 'density') renderAlign(p, s);
+  $('cal-body').innerHTML = calRows(r).map(row => `<tr>${row.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('');
+  drawCharts(p, s, r);
+  renderCompare();
+}
+function renderAlign(p, s) {
+  const list = [['bottom','0% 하단 맞춤'], ['top','100% 상단 맞춤'], ['center','중앙 맞춤']];
+  if (p.align === 'user') list.push(['user','직접 입력']);
+  $('align-body').innerHTML = list.map(([key, name]) => {
+    const g = geo(p, s, key), F0 = buoyAt(s, p.cases[1], g, 0), F100 = buoyAt(s, p.cases[1], g, 1);
+    return `<tr class="${key === p.align ? 'bg-blue-50 font-semibold' : ''}"><td>${name}</td><td>${fL(g.a)}</td><td>${fF(s.wt - F0)}</td><td>${fF(s.wt - F100)}</td><td>${fF(F100 - F0)}</td></tr>`;
+  }).join('');
+}
+function caseRows(r) {
+  const c = r.cases, row = (n, f) => [n, ...c.map(f)];
+  const rows = [row(mode === 'interface' ? '하부 밀도' : '액체 밀도', k => fD(k.lo))];
+  if (mode !== 'density') rows.push(row('상부 밀도', k => fD(k.up)), row('실제 위치 %', k => fmt(k.x * 100, 1)));
+  rows.push(row('부력 F', k => fF(k.F)), row('겉보기 중량 W−F', k => fF(k.wa)), row('지시값 %', k => fmt(k.ind * 100, 1)), row('출력 mA', k => fmt(k.mA, 2)));
+  if (mode !== 'density') rows.push(row('운전점 지시오차 %', k => fmt(k.err * 100, 2)), row('전 구간 최대오차 %', k => fmt(k.errMax * 100, 2)));
+  return rows;
+}
+function calRows(r) {
+  return r.cal.map(k => [fmt(k.x * 100, 0) + ' %', mode === 'density' ? fD(k.pos) : fL(k.pos) + (r.c.g.a > 0.5 ? ` (하단+${fL(k.h)})` : ''), fmt(k.mA, 2), fF(k.F), fF(k.dry), Number.isFinite(k.wet) ? fL(k.wet) : '불가 (Dry 사용)']);
+}
+function drawCharts(p, s, r) {
+  if (!window.Chart) return;
+  const xs = [0,10,20,30,40,50,60,70,80,90,100];
+  const col = ['#f59e0b','#2563eb','#10b981'], names = ['Min','Normal','Max'];
+  const fk = K.force[units.force];
+  const sets = r.cases.map((c, i) => ({
+    wt: { label:names[i], borderColor:col[i], borderWidth:i === 1 ? 3 : 1.5, pointRadius:0, data:xs.map(x => ({ x, y:mode === 'density' ? (s.wt - s.vol * (p.lrv + (p.urv - p.lrv) * x / 100)) / fk : (s.wt - buoyAt(s, c, r.c.g, x / 100)) / fk })) },
+    ind: { label:names[i], borderColor:col[i], borderWidth:i === 1 ? 3 : 1.5, pointRadius:0, data:xs.map(x => ({ x, y:mode === 'density' ? x : (buoyAt(s, c, r.c.g, x / 100) - r.c.F0) / r.c.span * 100 })) }
+  }));
+  const wtSets = mode === 'density' ? [sets[1].wt] : sets.map(x => x.wt);
+  const indSets = mode === 'density' ? [sets[1].ind, { label:'운전 케이스', showLine:false, pointRadius:5, borderColor:'#e11d48', backgroundColor:'#e11d48', data:r.cases.map(c => ({ x:c.actual * 100, y:c.ind * 100 })) }] : sets.map(x => x.ind);
+  const make = (key, id, datasets, xt, yt) => {
+    if (!charts[key]) charts[key] = new Chart($(id), { type:'line', data:{ datasets:[] }, options:{ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ labels:{ boxWidth:10, font:{ size:10 } } } }, scales:{ x:{ type:'linear', title:{ display:true } }, y:{ title:{ display:true } } } } });
+    const c = charts[key]; c.data.datasets = datasets; c.options.scales.x.title.text = xt; c.options.scales.y.title.text = yt; c.update('none');
+  };
+  const xt = mode === 'density' ? '교정 밀도 범위 %' : mode === 'interface' ? '실제 계면 %' : '실제 레벨 %';
+  make('wt', 'chart-wt', wtSets, xt, '겉보기 중량 (' + units.force + ')');
+  make('ind', 'chart-ind', indSets, xt, '지시값 %');
+}
+
+// ============================ 6. COMPARE ============================
+function candidates() {
+  const list = [], need = rd('range', 'len');
+  const pick = lens => lens.find(L => L >= need - 2);
+  Object.entries(DB).forEach(([k, g]) => g.models.forEach((m, mi) => {
+    if (/inch/.test(m.name)) return;
+    m.variants.forEach((v, vi) => {
+      const L = pick(m.lens);
+      if (L === undefined || !(v.table || v.wt)) return;
+      list.push({ k, mi, vi, label:`${g.name} · ${m.name} · ${v.name}`, s:{ ...catalogSpec(m, v, L), kind:k, model:m, variant:v, eck:!!v.table, drho:v.drho, sg:v.sg || m.sg, temp:m.temp, max:k === 'mas' ? 1600 : undefined, maxTxt:'Masoneilan Single / 4 in' } });
+    });
+  }));
+  custom.forEach((c, i) => { if (c.len >= need - 2) list.push({ k:'custom', mi:i, vi:0, label:`Custom · ${c.mfg} ${c.model}`, s:{ ...c, kind:'custom' } }); });
+  return list;
+}
+function compareAll() {
+  if (!last) return toast('입력 오류를 먼저 해결하십시오.');
+  compare = candidates(); renderCompare();
+  if (!compare.length) toast('요구 범위를 만족하는 길이의 사양이 없습니다.');
+}
+function clearCompare() { compare = []; renderCompare(); }
+function renderCompare() {
+  const body = $('cmp-body'), p = readProcess();
+  if (!compare.length || !last) { body.innerHTML = '<tr><td colspan="7" class="!text-center text-slate-400 !py-5">"전 제조사 자동 비교"를 누르면 현재 조건으로 판정합니다.</td></tr>'; return; }
+  const keep = specEdited; specEdited = false;
+  const rows = compare.map((c, i) => {
+    const r = compute(p, c.s), a = diagnose(p, c.s, r).filter(x => !x.proc), w = worst(a);
+    const why = a.filter(x => x.lv === 'crit' || x.lv === 'warn').map(x => x.t);
+    return { c, i, r, w, why };
+  }).sort((a, b) => ['ok','unk','warn','crit'].indexOf(a.w) - ['ok','unk','warn','crit'].indexOf(b.w) || a.why.length - b.why.length);
+  specEdited = keep;
+  body.innerHTML = rows.map(({ c, i, r, w, why }) => `<tr><td>${esc(c.label)}${why.length ? `<div class="text-[10px] text-slate-500">${esc(why[0])}</div>` : ''}</td><td class="font-mono-num">${fL(c.s.len)}</td><td class="font-mono-num">${fmt(c.s.vol / K.vol[units.len], units.len === 'in' ? 1 : 0)}</td><td class="font-mono-num">${fF(c.s.wt)}</td><td class="font-mono-num">${fF(r.c.span)}</td><td><span class="pill ${w}">${STATUS[w]}</span></td><td><button class="text-blue-600 font-semibold" onclick="applyCandidate(${i})">적용</button></td></tr>`).join('');
+}
+function applyCandidate(i) {
+  const c = compare[i];
+  $('mfg').value = c.k; onMfg(true);
+  $('model').value = c.mi; onModel(true);
+  if (c.k !== 'custom') { $('variant').value = c.vi; }
+  if (c.k === 'mas') { $('mas-force').value = '1'; $('mas-arm').value = '4'; }
+  applySpec(); recalc(); toast('선택한 사양을 적용했습니다.');
+}
+
+// ============================ 7. MODES / SCENARIOS / CUSTOM ============================
+const HELP = { level:'액면: 상부는 증기/가스이며, 0~100%는 요구 측정범위(Range)입니다. 위치는 Range 정렬에서 선택합니다.', interface:'계면: Displacer는 완전히 잠긴 상태이며 상부액·하부액 밀도 차로 계면을 측정합니다.', density:'밀도: Displacer를 완전히 잠그고 LRV~URV 밀도를 4~20 mA로 출력합니다.' };
+function setMode(m) {
+  mode = m;
+  ['level','interface','density'].forEach(k => $('mode-' + k).classList.toggle('on', k === m));
+  $('mode-help').textContent = HELP[m];
+  $('th-low').textContent = m === 'interface' ? '하부액 밀도' : '액체 밀도';
+  $('th-up').textContent = m === 'interface' ? '상부액 밀도' : '증기 밀도';
+  document.querySelectorAll('.c-up,.c-lvl').forEach(e => e.classList.toggle('hidden', m === 'density'));
+  $('dens-range').classList.toggle('hidden', m !== 'density');
+  if (m === 'density' && $('made').checked) { $('made').checked = false; onMade(); }
+  syncMade();
+  recalc();
+}
+const SCEN = {
+  water:{ mode:'level', svc:'Water', lo:[0.95,1,1.02], up:[0.0012,0.0012,0.0012], range:813, press:10, temp:40, mfg:'mas', model:0, variant:0 },
+  lpg:{ mode:'level', svc:'LPG', lo:[0.49,0.51,0.54], up:[0.02,0.025,0.03], range:1200, press:18, temp:40, mfg:'eck', model:0, variant:0 },
+  intf:{ mode:'interface', svc:'Oil / Water', lo:[0.998,1.0,1.002], up:[0.817,0.82,0.823], range:813, press:12, temp:60, mfg:'fis', model:1, variant:0, wt:2000 },
+  dens:{ mode:'density', svc:'Solvent', lo:[0.84,0.9,0.96], range:500, press:8, temp:30, mfg:'eck', model:0, variant:1, lrv:0.8, urv:1.0 }
+};
+function applyScenario(key) {
+  const x = SCEN[key]; if (!x) return;
+  $('service').value = x.svc;
+  $('made').checked = false; $('d-len').disabled = $('len-sel').disabled = false; $('align').value = 'bottom';
+  ['min','nor','max'].forEach((k, i) => { $('lo-' + k).value = out(x.lo[i], 'dens'); if (x.up) $('up-' + k).value = out(x.up[i], 'dens'); });
+  if (x.lrv) { $('d-lrv').value = out(x.lrv, 'dens'); $('d-urv').value = out(x.urv, 'dens'); }
+  $('range').value = out(x.range, 'len'); $('press').value = out(x.press, 'press'); $('temp').value = out(x.temp, 'temp'); $('chid').value = '';
+  $('mas-force').value = '1'; $('mas-arm').value = '4';
+  $('mfg').value = x.mfg; onMfg(true); $('model').value = x.model; onModel(true); $('variant').value = x.variant; applySpec();
+  if (x.wt) { $('d-wt').value = out(x.wt, 'force'); specEdited = true; }
+  compare = []; setMode(x.mode);
+  if (x.wt) toast('예제 ③의 Displacer 중량 2000 g은 가정값입니다. 명판 값으로 바꾸십시오.');
+}
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.add('hidden'), 3500); }
+function openModal(id) { $(id).classList.remove('hidden'); $(id).classList.add('flex'); }
+function closeModal(id) { $(id).classList.add('hidden'); $(id).classList.remove('flex'); }
+function storeCustom() { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom)); return true; } catch (e) { toast('브라우저 저장에 실패했습니다. 이 화면에서만 유지됩니다.'); return false; } }
+function upsert(c) {
+  let i = custom.findIndex(x => x.mfg === c.mfg && x.model === c.model && x.len === c.len);
+  if (i < 0) i = custom.push(c) - 1; else custom[i] = c;
+  return i;
+}
+function useCustom(i) { storeCustom(); $('mfg').value = 'custom'; onMfg(true); $('model').value = i; onModel(true); recalc(); closeModal('custom-modal'); }
+function saveCustomFromForm() {
+  const c = cleanCustom({ mfg:$('c-mfg').value, model:$('c-model').value, len:$('c-len').value, dia:$('c-dia').value, vol:$('c-vol').value, wt:$('c-wt').value, max:$('c-max').value, pn:$('c-pn').value });
+  const err = $('c-error');
+  if (!c) { err.textContent = '제조사·모델·길이·중량은 필수이고, 부피 또는 외경 중 하나가 필요합니다. 숫자는 0보다 커야 합니다.'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden'); useCustom(upsert(c)); toast('Custom DB에 저장했습니다.');
+}
+function saveCurrentAsCustom() {
+  const s = readSpec();
+  if (!(s.len > 0 && s.vol > 0 && s.wt > 0)) return toast('길이·부피·중량을 모두 입력해야 저장할 수 있습니다.');
+  const set = (i, v) => $(i).value = v ? sig(v, 6) : '';
+  $('c-mfg').value = s.kind === 'custom' ? '' : DB[s.kind].name; $('c-model').value = s.kind === 'custom' ? '' : s.model.name.slice(0, 80);
+  set('c-len', s.len); set('c-dia', s.dia); set('c-vol', s.vol); set('c-wt', s.wt); set('c-max', s.max); set('c-pn', s.pn);
+  openModal('custom-modal');
+}
+function importJson() {
+  const err = $('c-error');
+  try {
+    const j = JSON.parse($('c-json').value), arr = Array.isArray(j) ? j : [j];
+    const ok = arr.map(cleanCustom);
+    if (!ok.length || ok.some(x => !x)) throw new Error(`${ok.findIndex(x => !x) + 1}번째 항목에 필수값(mfg, model, len, wt, vol|dia)이 없거나 잘못되었습니다.`);
+    let i = 0; ok.forEach(c => i = upsert(c));
+    err.classList.add('hidden'); useCustom(i); toast(ok.length + '건을 가져왔습니다.');
+  } catch (e) { err.textContent = 'JSON 오류: ' + e.message; err.classList.remove('hidden'); }
+}
+function exportJson() { $('c-json').value = JSON.stringify(custom, null, 1); }
+function resetCustom() {
+  if (!confirm('Custom DB를 모두 삭제할까요?')) return;
+  custom = []; compare = []; storeCustom(); if ($('mfg').value === 'custom') onMfg(); else recalc(); toast('삭제했습니다.');
+}
+function openCatalog() {
+  const k = $('mfg').value, m = curModel(), v = curVariant();
+  let h = '';
+  if (!m) h = custom.length ? table(['제조사','모델','L mm','Ø mm','V cm³','W g'], custom.map(c => [c.mfg, c.model, c.len, sig(c.dia, 4), sig(c.vol, 5), c.wt])) : '저장된 Custom 항목이 없습니다.';
+  else if (v.table) h = `<p class="mb-2 font-semibold">${esc(v.name)}</p>` + table(['L mm','Ø mm','V cm³','W N','PN','V 계산 (πØ²L/4)'], m.lens.map((L, i) => { const r = v.table[i]; return [L, r[0], r[1], r[2], r[3], Math.round(volFrom(r[0], L))]; }));
+  else h = table(['길이 mm', ...m.variants.map(x => x.name)], m.lens.map(L => [L, ...m.variants.map(x => x.vol ? `Ø ${fmt(diaFrom(x.vol, L), 1)} mm (환산)` : '명판')]));
+  $('catalog-title').textContent = m ? `${DB[k].name} · ${m.name}` : 'Custom DB';
+  $('catalog-body').innerHTML = h + (m ? `<p class="mt-3 text-[11px] text-slate-500">${sourceNote(readSpec())}</p>` : '');
+  openModal('catalog-modal');
+}
+const table = (head, rows) => `<table class="grid-t font-mono-num"><thead><tr>${head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+// ============================ 8. CSV / PRINT ============================
+function summary() {
+  const { p, s } = last;
+  return [['Tag No.', $('tag').value], ['Service', $('service').value], ['측정 모드', mode], ['Displacer', s.name],
+    ['길이 L', fL(s.len)], ['외경 Ø', fL(s.dia)], ['부피 V', fmt(s.vol / K.vol[units.len], 1) + ' ' + volUnit()], ['공기중 중량 W', fF(s.wt)],
+    ['설계 압력', Number.isFinite(p.press) ? out(p.press, 'press') + ' ' + ULBL[units.press] : '-'], ['운전 온도', Number.isFinite(p.temp) ? out(p.temp, 'temp') + ' ' + ULBL[units.temp] : '-'],
+    mode === 'density' ? ['밀도 범위', `${fD(p.lrv)} ~ ${fD(p.urv)}`] : ['요구 측정범위', fL(p.range)],
+    ...(mode === 'density' ? [] : [['Range 정렬 (a)', `${{ bottom:'0% 하단', top:'100% 상단', center:'중앙', user:'직접 입력' }[p.align]} (${fL(last.r.c.g.a)})`], ['제작 구분', $('made').checked ? '주문제작 (L = R)' : '표준 / 입력 길이']]),
+    ['제원 구분', s.kind === 'custom' ? '사용자 입력' : specEdited ? '카탈로그 값 사용자 수정' : '카탈로그']];
+}
+function exportCSV() {
+  if (!last) return toast('입력 오류를 먼저 해결하십시오.');
+  const { r, alarms } = last;
+  const cell = v => { let t = String(v); if (/^[=+\-@\t\r]/.test(t) && !/^-?[\d.,]+( |$)/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  const rows = [['Displacer Level Transmitter Sizing'], ...summary(), [], ['항목','Min','Normal','Max'], ...caseRows(r), [], ['교정점','위치','mA','부력','Dry 중량','Wet 높이'], ...calRows(r), [], ['진단'], ...alarms.map(a => [a.lv, a.t]), [], ['모든 계산은 사용자가 직접 검토/검증 필요합니다. produced by Travel P.E.']];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(x => x.map(cell).join(',')).join('\r\n')], { type:'text/csv;charset=utf-8' }));
+  a.download = 'displacer_' + ($('tag').value.replace(/[^\w.-]+/g, '_') || 'sizing') + '.csv';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function printSheet() {
+  if (!last) return null;
+  const { r, alarms } = last;
+  const tb = (head, rows) => `<table style="width:100%;border-collapse:collapse;font-size:10px;margin:4px 0 8px">${head ? `<tr>${head.map(x => `<th style="border:1px solid #cbd5e1;background:#f1f5f9;padding:2px 5px">${esc(x)}</th>`).join('')}</tr>` : ''}${rows.map(x => `<tr>${x.map(v => `<td style="border:1px solid #cbd5e1;padding:2px 5px">${esc(v)}</td>`).join('')}</tr>`).join('')}</table>`;
+  const h = t => `<div style="font-size:11px;font-weight:700;margin-top:6px">${t}</div>`;
+  const s = summary(), pairs = []; for (let i = 0; i < s.length; i += 2) pairs.push([...s[i], ...(s[i + 1] || ['',''])]);
+  const img = key => charts[key] ? `<img src="${charts[key].toBase64Image()}" style="width:49%;height:auto">` : '';
+  const d = document.createElement('div');
+  d.style.cssText = 'color:#0f172a;font-family:var(--sj-font-sans)';
+  d.innerHTML = `<div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f1b2d;padding-bottom:4px"><b style="font-size:15px">Displacer Level Transmitter Sizing 계산서</b><span style="font-size:10px">produced by Travel P.E. · ${new Date().toLocaleDateString('ko-KR')}</span></div>`
+    + h('1. 조건 및 선정 사양') + tb(null, pairs)
+    + h('2. 운전 케이스') + tb(['항목','Min','Normal','Max'], caseRows(r))
+    + h('3. 교정 데이터') + tb(['Point','위치','mA','부력','Dry 중량','Wet 높이'], calRows(r))
+    + `<div style="display:flex;justify-content:space-between">${img('wt')}${img('ind')}</div>`
+    + h(`4. 진단 — ${STATUS[worst(alarms)]}`) + tb(null, alarms.length ? alarms.map(a => [AICON[a.lv], a.t]) : [['✓','확인한 항목에서 이상 없음']])
+    + `<div style="font-size:9px;color:#475569">출처: ${esc(last.s.model ? last.s.model.src.map(k => SRC[k].t).join(' · ') : '사용자 입력값')}</div>`;
+  return d;
+}
+
+// ============================ 9. INIT ============================
+fillMfg('mas');
+onMfg(true);
+setMode('level');
+window.SJPrint && SJPrint.setup({ title:'A4 Displacer LT 계산서 미리보기', badge:'A4 세로 · 1장', render:printSheet, emptyMessage:'입력 오류를 먼저 해결하십시오.' });
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
