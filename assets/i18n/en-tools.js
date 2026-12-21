@@ -8,6 +8,8 @@
     "02 · 계측제어": "02 · Instrumentation",
     "모든 계산은 사용자가 직접 검토/검증 필요합니다.": "All calculations must be reviewed and verified by the user.",
     "⚠ 모든 계산은 사용자가 직접 검토/검증 필요합니다.": "⚠ All calculations must be reviewed and verified by the user.",
+    "© Travel P.E. · 무단 복제·재배포 금지": "© Travel P.E. · Unauthorized copying or redistribution prohibited",
+    "모든 계산은 사용자가 직접 검토/검증 필요합니다. · © Travel P.E. · 무단 복제·재배포 금지": "All calculations must be reviewed and verified by the user. · © Travel P.E. · Unauthorized copying or redistribution prohibited",
     "미리보기를 확인한 뒤 [A4 PDF 저장 / 인쇄] → 인쇄 창에서 'PDF로 저장'을 고르세요.": "Check the preview, then [Save A4 PDF / Print] → choose 'Save as PDF' in the print dialog.",
     "A4 PDF 저장 / 인쇄": "Save A4 PDF / Print",
     "닫기 (Esc)": "Close (Esc)",
