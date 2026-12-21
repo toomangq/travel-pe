@@ -112,6 +112,9 @@
   "A4 세로 · 1장": "A4 portrait · 1 page",
   "A4 미리보기": "A4 preview",
   "먼저 계산을 실행하세요.": "Run the calculation first.",
+  "공정 액체 밀도는 0보다 커야 합니다. 입력을 고치기 전까지 결과를 표시하지 않습니다.": "Process liquid density must be greater than 0. No results are shown until the input is corrected.",
+  "LP 위치는 HP 위치보다 높아야 합니다(SPAN > 0). 입력을 고치기 전까지 결과를 표시하지 않습니다.": "The LP position must be above the HP position (SPAN > 0). No results are shown until the input is corrected.",
+  "입력값 오류가 있어 데이터시트를 만들 수 없습니다.": "The datasheet cannot be built because of an input error.",
   "미리보기를 확인한 뒤 [A4 PDF 저장 / 인쇄] → 인쇄 창에서 'PDF로 저장'을 고르세요.": "Check the preview, then press [Save A4 PDF / Print] and choose 'Save as PDF' in the print dialog.",
   "닫기 (Esc)": "Close (Esc)",
   "닫기": "Close"

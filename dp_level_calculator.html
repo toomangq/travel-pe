@@ -190,7 +190,7 @@
               <div>
                 <label id="rhoSealLabel" class="block text-xs font-medium text-slate-700 mb-1">LP 실 유체 밀도 (ρ<sub>LP,seal</sub>)</label>
                 <div class="flex gap-1.5">
-                  <input id="rhoSealVal" type="number" step="any" min="0.1" value="1065" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input id="rhoSealVal" type="number" step="any" min="0" value="1065" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   <select id="rhoSealUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-medium">
                     <option value="kg/m3">kg/m³</option>
                     <option value="g/cm3">g/cm³</option>
@@ -266,7 +266,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">SPAN (LP - HP)</label>
-              <input id="hSpanVal" type="number" step="any" min="1" value="1500" class="w-full bg-indigo-50/50 border border-indigo-300 rounded-lg px-2.5 py-1.5 text-sm mono font-semibold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="hSpanVal" type="number" step="any" min="0" value="1500" class="w-full bg-indigo-50/50 border border-indigo-300 rounded-lg px-2.5 py-1.5 text-sm mono font-semibold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <p class="text-[10px] text-indigo-500 mt-0.5">변경 시 LP 자동 계산</p>
             </div>
             <div>
@@ -284,7 +284,7 @@
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">공정 액체 밀도 (ρ<sub>proc</sub>)</label>
               <div class="flex gap-1.5">
-                <input id="rhoProcVal" type="number" step="any" min="1" value="950" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="rhoProcVal" type="number" step="any" min="0" value="950" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 <select id="rhoProcUnit" class="w-20 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs font-medium">
                   <option value="kg/m3">kg/m³</option>
                   <option value="g/cm3">g/cm³</option>
@@ -810,7 +810,7 @@
       }
       if (clampedMm !== curMm) {
         inp.hTx_m = clampedMm / 1000;
-        document.getElementById('hTxVal').value = Number(mToCurrentUnit(inp.hTx_m).toFixed(2));
+        document.getElementById('hTxVal').value = Number(mToCurrentUnit(inp.hTx_m).toFixed(4));
       }
       return { minTx_m, maxTx_m };
     }
@@ -820,26 +820,10 @@
       if (state.drum === 'open') {
         return inp.rhoProc * G_ACCEL * H_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m;
       }
-      // Closed Drum
-      if (state.leg === 'dry') {
-        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m;
-      }
-      if (state.leg === 'wet') {
-        // HP leg has rhoHpLeg, LP wet leg has rhoSeal
-        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m - inp.rhoSeal * G_ACCEL * (inp.hTap_m - inp.hTx_m);
-      }
-      if (state.leg === 'seal2') {
-        // If same fluid, hTx cancels; if different HP/LP seal fluids, (rhoSeal - rhoHpLeg)*g*hTx applies!
-        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m - inp.rhoSeal * G_ACCEL * (inp.hTap_m - inp.hTx_m);
-      }
-      if (state.leg === 'seal1') {
-        // HP is diaphragm seal (rhoHpLeg). LP is dry gas by default, or custom liquid leg if selected.
-        if (inp.isLpLiquid) {
-          return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m - inp.rhoLpLeg * G_ACCEL * (inp.hTap_m - inp.hTx_m);
-        }
-        return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m - inp.rhoHpLeg * G_ACCEL * inp.hTx_m;
-      }
-      return 0;
+      // Closed Drum: HP side - LP side, both referred to the transmitter elevation.
+      // The LP column (gas in a dry leg, fill liquid otherwise) spans hTap - hTx.
+      return (inp.rhoProc - inp.rhoGas) * G_ACCEL * H_m + inp.rhoGas * G_ACCEL * inp.hTap_m
+        - inp.rhoHpLeg * G_ACCEL * inp.hTx_m - inp.rhoLpLeg * G_ACCEL * (inp.hTap_m - inp.hTx_m);
     }
 
     // =========================================================================
@@ -988,7 +972,9 @@
         <polyline points="${drumX+drumW},${drumBot} ${txX-12},${drumBot} ${txX-12},${yTx}" fill="none" stroke="${hpColor}" stroke-width="2.5"/>
         <polyline points="${drumX+drumW},${drumBot} ${txX-12},${drumBot} ${txX-12},${yTx}" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" class="anim-flow"/>
         <circle cx="${drumX+drumW}" cy="${drumBot}" r="4" fill="${hpColor}"/>
-        <text x="${drumX+drumW+8}" y="${drumBot+14}" font-size="10" fill="${hpColor}" font-weight="bold">HP Nozzle (${fmt(inp.rhoHpLeg,0)} kg/m³ · ${hpTag})</text>
+        <!-- two short lines on the side of the HP line away from the LT box -->
+        <text x="${drumX+drumW+6}" y="${yTx >= drumBot - 4 ? drumBot-16 : drumBot+13}" font-size="9" fill="${hpColor}" font-weight="bold">HP Nozzle</text>
+        <text x="${drumX+drumW+6}" y="${yTx >= drumBot - 4 ? drumBot-6 : drumBot+23}" font-size="8.5" fill="${hpColor}" font-weight="bold">${fmt(inp.rhoHpLeg,0)} kg/m³ · ${hpTag}</text>
 
         <!-- LP Line -->
         ${lpLine}
@@ -1133,9 +1119,25 @@
       state.chart.update('none');
     }
 
+    function showInputError(msg) {
+      state.lastCalc = null;
+      ['kpiLrvVal', 'kpiLrvSub', 'kpiUrvVal', 'kpiUrvSub', 'kpiSpanVal', 'kpiSpanSub', 'kpiShiftVal', 'kpiShiftSub', 'kpiSimVal', 'kpiSimMa', 'simHeightLabel']
+        .forEach(id => { document.getElementById(id).textContent = '-'; });
+      document.getElementById('multiUnitBody').innerHTML = '';
+      document.getElementById('levelSketchSvg').innerHTML = '';
+      if (state.chart) { state.chart.destroy(); state.chart = null; }
+      document.getElementById('validationBox').innerHTML =
+        `<div class="text-xs px-3 py-1.5 rounded-lg border bg-rose-50 text-rose-800 border-rose-200 flex items-center gap-2"><span class="font-bold">!</span><span>${msg}</span></div>`;
+    }
+
     function runCalculation() {
       const inp = getInputs();
-      if (inp.rhoProc <= 0 || inp.hSpan_m <= 0) return;
+      if (inp.rhoProc <= 0 || inp.hSpan_m <= 0) {
+        showInputError(inp.rhoProc <= 0
+          ? '공정 액체 밀도는 0보다 커야 합니다. 입력을 고치기 전까지 결과를 표시하지 않습니다.'
+          : 'LP 위치는 HP 위치보다 높아야 합니다(SPAN > 0). 입력을 고치기 전까지 결과를 표시하지 않습니다.');
+        return;
+      }
       syncTxBounds(inp);
 
       const lrv_Pa = calcDpAtLevel(inp.h0_m, inp);
@@ -1195,10 +1197,15 @@
       if (state.leg === 'wet' || state.leg === 'seal2' || state.leg === 'seal1') {
         if (fluidObj) {
           const tLbl = T_LABELS[inp.tUnit] || '°C';
-          if (inp.tProc < fluidObj.tMin || inp.tProc > fluidObj.tMax) {
-            checks.push({ level: 'err', msg: `공정 온도(${fmt(inp.tProcRaw, 1)}${tLbl} / ${fmt(inp.tProc, 1)}°C)가 선택된 실 유체 허용 범위(${fluidObj.tMin} ~ ${fluidObj.tMax}°C)를 벗어났습니다.` });
+          // A wet leg sits at ambient temperature; diaphragm seals see the process temperature.
+          const isWet = state.leg === 'wet';
+          const tName = isWet ? '외기 온도' : '공정 온도';
+          const tC = isWet ? inp.tAmb : inp.tProc;
+          const tRaw = isWet ? inp.tAmbRaw : inp.tProcRaw;
+          if (tC < fluidObj.tMin || tC > fluidObj.tMax) {
+            checks.push({ level: 'err', msg: `${tName}(${fmt(tRaw, 1)}${tLbl} / ${fmt(tC, 1)}°C)가 선택된 실 유체 허용 범위(${fluidObj.tMin} ~ ${fluidObj.tMax}°C)를 벗어났습니다.` });
           } else {
-            checks.push({ level: 'ok', msg: `공정 온도(${fmt(inp.tProcRaw, 1)}${tLbl})가 실 유체 허용 범위(${fluidObj.tMin} ~ ${fluidObj.tMax}°C) 내에 있습니다.` });
+            checks.push({ level: 'ok', msg: `${tName}(${fmt(tRaw, 1)}${tLbl})가 실 유체 허용 범위(${fluidObj.tMin} ~ ${fluidObj.tMax}°C) 내에 있습니다.` });
           }
           if (typeof fluidObj.aMin === 'number' && typeof fluidObj.aMax === 'number') {
             if (inp.tAmb < fluidObj.aMin || inp.tAmb > fluidObj.aMax) {
@@ -1209,9 +1216,6 @@
       }
       if (inp.hHp_m < inp.drumBtl_m || inp.hLp_m > inp.drumTtl_m) {
         checks.push({ level: 'warn', msg: `노즐 위치(HP ${fmtLenFromM(inp.hHp_m)} ~ LP ${fmtLenFromM(inp.hLp_m)})가 드럼 T.L. 범위(${fmtLenFromM(inp.drumBtl_m)} ~ ${fmtLenFromM(inp.drumTtl_m)})를 벗어났습니다.` });
-      }
-      if (state.drum === 'closed' && (inp.h0_m + inp.hSpan_m) > inp.hTap_m) {
-        checks.push({ level: 'warn', msg: `100% 레벨(${fmtLenFromM(inp.h0_m + inp.hSpan_m)})이 상부 Tap 거리(${fmtLenFromM(inp.hTap_m)})보다 높습니다.` });
       }
       if (inp.rhoSeal >= inp.rhoProc && (state.leg === 'wet' || state.leg === 'seal2')) {
         checks.push({ level: 'ok', msg: `실 유체 밀도(${fmt(inp.rhoSeal, 1)} kg/m³) ≥ 공정 밀도(${fmt(inp.rhoProc, 1)} kg/m³): LRV/URV가 음수(-) 범위로 형성됩니다.` });
@@ -1241,18 +1245,23 @@
     // =========================================================================
     function buildDatasheet() {
       const lc = state.lastCalc;
-      if (!lc) return;
+      if (!lc) {
+        document.getElementById('datasheetSheet').innerHTML = '<div class="p-6 text-center">입력값 오류가 있어 데이터시트를 만들 수 없습니다.</div>';
+        return;
+      }
       const { inp, lrv_Pa, urv_Pa, span_Pa, fluidObj } = lc;
       const u = inp.dpOutUnit;
       const f = DP_TO_PA[u];
       const uLbl = DP_LABELS[u];
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-      const tagNo = document.getElementById('dsTagNo').value || '-';
-      const service = document.getElementById('dsService').value || '-';
-      const fluidName = document.getElementById('dsFluid').value || '-';
-      const jobSpec = document.getElementById('dsJobSpec').value || '-';
-      const customNotes = document.getElementById('dsNotes').value.trim();
+      const tagNo = esc(document.getElementById('dsTagNo').value || '-');
+      const service = esc(document.getElementById('dsService').value || '-');
+      const fluidName = esc(document.getElementById('dsFluid').value || '-');
+      const jobSpec = esc(document.getElementById('dsJobSpec').value || '-');
+      const customNotes = esc(document.getElementById('dsNotes').value.trim());
       const vSel = document.getElementById('vendorSelect');
       const vendorText = vSel.value === 'yokogawa'
         ? `Yokogawa · ${document.getElementById('yokModelSelect').selectedOptions[0].text}`
@@ -1397,9 +1406,8 @@
       const isOpen = drum === 'open';
       document.getElementById('hTapGroup').classList.toggle('hidden', isOpen);
       document.getElementById('rhoGasGroup').classList.toggle('hidden', isOpen);
-      document.querySelector('[data-leg="dry"]').classList.toggle('hidden', isOpen);
       document.querySelector('[data-leg="seal2"]').classList.toggle('hidden', isOpen);
-      if (isOpen && (state.leg === 'dry' || state.leg === 'seal2')) {
+      if (isOpen && state.leg === 'seal2') {
         setLeg('seal1');
         return;
       }
@@ -1419,6 +1427,8 @@
           btn.className = 'leg-btn py-2 px-2.5 rounded-lg text-xs font-semibold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
         }
       });
+      // className above was rewritten, so re-apply the open-tank restriction
+      document.querySelector('[data-leg="seal2"]').classList.toggle('hidden', state.drum === 'open');
       document.getElementById('legDesc').textContent = LEG_DESCS[leg];
       const needsSeal = leg !== 'dry';
       document.getElementById('sealFluidCard').classList.toggle('opacity-50', !needsSeal);
@@ -1497,7 +1507,7 @@
       const mm = parseFloat(e.target.value);
       const lenU = document.getElementById('lenUnit').value;
       const converted = lenU === 'm' ? mm / 1000 : lenU === 'in' ? mm / 25.4 : mm;
-      document.getElementById('hTxVal').value = Number(converted.toFixed(2));
+      document.getElementById('hTxVal').value = Number(converted.toFixed(4));
       document.getElementById('hTxSliderLabel').textContent = `${mm} mm`;
       runCalculation();
     });
@@ -1512,6 +1522,7 @@
       const p = PRESETS[e.target.value];
       if (!p) return;
       document.getElementById('lenUnit').value = 'mm';
+      document.getElementById('lenUnit').dataset.prev = 'mm';
       document.getElementById('drumBtlVal').value = p.btl;
       document.getElementById('drumTtlVal').value = p.ttl;
       document.getElementById('h0Val').value = p.h0;
@@ -1521,6 +1532,7 @@
       document.getElementById('hTxSliderLabel').textContent = `${p.hTx} mm`;
       document.getElementById('rhoProcVal').value = p.rhoProc;
       document.getElementById('rhoProcUnit').value = 'kg/m3';
+      document.getElementById('rhoProcUnit').dataset.prev = 'kg/m3';
       document.getElementById('rhoGasVal').value = p.rhoGas;
       document.getElementById('pOpVal').value = p.pOp;
       document.getElementById('pOpUnit').value = p.pUnit;
@@ -1561,10 +1573,30 @@
       runCalculation();
     });
 
-    ['drumBtlVal', 'drumTtlVal', 'lenUnit', 'hTxVal', 'rhoProcVal', 'rhoProcUnit', 'rhoGasVal', 'rhoSealVal', 'rhoSealUnit', 'pOpVal', 'pOpUnit', 'tProcVal', 'tAmbVal', 'tUnit', 'dpOutUnit', 'simSlider'].forEach(id => {
+    ['drumBtlVal', 'drumTtlVal', 'hTxVal', 'rhoProcVal', 'rhoGasVal', 'rhoSealVal', 'pOpVal', 'pOpUnit', 'tProcVal', 'tAmbVal', 'tUnit', 'dpOutUnit', 'simSlider'].forEach(id => {
       document.getElementById(id).addEventListener('input', runCalculation);
       document.getElementById(id).addEventListener('change', runCalculation);
     });
+
+    // Changing a unit converts the typed values so the physical quantity stays the same.
+    function bindUnitSelect(selectId, inputIds, toBase) {
+      const sel = document.getElementById(selectId);
+      sel.dataset.prev = sel.value;
+      sel.addEventListener('change', () => {
+        const ratio = toBase[sel.dataset.prev] / toBase[sel.value];
+        inputIds.forEach(id => {
+          const el = document.getElementById(id);
+          const v = parseFloat(el.value);
+          if (isFinite(v)) el.value = Number((v * ratio).toPrecision(10));
+        });
+        sel.dataset.prev = sel.value;
+        runCalculation();
+      });
+    }
+    const DENSITY_TO_KGM3 = { 'kg/m3': 1, 'g/cm3': 1000, sg: 1000 };
+    bindUnitSelect('lenUnit', ['drumBtlVal', 'drumTtlVal', 'h0Val', 'hSpanVal', 'hTapVal', 'hTxVal'], { mm: 0.001, m: 1, in: 0.0254 });
+    bindUnitSelect('rhoProcUnit', ['rhoProcVal'], DENSITY_TO_KGM3);
+    bindUnitSelect('rhoSealUnit', ['rhoSealVal'], DENSITY_TO_KGM3);
 
     document.getElementById('toggleDsBtn').addEventListener('click', () => {
       document.getElementById('dsFieldsBody').classList.toggle('hidden');
