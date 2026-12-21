@@ -166,24 +166,24 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="col-span-2">
               <label class="block text-xs font-medium text-slate-700 mb-1">비지지 삽입 길이 (U, Insertion Length)</label>
-              <input id="lenU" type="number" step="any" min="1" value="230" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="lenU" type="number" step="any" min="0" value="230" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <p class="text-[10px] text-slate-400 mt-0.5">플랜지 면/용접부 ~ 팁 끝단 길이 (고유진동수에 가장 큰 영향)</p>
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">루트 외경 (A, Root OD)</label>
-              <input id="diaA" type="number" step="any" min="1" value="26.7" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="diaA" type="number" step="any" min="0" value="26.7" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">팁 외경 (B, Tip OD)</label>
-              <input id="diaB" type="number" step="any" min="1" value="19.0" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="diaB" type="number" step="any" min="0" value="19.0" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">보어 내경 (d, Bore ID)</label>
-              <input id="diaD" type="number" step="any" min="1" value="6.6" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="diaD" type="number" step="any" min="0" value="6.6" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">팁 두께 (t<sub>tip</sub>)</label>
-              <input id="tTip" type="number" step="any" min="0.5" value="6.35" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="tTip" type="number" step="any" min="0" value="6.35" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
           </div>
         </div>
@@ -537,10 +537,11 @@
       stepped: '중간에서 단차(Step)가 있는 형상입니다. Straight와 Tapered의 중간 수준 강성을 가지며 단차부에 응력 집중을 고려해야 합니다.'
     };
 
+    // Mounting compliance H_c (PTC 19.3 TW 6-6 / 6-7, fillet radius b = 0): fm = 1 - k * A / U
     const MOUNT_FACTORS = {
-      flanged:  { label: 'Flanged',  fm: 0.96, note: '플랜지 체결부 미세 순응도 반영 (F_M ≈ 0.96)' },
-      threaded: { label: 'Threaded', fm: 0.92, note: '나사산 체결 순응도 반영 (F_M ≈ 0.92)' },
-      welded:   { label: 'Welded',   fm: 0.99, note: '전용접 지지 강성 (F_M ≈ 0.99)' }
+      flanged:  { label: 'Flanged',  k: 0.61 },
+      threaded: { label: 'Threaded', k: 0.9 },
+      welded:   { label: 'Welded',   k: 0.61 }
     };
 
     const PRESETS = {
@@ -622,104 +623,112 @@
       return E20_GPa * 1e9 * factor;
     }
 
+    function flowToM3s(fVal, unit, rhoF, pAbsPa, tK) {
+      if (unit === 'm3/h') return fVal / 3600;
+      if (unit === 'm3/s') return fVal;
+      if (unit === 'L/min') return fVal / 60000;
+      if (unit === 'gpm') return (fVal * 0.00378541) / 60;
+      if (unit === 'ACFM') return (fVal * 0.02831685) / 60;
+      if (unit === 'Sm3/h') return (fVal / 3600) * (101325 / pAbsPa) * (tK / 288.71);
+      if (unit === 'Nm3/h') return (fVal / 3600) * (101325 / pAbsPa) * (tK / 273.15);
+      if (unit === 'SCFM') return ((fVal * 0.02831685) / 60) * (101325 / pAbsPa) * (tK / 288.71);
+      if (unit === 'kg/h') return (fVal / 3600) / rhoF;
+      if (unit === 't/h') return ((fVal * 1000) / 3600) / rhoF;
+      if (unit === 'kg/s') return fVal / rhoF;
+      if (unit === 'lb/h') return ((fVal * 0.45359237) / 3600) / rhoF;
+      return NaN;
+    }
+
+    function num(id) {
+      return parseFloat(document.getElementById(id).value);
+    }
+
     function getInputs() {
-      const U_m = Math.max(0.02, toMeters(parseFloat(document.getElementById('lenU').value) || 200));
-      const A_m = Math.max(0.005, toMeters(parseFloat(document.getElementById('diaA').value) || 26));
-      let B_m = Math.max(0.005, toMeters(parseFloat(document.getElementById('diaB').value) || 19));
-      if (state.shank === 'straight') B_m = A_m;
-      const d_m = Math.max(0.001, Math.min(B_m - 0.002, toMeters(parseFloat(document.getElementById('diaD').value) || 6.6)));
-      const tTip_m = Math.max(0.001, toMeters(parseFloat(document.getElementById('tTip').value) || 6.35));
+      const U_m = toMeters(num('lenU'));
+      const A_m = toMeters(num('diaA'));
+      const B_m = state.shank === 'straight' ? A_m : toMeters(num('diaB'));
+      const d_m = toMeters(num('diaD'));
+      const tTip_m = toMeters(num('tTip'));
 
       const matKey = document.getElementById('matSelect').value;
-      const rhoM = Math.max(100, parseFloat(document.getElementById('matRho').value) || 7980);
-      const E20_GPa = Math.max(1, parseFloat(document.getElementById('matE').value) || 193);
+      const rhoM = num('matRho');
+      const E20_GPa = num('matE');
 
       const phase = document.getElementById('phaseSelect').value;
-      const rhoFUnit = document.getElementById('rhoFUnit').value;
-      const rhoFRaw = Math.max(0.001, parseFloat(document.getElementById('rhoFluid').value) || 1);
-      const rhoF = rhoFRaw * (RHO_TO_KGM3[rhoFUnit] || 1);
-      const muUnit = document.getElementById('muUnit').value;
-      const muRaw = Math.max(1e-5, parseFloat(document.getElementById('muFluid').value) || 1);
-      const muPaS = muRaw * (MU_TO_PAS[muUnit] || 0.001);
+      const rhoF = num('rhoFluid') * RHO_TO_KGM3[document.getElementById('rhoFUnit').value];
+      const muPaS = num('muFluid') * MU_TO_PAS[document.getElementById('muUnit').value];
 
       const tUnit = document.getElementById('tUnit').value;
-      const tRaw = parseFloat(document.getElementById('tOpVal').value) || 20;
+      const tRaw = num('tOpVal');
       const tC = tempToC(tRaw, tUnit);
-      const tK = Math.max(1, tC + 273.15);
+      const tK = tC + 273.15;
 
-      const pRaw = parseFloat(document.getElementById('pOpVal').value) || 0;
+      const pRaw = num('pOpVal');
       const pUnit = document.getElementById('pOpUnit').value;
       const pInfo = P_UNITS[pUnit];
-      const pAbsPa = Math.max(100, pRaw * pInfo.factor + (pInfo.gauge ? 101325 : 0));
+      const pAbsPa = pRaw * pInfo.factor + (pInfo.gauge ? 101325 : 0);
 
       const velUnit = document.getElementById('velUnit').value;
-      const velMinRaw = Math.max(0, parseFloat(document.getElementById('velMin').value) || 0);
-      const velRaw = Math.max(0.001, parseFloat(document.getElementById('velVal').value) || 1);
-      const velMaxRaw = Math.max(0.001, parseFloat(document.getElementById('velMax').value) || velRaw);
-      const pipeIdVal = Math.max(1, parseFloat(document.getElementById('pipeIdVal').value) || 300);
+      const pipeIdVal = num('pipeIdVal');
       const pipeIdUnit = document.getElementById('pipeIdUnit').value;
       const pipeId_m = pipeIdUnit === 'in' ? pipeIdVal * 0.0254 : pipeIdVal / 1000;
       const pipeArea = (Math.PI / 4) * pipeId_m * pipeId_m;
-      const flowMinRaw = Math.max(0, parseFloat(document.getElementById('flowMin').value) || 0);
-      const flowRaw = Math.max(0.001, parseFloat(document.getElementById('flowVal').value) || 760);
-      const flowMaxRaw = Math.max(0.001, parseFloat(document.getElementById('flowMax').value) || flowRaw);
+      const flowMinRaw = num('flowMin');
+      const flowRaw = num('flowVal');
+      const flowMaxRaw = num('flowMax');
       const flowUnit = document.getElementById('flowUnit').value;
 
-      function flowToQAct(fVal) {
-        if (flowUnit === 'm3/h') return fVal / 3600;
-        if (flowUnit === 'm3/s') return fVal;
-        if (flowUnit === 'L/min') return fVal / 60000;
-        if (flowUnit === 'gpm') return (fVal * 0.00378541) / 60;
-        if (flowUnit === 'ACFM') return (fVal * 0.02831685) / 60;
-        if (flowUnit === 'Sm3/h') return (fVal / 3600) * (101325 / pAbsPa) * (tK / 288.71);
-        if (flowUnit === 'Nm3/h') return (fVal / 3600) * (101325 / pAbsPa) * (tK / 273.15);
-        if (flowUnit === 'SCFM') return ((fVal * 0.02831685) / 60) * (101325 / pAbsPa) * (tK / 288.71);
-        if (flowUnit === 'kg/h') return (fVal / 3600) / rhoF;
-        if (flowUnit === 't/h') return ((fVal * 1000) / 3600) / rhoF;
-        if (flowUnit === 'kg/s') return fVal / rhoF;
-        if (flowUnit === 'lb/h') return ((fVal * 0.45359237) / 3600) / rhoF;
-        return fVal / 3600;
-      }
+      // Input checks: a wrong value stops the calculation instead of being replaced.
+      const positive = v => isFinite(v) && v > 0;
+      const zeroUp = v => isFinite(v) && v >= 0;
+      let error = '';
+      if (![U_m, A_m, B_m, d_m, tTip_m].every(positive)) error = '써모웰 치수(U, A, B, d, 팁 두께)는 모두 0보다 커야 합니다.';
+      else if (d_m >= B_m) error = '보어 내경(d)은 팁 외경(B)보다 작아야 합니다.';
+      else if (B_m > A_m + 1e-9) error = '팁 외경(B)은 루트 외경(A)보다 클 수 없습니다.';
+      else if (![rhoM, E20_GPa].every(positive)) error = '재질 밀도와 탄성계수는 0보다 커야 합니다.';
+      else if (![rhoF, muPaS].every(positive) || rhoF >= 2 * rhoM) error = '유체 밀도와 점도를 확인하세요. 0보다 커야 합니다.';
+      else if (!positive(tK)) error = '운전 온도를 입력하세요. 절대온도 0 K보다 높아야 합니다.';
+      else if (!positive(pAbsPa)) error = '운전 압력을 확인하세요. 절대압이 0보다 커야 합니다.';
+      else if (!positive(pipeIdVal)) error = '배관 내경은 0보다 커야 합니다.';
+      else if (state.velMode === 'flow' && !(zeroUp(flowMinRaw) && positive(flowRaw) && positive(flowMaxRaw))) error = '유량을 확인하세요. Normal·Max는 0보다 커야 하고 Min은 0 이상이어야 합니다.';
+      else if (state.velMode === 'direct' && !(zeroUp(num('velMin')) && positive(num('velVal')) && positive(num('velMax')))) error = '유속을 확인하세요. Normal·Max는 0보다 커야 하고 Min은 0 이상이어야 합니다.';
 
-      const qMin_m3s = flowToQAct(flowMinRaw);
-      const qAct_m3s = flowToQAct(flowRaw);
-      const qMax_m3s = flowToQAct(flowMaxRaw);
+      const flowToV = f => flowToM3s(f, flowUnit, rhoF, pAbsPa, tK) / pipeArea;
+      const velToV = id => num(id) * VEL_TO_MS[velUnit];
+      const vMin = state.velMode === 'flow' ? flowToV(flowMinRaw) : velToV('velMin');
+      const vOp = state.velMode === 'flow' ? flowToV(flowRaw) : velToV('velVal');
+      const vMax = state.velMode === 'flow' ? flowToV(flowMaxRaw) : velToV('velMax');
 
-      const vMin = state.velMode === 'flow' ? (qMin_m3s / pipeArea) : (velMinRaw * (VEL_TO_MS[velUnit] || 1));
-      const vOp = state.velMode === 'flow' ? Math.max(0.001, qAct_m3s / pipeArea) : (velRaw * (VEL_TO_MS[velUnit] || 1));
-      const vMax = state.velMode === 'flow' ? Math.max(0.001, qMax_m3s / pipeArea) : Math.max(0.001, velMaxRaw * (VEL_TO_MS[velUnit] || 1));
-
-      const simPct = parseFloat(document.getElementById('velSlider').value) || 100;
-      return { U_m, A_m, B_m, d_m, tTip_m, matKey, rhoM, E20_GPa, phase, velUnit, vMin, vOp, vMax, pipeIdVal, pipeIdUnit, pipeId_m, flowMinRaw, flowRaw, flowMaxRaw, flowUnit, qAct_m3h: qAct_m3s * 3600, rhoF, muPaS, tUnit, tRaw, tC, pRaw, pUnit, pAbsPa, simPct };
+      const simRaw = num('velSlider');
+      const simPct = isFinite(simRaw) ? simRaw : 100;
+      return { error, U_m, A_m, B_m, d_m, tTip_m, matKey, rhoM, E20_GPa, phase, velUnit, vMin, vOp, vMax, pipeIdVal, pipeIdUnit, pipeId_m, flowMinRaw, flowRaw, flowMaxRaw, flowUnit, rhoF, muPaS, tUnit, tRaw, tC, pRaw, pUnit, pAbsPa, simPct };
     }
 
     function calculateTw(inp) {
       const E_Pa = calcEffectiveE_Pa(inp.matKey, inp.E20_GPa, inp.tC);
       const D_avg = (inp.A_m + inp.B_m) / 2;
 
-      // Root & average area moments of inertia (hollow cylinder)
-      const I_root = (Math.PI / 64) * (Math.pow(inp.A_m, 4) - Math.pow(inp.d_m, 4));
-      const A_root = (Math.PI / 4) * (Math.pow(inp.A_m, 2) - Math.pow(inp.d_m, 2));
-
-      // First lateral cantilever natural frequency in vacuum (with shank geometry multiplier H_f)
-      let hf = 1.0;
-      if (state.shank === 'tapered') {
-        hf = 1 + 0.42 * (1 - inp.B_m / inp.A_m) * (1.2);
-      } else if (state.shank === 'stepped') {
-        hf = 1 + 0.24 * (1 - inp.B_m / inp.A_m);
-      }
+      // Straight / tapered: PTC 19.3 TW 6-5 (beam of average diameter D_avg + H_f).
+      // Stepped: no step-length input, so only a root-section approximation (flagged on screen).
+      const isStepped = state.shank === 'stepped';
+      const Da = isStepped ? inp.A_m : D_avg;
       const lambda1 = 1.8751;
-      const fn_vac_base = (lambda1 * lambda1 / (2 * Math.PI * inp.U_m * inp.U_m)) * Math.sqrt((E_Pa * I_root) / (inp.rhoM * A_root));
-      const fn_vac = fn_vac_base * hf;
+      const fa = (lambda1 * lambda1 / (2 * Math.PI * inp.U_m * inp.U_m))
+        * Math.sqrt((E_Pa * (Da * Da + inp.d_m * inp.d_m)) / (16 * inp.rhoM));
+      let hf;
+      if (isStepped) {
+        hf = 1 + 0.24 * (1 - inp.B_m / inp.A_m);
+      } else {
+        const x = 1 - inp.B_m / inp.A_m;
+        hf = 0.99 * (1 + x + x * x) / (1 + 1.1 * Math.pow(D_avg / inp.U_m, 3) * (1 - 0.8 * inp.d_m / D_avg));
+      }
+      const fn_vac = fa * hf;
 
-      // Fluid added mass correction (PTC 19.3 TW)
-      const A_disp = (Math.PI / 4) * Math.pow(D_avg, 2);
-      const A_metal_avg = (Math.PI / 4) * (Math.pow(D_avg, 2) - Math.pow(inp.d_m, 2));
-      const massRatio = (inp.rhoF * A_disp) / (inp.rhoM * A_metal_avg);
-      const F_fluid = 1 / Math.sqrt(1 + massRatio);
+      // Added fluid mass H_a,f (6-5-4). Sensor mass H_a,s is not applied.
+      const F_fluid = 1 - inp.rhoF / (2 * inp.rhoM);
 
-      // Mounting compliance factor
-      const F_mount = (MOUNT_FACTORS[state.mount] || MOUNT_FACTORS.flanged).fm;
+      // Mounting compliance H_c
+      const F_mount = Math.max(0.1, 1 - (MOUNT_FACTORS[state.mount] || MOUNT_FACTORS.flanged).k * inp.A_m / inp.U_m);
 
       // In-situ natural frequency
       const fn = fn_vac * F_fluid * F_mount;
@@ -731,15 +740,29 @@
       const fs = (St * inp.vOp) / D_shed;
       const r = fs / fn;
 
-      // Scruton Number (damping parameter: ζ ≈ 0.0005 for welded/solid metal well)
-      const zeta = state.mount === 'welded' ? 0.0005 : 0.0008;
-      const m_eff_per_len = inp.rhoM * A_metal_avg + inp.rhoF * A_disp;
-      const Nsc = (4 * Math.PI * zeta * m_eff_per_len) / (inp.rhoF * Math.pow(D_shed, 2));
+      // Scruton number (6-8-1), damping ratio 0.0005
+      const Nsc = Math.PI * Math.PI * 0.0005 * (inp.rhoM / inp.rhoF) * (1 - Math.pow(inp.d_m / D_shed, 2));
 
       // PTC 19.3 TW screening limit at Normal (vOp)
       const isLowDensityGas = inp.phase === 'gas' && Nsc > 2.5 && Re < 1e5;
       const rMax = isLowDensityGas ? 0.8 : 0.4;
-      const uMax = (rMax * fn * D_shed) / St;
+      // Ratio and limit at any velocity (St and the limit both depend on Re)
+      const at = u => {
+        const re = (inp.rhoF * u * D_shed) / inp.muPaS;
+        const f = (getStrouhal(re) * u) / D_shed;
+        const lim = (inp.phase === 'gas' && Nsc > 2.5 && re < 1e5) ? 0.8 : 0.4;
+        return { u, re, fs: f, r: f / fn, rMax: lim, ok: f / fn <= lim };
+      };
+      // Highest velocity up to which every velocity passes (r rises and the limit never rises with u)
+      let lo = 0, hi = 1;
+      while (at(hi).ok && hi < 1e5) hi *= 2;
+      for (let i = 0; i < 60; i++) {
+        const mid = (lo + hi) / 2;
+        if (at(mid).ok) lo = mid; else hi = mid;
+      }
+      const uMax = Math.floor(lo * 100) / 100;
+      // Governing operating case: the fastest of Min / Normal / Max
+      const gov = at(Math.max(inp.vMin, inp.vOp, inp.vMax));
 
       // Simulated velocity point (consistent Re, St, fs, r, rMax)
       const uSim = inp.vOp * (inp.simPct / 100);
@@ -750,7 +773,7 @@
       const isLowDensityGasSim = inp.phase === 'gas' && Nsc > 2.5 && ReSim < 1e5;
       const rMaxSim = isLowDensityGasSim ? 0.8 : 0.4;
 
-      return { E_Pa, fn_vac, fn, F_fluid, F_mount, D_shed, Re, St, fs, r, Nsc, isLowDensityGas, rMax, uMax, uSim, ReSim, StSim, fsSim, rSim, isLowDensityGasSim, rMaxSim };
+      return { E_Pa, fn_vac, fn, F_fluid, F_mount, D_shed, Re, St, fs, r, Nsc, isLowDensityGas, rMax, uMax, uSim, ReSim, StSim, fsSim, rSim, isLowDensityGasSim, rMaxSim, at, gov };
     }
 
     // =========================================================================
@@ -984,18 +1007,35 @@
     // =========================================================================
     // 5. MAIN CALCULATION & UI UPDATE
     // =========================================================================
+    function showInputError(msg) {
+      // No result may survive an input error (screen or datasheet).
+      state.lastCalc = null;
+      ['kpiFsVal', 'kpiFsSub', 'kpiFnVal', 'kpiFnSub', 'kpiRatioVal', 'kpiRatioSub', 'kpiUmaxVal', 'kpiUmaxSub', 'kpiReVal', 'kpiReSub', 'kpiNscVal', 'kpiNscSub', 'velSliderLabel', 'calcVelSummary', 'sketchSubtitle', 'matMeta']
+        .forEach(id => { document.getElementById(id).textContent = '-'; });
+      document.getElementById('caseTableBody').innerHTML = '';
+      document.getElementById('twSketchSvg').innerHTML = '';
+      if (state.chart) { state.chart.destroy(); state.chart = null; }
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full border bg-rose-50 text-rose-700 border-rose-200';
+      badge.textContent = '입력 확인';
+      document.getElementById('validationBox').innerHTML =
+        `<div class="text-xs px-3 py-1.5 rounded-lg border bg-rose-50 text-rose-800 border-rose-200 flex items-center gap-2"><span class="font-bold">!</span><span>${msg}</span></div>`;
+    }
+
     function runCalculation() {
       const inp = getInputs();
+      if (inp.error) { showInputError(inp.error); return; }
       const res = calculateTw(inp);
       state.lastCalc = { inp, res };
 
       const isSimMode = Math.abs(inp.simPct - 100) > 0.1;
       const okSim = res.rSim <= res.rMaxSim;
       const badge = document.getElementById('statusBadge');
-      if (res.rSim <= res.rMaxSim) {
+      // The badge judges the operating cases, not the simulation slider.
+      if (res.gov.ok) {
         badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
-        badge.textContent = `PASS (r ≤ ${res.rMaxSim})`;
-      } else if (res.rSim <= 0.8) {
+        badge.textContent = `PASS (r ≤ ${res.gov.rMax})`;
+      } else if (res.gov.r <= 0.8) {
         badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full border bg-amber-50 text-amber-800 border-amber-200';
         badge.textContent = `REVIEW · In-Line 영역 (0.4 < r ≤ 0.8)`;
       } else {
@@ -1060,13 +1100,12 @@
       if (ubRatio < 2.5 || ubRatio > 24) {
         checks.push({ lv: 'warn', msg: `세장비 U/B(${ubRatio.toFixed(1)})가 보 이론 표준 범위(2.5 ~ 24)를 벗어났습니다.` });
       }
-      // Flag if Max operating condition fails even when Normal/Sim passes
-      const reMaxOp = (inp.rhoF * inp.vMax * res.D_shed) / inp.muPaS;
-      const fsMaxOp = (getStrouhal(reMaxOp) * inp.vMax) / res.D_shed;
-      const rMaxOp = fsMaxOp / res.fn;
-      const rLimitMaxOp = (inp.phase === 'gas' && res.Nsc > 2.5 && reMaxOp < 1e5) ? 0.8 : 0.4;
-      if (rMaxOp > rLimitMaxOp) {
-        checks.push({ lv: 'warn', msg: `Max 운전 조건(${fmt(inp.vMax, 2)} m/s)에서 진동수 비 r = ${fmt(rMaxOp, 3)}가 허용치(${rLimitMaxOp})를 초과합니다.` });
+      // Flag the governing operating case even when Normal / simulated velocity passes
+      if (!res.gov.ok) {
+        checks.push({ lv: res.gov.r > 0.8 ? 'err' : 'warn', msg: `Max 운전 조건(${fmt(res.gov.u, 2)} m/s)에서 진동수 비 r = ${fmt(res.gov.r, 3)}가 허용치(${res.gov.rMax})를 초과합니다.` });
+      }
+      if (state.shank === 'stepped') {
+        checks.push({ lv: 'warn', msg: 'Stepped 형상의 고유진동수는 PTC 19.3 TW 식이 아닌 근사값입니다. 제조사 계산서로 확인하세요.' });
       }
 
       document.getElementById('validationBox').innerHTML = checks.map(c => {
@@ -1110,30 +1149,39 @@
     // 6. A4 DATASHEET BUILDER
     // =========================================================================
     function buildDatasheet() {
-      if (!state.lastCalc) return;
+      if (!state.lastCalc) {
+        document.getElementById('datasheetSheet').innerHTML = '<div class="p-6 text-center">입력값 오류가 있어 데이터시트를 만들 수 없습니다.</div>';
+        return;
+      }
       const { inp, res } = state.lastCalc;
-      // Render SVG clone strictly at rated/input/calculated operating velocity (100% U_op), ignoring simulation slider
+      const gov = res.gov;
+      const verdict = gov.ok ? 'PASS' : gov.r <= 0.8 ? 'REVIEW' : 'FAIL';
+      const esc = v => v.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      // Sketch at the governing operating velocity, ignoring the simulation slider
       const resRated = {
         ...res,
-        uSim: inp.vOp,
-        ReSim: res.Re,
-        StSim: res.St,
-        fsSim: res.fs,
-        rSim: res.r,
-        isLowDensityGasSim: res.isLowDensityGas,
-        rMaxSim: res.rMax
+        uSim: gov.u,
+        ReSim: gov.re,
+        StSim: getStrouhal(gov.re),
+        fsSim: gov.fs,
+        rSim: gov.r,
+        isLowDensityGasSim: gov.rMax === 0.8,
+        rMaxSim: gov.rMax
       };
       const inpRated = { ...inp, simPct: 100 };
       renderSketch(inpRated, resRated);
       const ratedSvgHtml = document.getElementById('twSketchSvg').outerHTML;
       renderSketch(inp, res); // Restore live interactive sketch immediately
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const tagNo = document.getElementById('dsTagNo').value || '-';
-      const service = document.getElementById('dsService').value || '-';
-      const fluidName = document.getElementById('dsFluid').value || '-';
-      const jobSpec = document.getElementById('dsJobSpec').value || '-';
-      const customNotes = document.getElementById('dsNotes').value.trim();
-      const noteLine = customNotes || `1. Wake Frequency Check (ASME PTC 19.3 TW Screening): ${res.r <= res.rMax ? 'PASS' : 'REVIEW/FAIL'} (r = ${fmt(res.r, 3)}, limit = ${res.rMax}, U_max = ${fmt(res.uMax, 2)} m/s)`;
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const tagNo = esc(document.getElementById('dsTagNo').value || '-');
+      const service = esc(document.getElementById('dsService').value || '-');
+      const fluidName = esc(document.getElementById('dsFluid').value || '-');
+      const jobSpec = esc(document.getElementById('dsJobSpec').value || '-');
+      const customNotes = esc(document.getElementById('dsNotes').value.trim());
+      const noteLine = customNotes || `1. Wake Frequency Check (ASME PTC 19.3 TW Screening): ${verdict} (governing U = ${fmt(gov.u, 2)} m/s, r = ${fmt(gov.r, 3)}, limit = ${gov.rMax}, U_max = ${fmt(res.uMax, 2)} m/s)`;
+      const scopeNote = 'Frequency screening only: static, fatigue and external pressure stress are NOT checked.'
+        + (state.shank === 'stepped' ? ' Stepped shank natural frequency is an approximation.' : '');
       const svgClone = ratedSvgHtml.replace('class="w-full h-auto max-h-[290px]"', 'style="width:100%; height:auto; min-height:95mm; max-height:118mm; display:block; margin:0 auto;"');
 
       document.getElementById('datasheetSheet').innerHTML = `
@@ -1196,6 +1244,7 @@
                 <div><span class="inline-block w-36 text-slate-600">Wake Freq (f_s) :</span> <span class="mono font-bold">${fmt(res.fs, 2)} Hz</span></div>
                 <div><span class="inline-block w-36 text-slate-600">Natural Freq (f_n) :</span> <span class="mono font-bold">${fmt(res.fn, 2)} Hz</span></div>
                 <div><span class="inline-block w-36 text-slate-600">Freq Ratio (f_s/f_n) :</span> <span class="mono font-bold">${fmt(res.r, 3)} (limit ${res.rMax})</span></div>
+                <div><span class="inline-block w-36 text-slate-600">Governing (Max) :</span> <span class="mono font-bold">${fmt(gov.u, 2)} m/s, r ${fmt(gov.r, 3)} ${verdict}</span></div>
                 <div><span class="inline-block w-36 text-slate-600">Max Allow Velocity :</span> <span class="mono font-bold">${fmt(res.uMax, 2)} m/s</span></div>
               </div>
             </td>
@@ -1212,6 +1261,7 @@
                 <div>
                   <div class="font-bold mb-1">Notes</div>
                   <div class="mono text-[10px] text-slate-800">${noteLine}</div>
+                  <div class="mono text-[10px] text-slate-800 font-semibold">${scopeNote}</div>
                 </div>
                 <div class="pt-3 mt-3 border-t border-slate-200 flex justify-between items-end text-[9.5px] text-slate-600">
                   <span class="font-semibold text-slate-800">Produced by Travel P.E.</span>
@@ -1296,10 +1346,16 @@
       runCalculation();
     });
 
+    function setUnit(selectId, unit) {
+      const sel = document.getElementById(selectId);
+      sel.value = unit;
+      sel.dataset.prev = unit;
+    }
+
     document.getElementById('presetSelect').addEventListener('change', (e) => {
       const p = PRESETS[e.target.value];
       if (!p) return;
-      document.getElementById('dimUnit').value = 'mm';
+      setUnit('dimUnit', 'mm');
       document.getElementById('lenU').value = p.U;
       document.getElementById('diaA').value = p.A;
       document.getElementById('diaB').value = p.B;
@@ -1309,27 +1365,27 @@
       document.getElementById('matRho').value = MATERIALS[p.mat].rho;
       document.getElementById('matE').value = MATERIALS[p.mat].E20;
       document.getElementById('phaseSelect').value = p.phase;
-      document.getElementById('velUnit').value = 'm/s';
+      setUnit('velUnit', 'm/s');
       document.getElementById('velMin').value = Number((p.vel * 0.5).toFixed(2));
       document.getElementById('velVal').value = p.vel;
       document.getElementById('velMax').value = Number((p.vel * 1.25).toFixed(2));
       const pidMap = { steam_tapered: 300, water_tapered: 300, gas_straight: 250, inconel_ht: 350 };
       const pidMm = pidMap[e.target.value] || 300;
-      document.getElementById('pipeIdUnit').value = 'mm';
+      setUnit('pipeIdUnit', 'mm');
       document.getElementById('pipeIdVal').value = pidMm;
       const qNor = p.vel * (Math.PI / 4) * Math.pow(pidMm / 1000, 2) * 3600;
-      document.getElementById('flowUnit').value = 'm3/h';
+      setUnit('flowUnit', 'm3/h');
       document.getElementById('flowMin').value = Number((qNor * 0.5).toFixed(1));
       document.getElementById('flowVal').value = Number(qNor.toFixed(1));
       document.getElementById('flowMax').value = Number((qNor * 1.25).toFixed(1));
-      document.getElementById('rhoFUnit').value = 'kg/m3';
-      document.getElementById('muUnit').value = 'mPas';
+      setUnit('rhoFUnit', 'kg/m3');
+      setUnit('muUnit', 'mPas');
       document.getElementById('rhoFluid').value = p.rhoF;
       document.getElementById('muFluid').value = p.mu;
       document.getElementById('tUnit').value = 'C';
       state.prevTUnit = 'C';
       document.getElementById('tOpVal').value = p.tC;
-      document.getElementById('pOpUnit').value = 'bar_g';
+      setUnit('pOpUnit', 'bar_g');
       document.getElementById('pOpVal').value = p.pBarG;
       document.getElementById('dsTagNo').value = p.tag;
       document.getElementById('dsService').value = p.svc;
@@ -1339,7 +1395,41 @@
       setMount(p.mount);
     });
 
-    ['dimUnit', 'lenU', 'diaB', 'diaD', 'tTip', 'matRho', 'matE', 'phaseSelect', 'velMin', 'velVal', 'velMax', 'velUnit', 'pipeIdVal', 'pipeIdUnit', 'flowMin', 'flowVal', 'flowMax', 'flowUnit', 'rhoFluid', 'rhoFUnit', 'muFluid', 'muUnit', 'tOpVal', 'pOpVal', 'pOpUnit', 'velSlider'].forEach(id => {
+    // Changing a unit converts the typed values so the physical quantity stays the same.
+    function bindUnitSelect(selectId, inputIds, convert) {
+      const sel = document.getElementById(selectId);
+      sel.dataset.prev = sel.value;
+      sel.addEventListener('change', () => {
+        const from = sel.dataset.prev;
+        inputIds.forEach(id => {
+          const el = document.getElementById(id);
+          const v = parseFloat(el.value);
+          if (!isFinite(v)) return;
+          const out = convert(v, from, sel.value);
+          if (isFinite(out)) el.value = Number(out.toPrecision(10));
+        });
+        sel.dataset.prev = sel.value;
+        runCalculation();
+      });
+    }
+    const byFactor = f => (v, from, to) => v * f[from] / f[to];
+    const LEN_TO_MM = { mm: 1, in: 25.4 };
+    bindUnitSelect('dimUnit', ['lenU', 'diaA', 'diaB', 'diaD', 'tTip'], byFactor(LEN_TO_MM));
+    bindUnitSelect('pipeIdUnit', ['pipeIdVal'], byFactor(LEN_TO_MM));
+    bindUnitSelect('rhoFUnit', ['rhoFluid'], byFactor(RHO_TO_KGM3));
+    bindUnitSelect('muUnit', ['muFluid'], byFactor(MU_TO_PAS));
+    bindUnitSelect('velUnit', ['velMin', 'velVal', 'velMax'], byFactor(VEL_TO_MS));
+    bindUnitSelect('flowUnit', ['flowMin', 'flowVal', 'flowMax'], (v, from, to) => {
+      const inp = getInputs();
+      const tK = inp.tC + 273.15;
+      return v * flowToM3s(1, from, inp.rhoF, inp.pAbsPa, tK) / flowToM3s(1, to, inp.rhoF, inp.pAbsPa, tK);
+    });
+    bindUnitSelect('pOpUnit', ['pOpVal'], (v, from, to) => {
+      const a = P_UNITS[from], b = P_UNITS[to];
+      return (v * a.factor + (a.gauge ? 101325 : 0) - (b.gauge ? 101325 : 0)) / b.factor;
+    });
+
+    ['lenU', 'diaB', 'diaD', 'tTip', 'matRho', 'matE', 'phaseSelect', 'velMin', 'velVal', 'velMax', 'pipeIdVal', 'flowMin', 'flowVal', 'flowMax', 'rhoFluid', 'muFluid', 'tOpVal', 'pOpVal', 'velSlider'].forEach(id => {
       document.getElementById(id).addEventListener('input', runCalculation);
       document.getElementById(id).addEventListener('change', runCalculation);
     });
