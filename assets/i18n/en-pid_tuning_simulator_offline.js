@@ -314,3 +314,53 @@
   ["증류탑 탑정 압력 (Reverse-Acting: Vent 밸브 개방 시 압력 하강)", "Column overhead pressure (reverse acting: opening the vent valve lowers pressure)"],
   ["가열로 출구 온도 (2차 열지연 SOPDT + 수송지연, PID 권장)", "Fired heater outlet temperature (second-order thermal lag SOPDT + transport delay, PID recommended)"]
 ] }]);
+// PV 스팬·추천 차단·적분 공정 문구
+(window.TPE_EN = window.TPE_EN || {}).more = (window.TPE_EN.more || []).concat([{ text: {
+  "PV 전송기 스팬 (URV − LRV)": "PV transmitter span (URV − LRV)",
+  "필수": "required",
+  "DCS PB·Gain 환산에 필요합니다. Gain이 공학단위 기준이면 100을 입력하세요.": "Needed to convert DCS PB / Gain. Enter 100 if the gain is in engineering units.",
+  "추천 튜닝값을 계산하지 않았습니다.": "No recommended tuning was calculated.",
+  "PV 전송기 스팬(URV − LRV)을 입력하세요.": "Enter the PV transmitter span (URV − LRV).",
+  "보정계수 γ 적용이 해제되어 있습니다. 다시 적용하세요.": "The correction factor γ is switched off. Apply it again.",
+  "SP 컬럼이 매핑되지 않아 PID 역산 검증을 건너뜁니다. 보정계수 γ는 PV 스팬으로 계산합니다.": "No SP column is mapped, so the PID reconstruction check is skipped. γ is calculated from the PV span."
+}, parts: [
+  ["MV 변화폭이 ", "MV swing is "],
+  ["로 1% 미만이라 공정 게인을 식별할 수 없습니다.", ", below 1%, so the process gain cannot be identified."],
+  ["모델 적합도 R² ", "Model fit R² "],
+  ["가 60% 미만입니다. 스텝 응답이 뚜렷한 구간을 사용하세요.", " is below 60%. Use a period with a clear step response."],
+  ["실측 MV 대비 역산 MV 적합도 ", "Fit of reconstructed MV to actual MV "],
+  ["데이터 추정 γ=", "γ estimated from data = "],
+  [" (참고값). ", " (reference only). "],
+  ["시뮬레이터에는 PV 스팬 기준 γ=", "The simulator uses the span-based γ="],
+  ["을 적용합니다.", "."],
+  ["PV 스팬을 입력해야 추천 튜닝값이 나옵니다.", "Enter the PV span to get recommended tuning."],
+  [" ⚠ 데이터 추정값과 스팬 기준값이 15% 넘게 다릅니다. PV 스팬, Gain 단위, 수동 조작 구간을 확인하세요.", " ⚠ The estimated and span-based values differ by more than 15%. Check the PV span, gain units and manual interventions."],
+  ["추정 γ = ", "Estimated γ = "],
+  ["적용 γ = ", "Applied γ = "],
+  ["스팬 기준 γ=", "Span-based γ="],
+  ["데이터 추정 γ=", "estimated γ="],
+  ["미입력", "not entered"],
+  [" · Series로 정확히 표현할 수 없어 근사 (Ti < 4·Td)", " · approximated: not exactly expressible in Series form (Ti < 4·Td)"]
+] }]);
+// 적분 공정 문구
+window.TPE_EN.more = window.TPE_EN.more.concat([{ text: {
+  "적분 공정 (탱크 레벨)": "Integrating process (tank level)",
+  "Gain K 칸은 적분 이득 Kv(/s)": "Gain K field = integrating gain Kv (/s)",
+  "SIMC 안정 (τc = 3θ)": "SIMC robust (τc = 3θ)",
+  "SIMC 표준 (τc = θ · 권장)": "SIMC standard (τc = θ · recommended)",
+  "SIMC 고속 (τc = 0.5θ)": "SIMC fast (τc = 0.5θ)",
+  "적분 공정: 부드러운 밸브 동작": "Integrating: smooth valve action",
+  "적분 공정: 응답과 안정성 균형": "Integrating: balanced response and robustness",
+  "적분 공정: 빠른 외란 제거": "Integrating: fast disturbance rejection",
+  "추정한 균형 MV가 0~100% 밖입니다. 측정되지 않은 유입·유출 외란이 없는 구간을 사용하세요.": "The estimated balance MV is outside 0–100%. Use a period without unmeasured flow disturbances."
+}, parts: [
+  ["모델과 실측 PV의 차이(RMSE ", "Model vs. measured PV error (RMSE "],
+  [")가 허용값 ", ") exceeds the limit "],
+  ["보다 큽니다. 측정되지 않은 유입·유출 변화가 없는 구간을 사용하세요.", ". Use a period without unmeasured inflow / outflow changes."],
+  ["MV가 균형값보다 1% 크면 PV는 초당 ", "With MV 1% above balance, the PV changes per second by "],
+  ["씩 계속 변합니다. (적합도 R² = ", " continuously. (fit R² = "],
+  [" 시정수가 데이터 길이에 비해 매우 큽니다. 탱크 레벨이면 모델을 \"적분 공정\"으로 바꿔 보세요.", " The time constant is very large for this data length. For a tank level, try the \"Integrating process\" model."],
+  ["균형 MV: ", "Balance MV: "],
+  ["∞ (적분)", "∞ (integrating)"],
+  ["SIMC 적분 공정", "SIMC integrating"]
+] }]);

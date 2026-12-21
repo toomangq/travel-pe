@@ -1212,9 +1212,15 @@
               <select id="model-order-select" style="width:auto; font-size:11px; font-weight:600; padding:3px 7px;" title="공정 모델 차수 선택">
                 <option value="fopdt">FOPDT (1차 지연)</option>
                 <option value="sopdt" selected>SOPDT (2차 지연 자동판별)</option>
+                <option value="ipdt">적분 공정 (탱크 레벨)</option>
               </select>
               <span id="map-vendor-hint" class="mono" style="font-size:11px; font-weight:600; color:var(--blue); background:var(--blue-soft); padding:3px 8px; border-radius:6px;">Yokogawa: PB(%) · Ti(s) · Td(s)</span>
             </div>
+          </div>
+          <div class="row-between" style="margin-bottom:10px; gap:8px; flex-wrap:wrap; background:var(--blue-soft); padding:8px 10px; border-radius:8px;">
+            <label for="pv-span" style="font-size:12px; font-weight:700;">PV 전송기 스팬 (URV − LRV)</label>
+            <input id="pv-span" type="number" min="0" step="any" placeholder="필수" class="mono" style="width:110px;" />
+            <span style="font-size:11px; color:var(--text-soft);">DCS PB·Gain 환산에 필요합니다. Gain이 공학단위 기준이면 100을 입력하세요.</span>
           </div>
           <div class="grid-7">
             <div><label class="field-label">Time *</label><select id="map-time"></select></div>
@@ -1887,11 +1893,13 @@
       fileName: 'TIC-401_Heater_Outlet_Preset',
       activeLoopPreset: 'temp',
       pvUnit: '°C',
+      pvSpan: 100,        // PV 전송기 스팬. 업로드 데이터는 사용자가 입력해야 함
+      blockReasons: [],   // 추천 튜닝을 막는 사유
       vendor: 'yokogawa',
       algo: 'ipd',
       derivMode: 'pv',    // 'pv' (Derivative-on-Measurement) | 'error' (Derivative-on-Error)
       derivN: 10,         // Derivative filter factor N (Tf = Td / N)
-      modelOrder: 'sopdt',// 'fopdt' | 'sopdt'
+      modelOrder: 'sopdt',// 'fopdt' | 'sopdt' | 'ipdt'(적분 공정)
       pUnit: 'pb',
       mapping: { time: '', pv: '', mv: '', sp: '', p: '', i: '', d: '' },
       parsed: {
@@ -1928,7 +1936,7 @@
         const ki = tiBase > 0 ? (1.0 / tiBase) * gamma : 0.0;
         const kd = tdBase > 0 ? tdBase * gamma : 0.0;
         const tf = tdBase > 0 ? tdBase / N : 0.0;
-        return { kp, ki, kd, effKc: kp, effTi: tiBase, effTd: tdBase, tf, N, dMode, pOnPv: false, form: 'parallel' };
+        return { kp, ki, kd, effKc: kp, effTi: ki > 0 ? kp / ki : 0.0, effTd: kp > 0 ? kd / kp : 0.0, tf, N, dMode, pOnPv: false, form: 'parallel' };
       }
 
       let effKc = kcBase * gamma;
@@ -2041,7 +2049,7 @@
         return { gmDb: Infinity, pmDeg: 180, ms: 1.0, wgc: null, wpc: null, unstable: false };
       }
       const p = resolveControllerParams(kc, ti, td, algoName, calGamma, derivMode, derivN);
-      const wMin = 1e-4 / Math.max(t1, p.effTi || t1, 1.0);
+      const wMin = 1e-4 / Math.max(Math.min(t1, 1e4), Math.min(p.effTi || t1, 1e4), 1.0);
       const fastChar = Math.min(t1, t2 > 0.05 ? t2 : t1, th > 0.1 ? th : t1);
       const wMax = Math.max(40.0 / Math.max(fastChar, 0.1), 5.0);
       const M = 420;
@@ -3136,7 +3144,67 @@
       return evaluateSOPDT(pv, mv, dt, tau, 0.0, delaySteps);
     }
 
+    // 적분 공정 G(s) = Kv·e^(-θs) / (s(τ₂s+1))는 시정수가 매우 큰 1차 지연(K = Kv·TAU_INT)으로 계산한다.
+    const TAU_INT = 1e7;
+
+    // PV = c0 + Kv·∫(MV 지연값)dt + c1·t 를 최소제곱으로 맞춘다. 균형 MV u0 = 평균MV - c1/Kv
+    function identifyIntegrating() {
+      const { pv, mv, dt } = state.parsed;
+      const N = pv.length;
+      const mvBar = mv.reduce((a, b) => a + b, 0) / N;
+      const maxDelay = Math.min(Math.floor(N * 0.2), Math.ceil(600 / dt));
+      const fit = (tau2, d, Y) => {
+        const z = new Float64Array(N);
+        for (let k = 0; k < N; k++) z[k] = k >= d ? Y[k - d] : (k - d) * dt * (mv[0] - mvBar);
+        let mz = 0, mt = 0, my = 0;
+        for (let k = 0; k < N; k++) { mz += z[k]; mt += k * dt; my += pv[k]; }
+        mz /= N; mt /= N; my /= N;
+        let szz = 0, stt = 0, szt = 0, szy = 0, sty = 0, syy = 0;
+        for (let k = 0; k < N; k++) {
+          const a = z[k] - mz, b = k * dt - mt, y = pv[k] - my;
+          szz += a * a; stt += b * b; szt += a * b; szy += a * y; sty += b * y; syy += y * y;
+        }
+        const det = szz * stt - szt * szt;
+        if (!(det > 1e-9 * szz * stt)) return null;
+        const Kv = (szy * stt - sty * szt) / det, c1 = (sty * szz - szy * szt) / det;
+        const sse = Math.max(0, syy - Kv * szy - c1 * sty);
+        return { Kv, c1, c0: my - Kv * mz - c1 * mt, sse, r2: syy > 1e-10 ? Math.max(0, 1 - sse / syy) : 0, z, tau2, d };
+      };
+      let best = null;
+      for (const tau2 of [0, 2 * dt, 5, 10, 20, 40, 80]) {
+        // Y[k]: 1차 지연을 거친 MV 편차의 정확한 적분값
+        const Y = new Float64Array(N);
+        const w0 = mv[0] - mvBar, a = tau2 > 0 ? Math.exp(-dt / tau2) : 0;
+        let w = w0, sum = 0;
+        for (let k = 1; k < N; k++) {
+          const u = mv[k - 1] - mvBar;
+          w = a * w + (1 - a) * u;
+          sum += u * dt;
+          Y[k] = sum - (tau2 > 0 ? tau2 * (w - w0) : 0);
+        }
+        for (let d = 0; d <= maxDelay; d++) {
+          const res = fit(tau2, d, Y);
+          // 2차 지연은 오차가 1.5% 넘게 줄 때만 채택
+          if (res && (!best || res.sse < best.sse * (tau2 > 0 && best.tau2 === 0 ? 0.985 : 1))) best = res;
+        }
+      }
+      const Kv = best && Math.abs(best.Kv) > 1e-12 ? best.Kv : 1e-12;
+      const u0 = best ? mvBar - best.c1 / Kv : mv[0];
+      const yHat = new Array(N);
+      for (let k = 0; k < N; k++) yHat[k] = best ? best.c0 + best.Kv * best.z[k] + best.c1 * k * dt : pv[k];
+      state.model = {
+        integrating: true,
+        K: Kv * TAU_INT, tau: TAU_INT, tau2: best ? best.tau2 : 0,
+        theta: best ? best.d * dt : 0,
+        u0: clamp(u0, 0, 100), u0Raw: u0,
+        bias: 0, r2: best ? best.r2 : 0, rmse: best ? Math.sqrt(best.sse / N) : 0,
+        ku: Infinity, pu: null, yHat
+      };
+      computeTuningPresets();
+    }
+
     function identifyProcessModel() {
+      if (state.modelOrder === 'ipdt') return identifyIntegrating();
       const { pv, mv, dt } = state.parsed;
       const N = pv.length;
       const totalDur = Math.max(dt * N, 10);
@@ -3213,7 +3281,7 @@
 
       const yHat = new Array(N);
       for (let k = 0; k < N; k++) yHat[k] = best.K * best.z[k] + best.bias;
-      const finalK = Math.abs(best.K) < 1e-4 ? 1.0 : best.K;
+      const finalK = Math.abs(best.K) < 1e-12 ? 1.0 : best.K;
       const finalTau1 = Math.max(0.5, best.tau);
       const finalTau2 = state.modelOrder === 'sopdt' && best.tau2 >= 0.3 ? best.tau2 : 0.0;
       const finalTheta = best.delaySteps * dt;
@@ -3235,11 +3303,75 @@
     }
     const identifyFOPDT = identifyProcessModel;
 
+    // 튜닝 규칙은 표준형(ISA) Kc·Ti·Td를 준다. 선택한 알고리즘의 입력값으로 환산한다.
+    function toAlgoForm(kc, ti, td) {
+      if (state.algo === 'parallel') return { kc, ti: ti > 0 ? ti / kc : 0, td: td * kc, note: '' };
+      if (state.algo === 'series' && ti > 0 && td > 0) {
+        const disc = 1.0 - (4.0 * td) / ti;
+        if (disc < -1e-6) return { kc: kc / 2, ti: ti / 2, td: ti / 4, note: ' · Series로 정확히 표현할 수 없어 근사 (Ti < 4·Td)' };
+        const root = Math.sqrt(Math.max(0, disc));
+        const tiS = (ti * (1 + root)) / 2;
+        return { kc: (kc * tiS) / ti, ti: tiS, td: (ti * (1 - root)) / 2, note: '' };
+      }
+      return { kc, ti, td, note: '' };
+    }
+
+    function getTuningBlockReasons() {
+      const reasons = [];
+      const { mv = [] } = state.parsed;
+      const { model, calibration } = state;
+      if (!model.manual && mv.length) {
+        const swing = Math.max(...mv) - Math.min(...mv);
+        if (swing < 1.0) reasons.push(`MV 변화폭이 ${swing.toFixed(2)}%로 1% 미만이라 공정 게인을 식별할 수 없습니다.`);
+        else if (!(model.r2 >= 0.6)) reasons.push(`모델 적합도 R² ${(model.r2 * 100).toFixed(1)}%가 60% 미만입니다. 스텝 응답이 뚜렷한 구간을 사용하세요.`);
+      }
+      if (model.integrating && !model.manual && !(model.u0Raw >= -5 && model.u0Raw <= 105)) {
+        reasons.push('추정한 균형 MV가 0~100% 밖입니다. 측정되지 않은 유입·유출 외란이 없는 구간을 사용하세요.');
+      }
+      // 적분 공정은 외란이 있어도 R²가 높게 나오므로, 잔차를 측정 노이즈와 비교한다
+      if (model.integrating && !model.manual && state.parsed.pv.length > 10) {
+        const { pv } = state.parsed;
+        const dd = [];
+        for (let k = 2; k < pv.length; k++) dd.push(Math.abs(pv[k] - 2 * pv[k - 1] + pv[k - 2]));
+        dd.sort((a, b) => a - b);
+        const noise = dd[Math.floor(dd.length / 2)] / (0.6745 * Math.sqrt(6));
+        const limit = Math.max(3 * noise, 0.02 * (Math.max(...pv) - Math.min(...pv)));
+        if (model.rmse > limit) reasons.push(`모델과 실측 PV의 차이(RMSE ${model.rmse.toFixed(2)})가 허용값 ${limit.toFixed(2)}보다 큽니다. 측정되지 않은 유입·유출 변화가 없는 구간을 사용하세요.`);
+      }
+      if (!calibration.manual) {
+        const span = state.pvSpan;
+        if (!(span > 0)) reasons.push('PV 전송기 스팬(URV − LRV)을 입력하세요.');
+        else if (calibration.spanGamma && !calibration.enabled && Math.abs(calibration.spanGamma - 1) > 1e-6) reasons.push('보정계수 γ 적용이 해제되어 있습니다. 다시 적용하세요.');
+      }
+      return reasons;
+    }
+
+    const fmtG = (g) => String(Number(Number(g).toPrecision(3)));
+    const fmtK = (K) => (Math.abs(K) < 0.01 ? String(Number(K.toPrecision(3))) : K.toFixed(3));
+
     // Continuous SIMC / IMC Lambda tuning helper (supports both FOPDT and SOPDT)
+    // SIMC 적분 공정: Kc = 1/(k'(τc+θ)), Ti = 4(τc+θ), Td = τ₂(직렬형 → 표준형 환산)
+    function integratingRule(tauc, thetaMin) {
+      const { K, tau, tau2 = 0 } = state.model;
+      const calGamma = state.calibration && state.calibration.enabled ? Math.max(1e-6, state.calibration.gamma) : 1.0;
+      const kv = Math.max(1e-12, (Math.abs(K) / tau) * calGamma);
+      let kc = 1 / (kv * (tauc + thetaMin)), ti = 4 * (tauc + thetaMin), td = 0;
+      if (tau2 > 0.25) { const f = 1 + tau2 / ti; kc *= f; td = (ti * tau2) / (ti + tau2); ti += tau2; }
+      return { kc: clamp(kc, 0.01, 500), ti: clamp(ti, 0.5, 3600), td: clamp(td, 0, 600) };
+    }
+    const integratingTheta = () => Math.max(state.model.theta, state.parsed.dt || 1, 1);
+
     function computeLambdaTuning(lambdaFactor = 1.0) {
+      if (state.model.integrating) {
+        const th = integratingTheta();
+        const lam = clamp(Number(lambdaFactor) || 1.0, 0.5, 3.0) * th;
+        const r = integratingRule(lam, th);
+        const out = toAlgoForm(r.kc, r.ti, r.td);
+        return { kc: Number(out.kc.toFixed(3)), ti: Number(out.ti.toFixed(3)), td: Number(out.td.toFixed(3)), lambdaSec: lam, modeLabel: 'SIMC 적분 공정' + out.note };
+      }
       const { K, tau, tau2 = 0, theta } = state.model;
-      const calGamma = state.calibration && state.calibration.enabled ? Math.max(0.01, state.calibration.gamma) : 1.0;
-      const absK = Math.max(0.01, Math.abs(K)) * calGamma;
+      const calGamma = state.calibration && state.calibration.enabled ? Math.max(1e-6, state.calibration.gamma) : 1.0;
+      const absK = Math.max(1e-6, Math.abs(K) * calGamma);
       const t1 = Math.max(0.5, tau);
       const t2 = Math.max(0.0, tau2 || 0);
       const th = Math.max(0.0, theta);
@@ -3270,19 +3402,20 @@
         td = 0.0;
         modeLabel = 'FOPDT SIMC-PI';
       }
+      const out = toAlgoForm(clamp(kc, 0.01, 500), clamp(ti, 0.5, 3600), clamp(td, 0.0, 600));
       return {
-        kc: Number(clamp(kc, 0.01, 500).toFixed(3)),
-        ti: Number(clamp(ti, 0.5, 3600).toFixed(2)),
-        td: Number(clamp(td, 0.0, 600).toFixed(2)),
+        kc: Number(out.kc.toFixed(3)),
+        ti: Number(out.ti.toFixed(3)),
+        td: Number(out.td.toFixed(3)),
         lambdaSec: lam,
-        modeLabel
+        modeLabel: modeLabel + out.note
       };
     }
 
     function computeTuningPresets() {
       const { K, tau, tau2 = 0, theta } = state.model;
-      const calGamma = state.calibration && state.calibration.enabled ? Math.max(0.01, state.calibration.gamma) : 1.0;
-      const absK = Math.max(0.01, Math.abs(K)) * calGamma;
+      const calGamma = state.calibration && state.calibration.enabled ? Math.max(1e-6, state.calibration.gamma) : 1.0;
+      const absK = Math.max(1e-6, Math.abs(K) * calGamma);
       const t1 = Math.max(0.5, tau);
       const t2 = Math.max(0.0, tau2 || 0);
       const th = Math.max(0.0, theta);
@@ -3294,6 +3427,33 @@
       const tauEff = t1 + 0.5 * t2;
       const thEff = Math.max(0.5, th + 0.5 * t2);
       const r = clamp(thEff / Math.max(0.5, tauEff), 0.05, 5.0);
+
+      const logged = {
+        name: '기존 Log PID', desc: '데이터에 기록된 설정값',
+        kc: Number(state.parsed.loggedKc.toFixed(3)),
+        ti: Number(state.parsed.loggedTi.toFixed(2)),
+        td: Number(state.parsed.loggedTd.toFixed(2))
+      };
+      state.blockReasons = getTuningBlockReasons();
+      if (state.blockReasons.length) { state.presets = { logged }; return; }
+
+      if (state.model.integrating) {
+        const thI = integratingTheta();
+        const conv = (kc, ti, td) => { const o = toAlgoForm(kc, ti, td); return { kc: Number(o.kc.toFixed(3)), ti: Number(o.ti.toFixed(3)), td: Number(o.td.toFixed(3)) }; };
+        const simc = (mult) => { const x = integratingRule(mult * thI, thI); return conv(x.kc, x.ti, x.td); };
+        state.presets = {
+          logged,
+          'imc-cons': { name: 'SIMC 안정 (τc = 3θ)', desc: '적분 공정: 부드러운 밸브 동작', ...simc(3) },
+          'imc-mod': { name: 'SIMC 표준 (τc = θ · 권장)', desc: '적분 공정: 응답과 안정성 균형', ...simc(1) },
+          'imc-agg': { name: 'SIMC 고속 (τc = 0.5θ)', desc: '적분 공정: 빠른 외란 제거', ...simc(0.5) }
+        };
+        if (isFinite(ult.ku) && ult.pu) {
+          const ku = ult.ku / calGamma;
+          state.presets.tl = { name: 'Tyreus-Luyben (PI)', desc: '한계이득(Ku·Pu) 기반, 적분 공정에 적합', ...conv(clamp(ku / 3.2, 0.01, 500), clamp(2.2 * ult.pu, 0.5, 3600), 0) };
+          state.presets.zn = { name: 'Ziegler-Nichols (PID)', desc: '빠른 응답 · 진동 주의', ...conv(clamp(0.6 * ku, 0.01, 500), clamp(0.5 * ult.pu, 0.5, 3600), clamp(0.125 * ult.pu, 0, 600)) };
+        }
+        return;
+      }
 
       // IMC Conservative (PI, smooth valve travel)
       const lamCons = Math.max(3.0 * thEff, 1.0 * tauEff);
@@ -3340,17 +3500,10 @@
       const ccTd = clamp(thEff * 4.0 / (11.0 + 2.0 * r), 0.0, 600);
 
       state.presets = {
-        logged: {
-          name: '기존 Log PID', desc: '데이터에 기록된 설정값',
-          kc: Number(state.parsed.loggedKc.toFixed(3)),
-          ti: Number(state.parsed.loggedTi.toFixed(2)),
-          td: Number(state.parsed.loggedTd.toFixed(2))
-        },
+        logged,
         'imc-cons': {
           name: 'IMC 안정 (Conservative PI)', desc: '오버슈트 최소화, 부드러운 밸브 제어',
-          kc: Number(imcConsKc.toFixed(3)),
-          ti: Number(imcConsTi.toFixed(2)),
-          td: 0.0
+          ...((o) => ({ kc: Number(o.kc.toFixed(3)), ti: Number(o.ti.toFixed(3)), td: 0.0 }))(toAlgoForm(imcConsKc, imcConsTi, 0))
         },
         'imc-mod': {
           name: 'IMC / SIMC 표준 (Moderate · 권장)', desc: `${imcMod.modeLabel} — 응답과 안정성 최적 균형`,
@@ -3362,21 +3515,15 @@
         },
         tl: {
           name: 'Tyreus-Luyben (석유화학 표준)', desc: '한계이득(Ku·Pu) 기반 고안정 공정 튜닝',
-          kc: Number(tlKc.toFixed(3)),
-          ti: Number(tlTi.toFixed(2)),
-          td: Number(tlTd.toFixed(2))
+          ...((o) => ({ kc: Number(o.kc.toFixed(3)), ti: Number(o.ti.toFixed(3)), td: Number(o.td.toFixed(3)) }))(toAlgoForm(tlKc, tlTi, tlTd))
         },
         zn: {
           name: 'Ziegler-Nichols (PID)', desc: '고전 1/4 감쇠비 기준 (빠른 응답 · 진동 주의)',
-          kc: Number(znKc.toFixed(3)),
-          ti: Number(znTi.toFixed(2)),
-          td: Number(znTd.toFixed(2))
+          ...((o) => ({ kc: Number(o.kc.toFixed(3)), ti: Number(o.ti.toFixed(3)), td: Number(o.td.toFixed(3)) }))(toAlgoForm(znKc, znTi, znTd))
         },
         cc: {
           name: 'Cohen-Coon (PID)', desc: '지연시간(θ)이 큰 공정에 적합',
-          kc: Number(ccKc.toFixed(3)),
-          ti: Number(ccTi.toFixed(2)),
-          td: Number(ccTd.toFixed(2))
+          ...((o) => ({ kc: Number(o.kc.toFixed(3)), ti: Number(o.ti.toFixed(3)), td: Number(o.td.toFixed(3)) }))(toAlgoForm(ccKc, ccTi, ccTd))
         }
       };
     }
@@ -3452,8 +3599,10 @@
 
     function identifyControllerCalibration(preserveManual = false) {
       const validSP = state.parsed.sp.filter(v => isFinite(v));
+      const spanGamma = state.pvSpan > 0 ? 100 / state.pvSpan : null;
       if (validSP.length < 10) {
-        state.calibration = { available: false, autoGamma: 1.0, gamma: 1.0, enabled: false, r2: 0, rmse: 0, bestAlgo: '', mvPred: [] };
+        state.calibration = { available: false, spanGamma, autoGamma: 1.0, gamma: spanGamma || 1.0, enabled: !!spanGamma, r2: 0, rmse: 0, bestAlgo: '', mvPred: [] };
+        computeTuningPresets();
         return;
       }
       const cur = reconstructPIDMV(state.algo);
@@ -3467,15 +3616,17 @@
         }
       });
 
-      const validGamma = cur.rawGamma > 0.02 && cur.rawGamma < 50;
-      const autoGamma = validGamma ? Number(cur.rawGamma.toFixed(3)) : 1.0;
+      const validGamma = cur.rawGamma > 1e-4 && cur.rawGamma < 1e4;
+      const autoGamma = validGamma ? Number(cur.rawGamma.toPrecision(3)) : 1.0;
       const autoEnable = validGamma && cur.r2 >= 0.65;
 
       state.calibration = {
         available: true,
+        spanGamma,
         autoGamma,
-        gamma: preserveManual ? state.calibration.gamma : autoGamma,
-        enabled: preserveManual ? state.calibration.enabled : autoEnable,
+        manual: preserveManual && state.calibration.manual,
+        gamma: preserveManual ? state.calibration.gamma : (spanGamma || (autoEnable ? autoGamma : 1.0)),
+        enabled: preserveManual ? state.calibration.enabled : (spanGamma ? true : autoEnable),
         r2: cur.r2,
         rmse: cur.rmse,
         bestAlgo,
@@ -3486,7 +3637,9 @@
 
     function simulateLoop(kc, ti, td, isManual, durationOverride = null, dtOverride = null) {
       const { K, tau, tau2 = 0, theta } = state.model;
-      const { pv0, mv0 } = state.parsed;
+      const { pv0 } = state.parsed;
+      // 적분 공정은 균형 MV에서 시작해야 PV가 정지해 있다
+      const mv0 = state.model.integrating ? state.model.u0 : state.parsed.mv0;
       const { spStep, spTime, pvStep, pvTime, mvStep, mvTime, mvMin, mvMax } = state.sim;
       const duration = clamp(durationOverride !== null ? durationOverride : state.sim.duration, 10, 3600);
       const dt = dtOverride !== null ? clamp(dtOverride, 0.05, 2.0) : chooseSimDt(duration, tau, tau2, theta);
@@ -3672,12 +3825,32 @@
     function updateModelSummaryUI() {
       const { model } = state;
       const isSopdt = (model.tau2 || 0) >= 0.3;
+      document.getElementById('model-tau-edit').disabled = !!model.integrating;
+      if (model.integrating) {
+        const kv = model.K / model.tau;
+        const kvTxt = String(Number(kv.toPrecision(3)));
+        const unit = state.pvUnit ? ' ' + state.pvUnit : '';
+        const lag = model.tau2 > 0 ? ` (${model.tau2.toFixed(1)}s + 1)` : '';
+        document.getElementById('nav-model-summary').textContent = `적분 Kv=${kvTxt}/s, θ=${model.theta.toFixed(1)}s (R²=${(model.r2 * 100).toFixed(1)}%)`;
+        document.getElementById('kpi-k').textContent = kvTxt;
+        document.getElementById('kpi-action').textContent = kv >= 0 ? 'Direct (+ΔPV/+ΔMV)' : 'Reverse (-ΔPV/+ΔMV)';
+        document.getElementById('kpi-tau').textContent = model.tau2 > 0 ? `∞ / ${model.tau2.toFixed(1)} s` : '∞ (적분)';
+        document.getElementById('kpi-tau2-note').textContent = `균형 MV: ${model.u0.toFixed(1)}%`;
+        document.getElementById('kpi-theta').textContent = `${model.theta.toFixed(1)} s`;
+        document.getElementById('kpi-ratio').textContent = 'Gain K 칸은 적분 이득 Kv(/s)';
+        document.getElementById('tf-order-badge').textContent = '적분 공정';
+        document.getElementById('tf-display').textContent = `G(s) = ${kvTxt} · e^(-${model.theta.toFixed(1)}s) / s${lag}`;
+        document.getElementById('model-diagnosis-text').textContent = `MV가 균형값보다 1% 크면 PV는 초당 ${kvTxt}${unit}씩 계속 변합니다. (적합도 R² = ${(model.r2 * 100).toFixed(1)}%)`;
+        document.getElementById('model-ultimate-info').textContent = isFinite(model.ku) && model.pu
+          ? `한계이득 Ku = ${model.ku.toFixed(3)} | 한계주기 Pu = ${model.pu.toFixed(1)} s` : '한계이득 Ku = ∞ | 한계주기 Pu = N/A';
+        return;
+      }
       const navSum = isSopdt
         ? `K=${model.K.toFixed(2)}, τ₁=${model.tau.toFixed(1)}s, τ₂=${model.tau2.toFixed(1)}s, θ=${model.theta.toFixed(1)}s (R²=${(model.r2 * 100).toFixed(1)}%)`
         : `K=${model.K.toFixed(2)}, τ₁=${model.tau.toFixed(1)}s, θ=${model.theta.toFixed(1)}s (R²=${(model.r2 * 100).toFixed(1)}%)`;
       document.getElementById('nav-model-summary').textContent = navSum;
 
-      document.getElementById('kpi-k').textContent = model.K.toFixed(3);
+      document.getElementById('kpi-k').textContent = fmtK(model.K);
       document.getElementById('kpi-action').textContent = model.K >= 0 ? 'Direct (+ΔPV/+ΔMV)' : 'Reverse (-ΔPV/+ΔMV)';
       document.getElementById('kpi-tau').textContent = isSopdt ? `${model.tau.toFixed(1)} / ${model.tau2.toFixed(1)} s` : `${model.tau.toFixed(1)} s`;
       document.getElementById('kpi-tau2-note').textContent = isSopdt
@@ -3696,10 +3869,56 @@
         ? `MV 1% 변화 시 PV는 약 ${model.K.toFixed(2)}${state.pvUnit ? ' ' + state.pvUnit : ''} 변화하며 ${model.theta.toFixed(1)}초 지연 후 2차 시정수(τ₁=${model.tau.toFixed(1)}s, τ₂=${model.tau2.toFixed(1)}s)로 수렴합니다. (적합도 R² = ${(model.r2 * 100).toFixed(1)}%)`
         : `MV 1% 변화 시 PV는 약 ${model.K.toFixed(2)}${state.pvUnit ? ' ' + state.pvUnit : ''} 변화하며 ${model.theta.toFixed(1)}초 지연 후 시정수 ${model.tau.toFixed(1)}초로 수렴합니다. (적합도 R² = ${(model.r2 * 100).toFixed(1)}%)`;
 
+      const dataSec = state.parsed.tSec.length ? state.parsed.tSec[state.parsed.tSec.length - 1] : 0;
+      if (dataSec > 0 && model.tau > 0.45 * dataSec) {
+        document.getElementById('model-diagnosis-text').textContent += ' 시정수가 데이터 길이에 비해 매우 큽니다. 탱크 레벨이면 모델을 "적분 공정"으로 바꿔 보세요.';
+      }
+
       document.getElementById('model-ultimate-info').textContent =
         isFinite(model.ku) && model.pu
           ? `한계이득 Ku = ${model.ku.toFixed(3)} | 한계주기 Pu = ${model.pu.toFixed(1)} s`
           : '한계이득 Ku = ∞ | 한계주기 Pu = N/A (무지연 1차 공정)';
+    }
+
+    function blockNoticeHtml() {
+      return `<div style="grid-column:1/-1; font-size:11px; line-height:1.5; background:#fef3c7; color:#92400e; padding:8px 10px; border-radius:8px;"><b>추천 튜닝값을 계산하지 않았습니다.</b>${state.blockReasons.map(t => `<div>${escapeHtml(t)}</div>`).join('')}</div>`;
+    }
+
+    function renderTuningList() {
+      const { presets } = state;
+      const vSpec = DCS_VENDORS[state.vendor];
+      const listEl = document.getElementById('tuning-recommendations-list');
+      listEl.innerHTML = state.blockReasons.length ? blockNoticeHtml() : '';
+      ['imc-cons', 'imc-mod', 'imc-agg', 'tl', 'zn', 'cc'].forEach(key => {
+        const pr = presets[key];
+        if (!pr) return;
+        const pVal = fromKc(pr.kc, vSpec.pType).toFixed(2);
+        const iVal = (pr.ti / vSpec.timeScale).toFixed(2);
+        const dVal = (pr.td / vSpec.timeScale).toFixed(2);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-card';
+        btn.innerHTML = `
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--text);">${escapeHtml(pr.name)}</div>
+            <div style="font-size:11px; color:var(--text-soft);">${escapeHtml(pr.desc)}</div>
+            <div class="mono" style="font-size:11px; font-weight:700; color:var(--blue); margin-top:2px;">${vSpec.pShort}: ${pVal}${vSpec.pSuffix} | ${vSpec.iShort}: ${iVal}${vSpec.tSuffix} | ${vSpec.dShort}: ${dVal}${vSpec.tSuffix}</div>
+          </div>
+          <span style="font-size:11px; font-weight:600; background:#f1f5f9; padding:4px 8px; border-radius:6px;">적용</span>
+        `;
+        btn.addEventListener('click', () => { applyPreset(key); switchTab('simulate'); showToast(`${pr.name} (${vSpec.name} 기준) 적용 완료`, 'success'); });
+        listEl.appendChild(btn);
+      });
+    }
+
+    // 알고리즘·스팬이 바뀌면 적용 중인 추천값을 새 형식으로 다시 넣는다
+    function reapplyActivePreset() {
+      const key = state.sim.activePreset;
+      if (key === 'custom') return;
+      let pr = state.presets[key];
+      if (key === 'lambda' && !state.blockReasons.length) pr = computeLambdaTuning(state.sim.lambdaFactor);
+      if (!pr) { pr = state.presets.logged; state.sim.activePreset = 'logged'; }
+      if (pr) { state.sim.kc = pr.kc; state.sim.ti = pr.ti; state.sim.td = pr.td; }
     }
 
     function renderAnalysisUI() {
@@ -3724,30 +3943,9 @@
       document.getElementById('kpi-logged-pid').textContent =
         `${vSpec.pShort}: ${pDisp}${vSpec.pSuffix} / ${vSpec.iShort}: ${iDisp}${vSpec.tSuffix} / ${vSpec.dShort}: ${dDisp}${vSpec.tSuffix}`;
 
-      const listEl = document.getElementById('tuning-recommendations-list');
-      listEl.innerHTML = '';
-      ['imc-cons', 'imc-mod', 'imc-agg', 'tl', 'zn', 'cc'].forEach(key => {
-        const pr = presets[key];
-        if (!pr) return;
-        const pVal = fromKc(pr.kc, vSpec.pType).toFixed(2);
-        const iVal = (pr.ti / vSpec.timeScale).toFixed(2);
-        const dVal = (pr.td / vSpec.timeScale).toFixed(2);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'preset-card';
-        btn.innerHTML = `
-          <div>
-            <div style="font-size:12px; font-weight:700; color:var(--text);">${escapeHtml(pr.name)}</div>
-            <div style="font-size:11px; color:var(--text-soft);">${escapeHtml(pr.desc)}</div>
-            <div class="mono" style="font-size:11px; font-weight:700; color:var(--blue); margin-top:2px;">${vSpec.pShort}: ${pVal}${vSpec.pSuffix} | ${vSpec.iShort}: ${iVal}${vSpec.tSuffix} | ${vSpec.dShort}: ${dVal}${vSpec.tSuffix}</div>
-          </div>
-          <span style="font-size:11px; font-weight:600; background:#f1f5f9; padding:4px 8px; border-radius:6px;">적용</span>
-        `;
-        btn.addEventListener('click', () => { applyPreset(key); switchTab('simulate'); showToast(`${pr.name} (${vSpec.name} 기준) 적용 완료`, 'success'); });
-        listEl.appendChild(btn);
-      });
+      renderTuningList();
 
-      document.getElementById('model-k-edit').value = model.K.toFixed(3);
+      document.getElementById('model-k-edit').value = model.integrating ? String(Number((model.K / model.tau).toPrecision(3))) : fmtK(model.K);
       document.getElementById('model-tau-edit').value = model.tau.toFixed(1);
       document.getElementById('model-tau2-edit').value = (model.tau2 || 0).toFixed(1);
       document.getElementById('model-theta-edit').value = model.theta.toFixed(1);
@@ -3812,14 +4010,17 @@
       const rPill = document.getElementById('ctrl-r2-pill');
       const cDesc = document.getElementById('ctrl-val-desc');
       if (cal.available) {
-        gPill.textContent = `보정 γ = ${cal.autoGamma.toFixed(2)}`;
+        gPill.textContent = `추정 γ = ${fmtG(cal.autoGamma)}`;
         rPill.textContent = `MV R² = ${(cal.r2 * 100).toFixed(1)}%`;
         rPill.style.background = cal.r2 >= 0.75 ? '#dcfce7' : (cal.r2 >= 0.5 ? '#fef3c7' : '#ffe4e6');
         rPill.style.color = cal.r2 >= 0.75 ? '#166534' : (cal.r2 >= 0.5 ? '#92400e' : '#9f1239');
         const hintAlgo = cal.bestAlgo && cal.bestAlgo !== state.algo
           ? ` (참고: ${cal.bestAlgo.toUpperCase()} 수식이 실측 MV와 더 잘 일치합니다)`
           : '';
-        cDesc.textContent = `실측 MV 대비 역산 MV 적합도 ${(cal.r2 * 100).toFixed(1)}% (RMSE ${cal.rmse.toFixed(2)}). 보정계수 γ=${cal.autoGamma.toFixed(2)}가 시뮬레이터에 ${cal.enabled ? '자동 적용' : '대기'} 중입니다.${hintAlgo}`;
+        const gap = cal.spanGamma && cal.r2 >= 0.65 && Math.abs(cal.autoGamma / cal.spanGamma - 1) > 0.15
+          ? ' ⚠ 데이터 추정값과 스팬 기준값이 15% 넘게 다릅니다. PV 스팬, Gain 단위, 수동 조작 구간을 확인하세요.' : '';
+        const used = cal.spanGamma ? `시뮬레이터에는 PV 스팬 기준 γ=${fmtG(cal.spanGamma)}을 적용합니다.` : 'PV 스팬을 입력해야 추천 튜닝값이 나옵니다.';
+        cDesc.textContent = `실측 MV 대비 역산 MV 적합도 ${(cal.r2 * 100).toFixed(1)}% (RMSE ${cal.rmse.toFixed(2)}). 데이터 추정 γ=${fmtG(cal.autoGamma)} (참고값). ${used}${gap}${hintAlgo}`;
 
         const mvPredD = [];
         for (let k = 0; k < parsed.mv.length; k += stride) mvPredD.push(cal.mvPred[k]);
@@ -3831,10 +4032,10 @@
           ]
         });
       } else {
-        gPill.textContent = 'γ = 1.00 (기본)';
+        gPill.textContent = `적용 γ = ${fmtG(cal.enabled ? cal.gamma : 1)}`;
         rPill.textContent = 'SP 컬럼 없음';
         rPill.style.background = '#f1f5f9'; rPill.style.color = '#475569';
-        cDesc.textContent = 'SP 컬럼이 매핑되지 않아 PID 역산 검증을 건너뜁니다. 기본 보정계수 γ=1.00이 적용됩니다.';
+        cDesc.textContent = 'SP 컬럼이 매핑되지 않아 PID 역산 검증을 건너뜁니다. 보정계수 γ는 PV 스팬으로 계산합니다.';
         drawTrendChart('canvas-real-ctrl', 'tip-real-ctrl', 'legend-real-ctrl', {
           labels: lbl, leftTitle: 'MV (%)',
           series: [{ label: '실측 MV (OP)', data: mvD, color: '#f59e0b', width: 2, axis: 'left' }]
@@ -3874,6 +4075,13 @@
 
     function syncLambdaUI(skipSlider = false) {
       const lf = clamp(Number(state.sim.lambdaFactor) || 1.0, 0.2, 3.0);
+      if (state.model.integrating) {
+        const r = computeLambdaTuning(lf);
+        if (!skipSlider) document.getElementById('sim-lambda-range').value = lf.toFixed(2);
+        document.getElementById('sim-lambda-val').textContent = `τc = ${clamp(lf, 0.5, 3).toFixed(2)}×θ (${r.lambdaSec.toFixed(1)} s)`;
+        document.getElementById('sim-lambda-mode-hint').textContent = r.modeLabel;
+        return;
+      }
       const t1 = Math.max(0.5, state.model.tau || 45);
       const th = Math.max(0, state.model.theta || 0);
       const lamSec = Math.max(lf * t1, 0.35 * th, 0.5);
@@ -3945,15 +4153,15 @@
       const activeGamma = cal.enabled ? cal.gamma : 1.0;
       document.getElementById('sim-cal-enable').checked = cal.enabled;
       if (skipInputId !== 'sim-cal-gamma') {
-        document.getElementById('sim-cal-gamma').value = cal.gamma.toFixed(2);
+        document.getElementById('sim-cal-gamma').value = fmtG(cal.gamma);
       }
       document.getElementById('sim-cal-status').textContent = cal.available
-        ? `자동 산출 γ=${cal.autoGamma.toFixed(2)} (MV R²=${(cal.r2 * 100).toFixed(1)}%) · ${cal.enabled ? '적용 중' : '미적용(×1.00)'}`
-        : `SP 없음 (수동 γ 조정 가능) · ${cal.enabled ? '적용 중' : '미적용(×1.00)'}`;
+        ? `스팬 기준 γ=${cal.spanGamma ? fmtG(cal.spanGamma) : '미입력'} · 데이터 추정 γ=${fmtG(cal.autoGamma)} (MV R²=${(cal.r2 * 100).toFixed(1)}%) · ${cal.enabled ? '적용 중' : '미적용(×1.00)'}`
+        : `SP 없음 · 스팬 기준 γ=${cal.spanGamma ? fmtG(cal.spanGamma) : '미입력'} · ${cal.enabled ? '적용 중' : '미적용(×1.00)'}`;
 
       const cp = resolveControllerParams(state.sim.kc, state.sim.ti, state.sim.td, state.algo, activeGamma, state.derivMode, state.derivN);
       document.getElementById('sim-internal-equiv').textContent =
-        `실효 (${state.algo.toUpperCase()}·${state.derivMode === 'error' ? 'D-Err' : 'D-PV'}·N=${state.derivN}): Kp=${cp.kp.toFixed(3)} | Ki=${cp.ki.toFixed(4)} | Kd=${cp.kd.toFixed(2)} (γ=×${activeGamma.toFixed(2)})`;
+        `실효 (${state.algo.toUpperCase()}·${state.derivMode === 'error' ? 'D-Err' : 'D-PV'}·N=${state.derivN}): Kp=${cp.kp.toFixed(3)} | Ki=${cp.ki.toFixed(4)} | Kd=${cp.kd.toFixed(2)} (γ=×${fmtG(activeGamma)})`;
 
       document.getElementById('sim-pid-summary-badge').textContent =
         state.sim.mode === 'MANUAL'
@@ -3972,7 +4180,7 @@
             Math.abs(mvStep) > 1e-6 ? mvTime : 0
           );
 
-      const tauTot = tau + (tau2 || 0);
+      const tauTot = state.model.integrating ? Math.max(30, state.sim.ti / 4, 5 * theta) : tau + (tau2 || 0);
       if (isManual) {
         const est = Math.round(eventT + theta + 5.5 * tauTot);
         return clamp(Math.ceil(est / 10) * 10, 10, 3600);
@@ -4075,6 +4283,9 @@
       for (let k = 0; k < initCount; k++) mvInit += mv[k];
       mvInit /= initCount;
       let x1 = mvInit, x2 = mvInit;
+      const integrating = !!state.model.integrating;
+      const mvDiff = new Array(N).fill(0);
+      if (integrating) { x1 = 0; x2 = 0; }
 
       const dStateNew = { dFilt: 0.0, prevDFilt: 0.0 };
       let actTravel = 0, predTravel = 0;
@@ -4086,7 +4297,12 @@
         const spCur = isFinite(sp[k]) ? sp[k] : pv[0];
         const spPrev = isFinite(sp[k - 1]) ? sp[k - 1] : pv[0];
 
-        if (reviewMode === 'closed') {
+        if (reviewMode === 'closed' && integrating) {
+          const duDel = sampleDelayedSignal(mvDiff, k - 1 - theta / dt, 0);
+          const nxt = stepProcessSOPDT(x1, x2, duDel, dt, tau, tau2);
+          x1 = nxt.x1; x2 = nxt.x2;
+          pvPred[k] = Number((pv[k] + K * x2).toFixed(3));
+        } else if (reviewMode === 'closed') {
           const uDel = sampleDelayedSignal(mvPred, k - 1 - theta / dt, mvInit);
           const next = stepProcessSOPDT(x1, x2, uDel, dt, tau, tau2);
           x1 = next.x1; x2 = next.x2;
@@ -4101,6 +4317,7 @@
         const clamped = clamp(rawNext, mvLo, mvHi);
         if (rawNext <= mvLo + 1e-6 || rawNext >= mvHi - 1e-6) satCount++;
         mvPred[k] = Number(clamped.toFixed(3));
+        mvDiff[k] = mvPred[k] - mv[k];
 
         actTravel += Math.abs(mv[k] - mv[k - 1]);
         predTravel += Math.abs(mvPred[k] - mvPred[k - 1]);
@@ -4127,7 +4344,7 @@
       const modeText = reviewMode === 'closed' ? '폐루프 실측 외란 재현' : '오픈루프 잔차 보정';
 
       document.getElementById('review-sub-desc').textContent =
-        `[${modeText}] ${state.fileName} (${durMin}분) 실측 PV·${hasSP ? 'SV' : '초기PV'} 기준 | 적용 PID(${vSpec.pShort}:${pDisp}${vSpec.pSuffix}, ${vSpec.iShort}:${iDisp}${vSpec.tSuffix}, ${vSpec.dShort}:${dDisp}${vSpec.tSuffix}, γ=${calGamma.toFixed(2)}) — 기존 PID 유지 시 Actual MV와 일치합니다.`;
+        `[${modeText}] ${state.fileName} (${durMin}분) 실측 PV·${hasSP ? 'SV' : '초기PV'} 기준 | 적용 PID(${vSpec.pShort}:${pDisp}${vSpec.pSuffix}, ${vSpec.iShort}:${iDisp}${vSpec.tSuffix}, ${vSpec.dShort}:${dDisp}${vSpec.tSuffix}, γ=${fmtG(calGamma)}) — 기존 PID 유지 시 Actual MV와 일치합니다.`;
       document.getElementById('review-kpi-range').textContent = `${predMin.toFixed(1)} ~ ${predMax.toFixed(1)}%`;
       document.getElementById('review-kpi-range-act').textContent = `Actual: ${actMin.toFixed(1)} ~ ${actMax.toFixed(1)}%`;
 
@@ -4241,6 +4458,9 @@
       const tfStr = isSopdt
         ? `G(s) = ${model.K.toFixed(2)}·e^(-${model.theta.toFixed(1)}s) / ((${model.tau.toFixed(1)}s+1)(${model.tau2.toFixed(1)}s+1))`
         : `G(s) = ${model.K.toFixed(2)}·e^(-${model.theta.toFixed(1)}s) / (${model.tau.toFixed(1)}s+1)`;
+      const tfText = model.integrating
+        ? `G(s) = ${Number((model.K / model.tau).toPrecision(3))}·e^(-${model.theta.toFixed(1)}s) / s${model.tau2 > 0 ? `(${model.tau2.toFixed(1)}s+1)` : ''}`
+        : tfStr;
       const kuPuStr = isFinite(model.ku) && model.pu ? `Ku=${model.ku.toFixed(2)}, Pu=${model.pu.toFixed(1)}s` : 'Ku=∞ (No Dead Time)';
 
       const pvImg = renderChartToDataURL(pvConfig, 740, 200);
@@ -4272,7 +4492,7 @@
             <div class="pr-meta-val">${escapeHtml(vSpec.name)} · ${escapeHtml(state.algo.toUpperCase())} (${state.derivMode === 'error' ? 'D-Err' : 'D-PV'}, N=${state.derivN})</div>
           </div>
           <div class="pr-meta-cell">
-            <div class="pr-meta-lbl">Identified Model (${isSopdt ? 'SOPDT' : 'FOPDT'})</div>
+            <div class="pr-meta-lbl">Identified Model (${model.integrating ? 'Integrating' : isSopdt ? 'SOPDT' : 'FOPDT'})</div>
             <div class="pr-meta-val mono">R²=${(model.r2 * 100).toFixed(1)}% · ${escapeHtml(kuPuStr)}</div>
           </div>
           <div class="pr-meta-cell">
@@ -4290,12 +4510,12 @@
               <th>Current Log PID (${escapeHtml(vSpec.pShort)}/${escapeHtml(vSpec.iShort)}/${escapeHtml(vSpec.dShort)})</th>
               <th>Proposed Tuned PID</th>
               <th>Delta (Δ)</th>
-              <th>Effective Gains (γ=${activeGamma.toFixed(2)})</th>
+              <th>Effective Gains (γ=${fmtG(activeGamma)})</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="mono">${escapeHtml(tfStr)}</td>
+              <td class="mono">${escapeHtml(tfText)}</td>
               <td class="mono">${model.K >= 0 ? 'Direct' : 'Reverse'} · RMSE ${model.rmse.toFixed(3)}</td>
               <td class="mono">${pBase.toFixed(2)}${vSpec.pSuffix} / ${iBase.toFixed(2)}${vSpec.tSuffix} / ${dBase.toFixed(2)}${vSpec.tSuffix}</td>
               <td class="mono" style="font-weight:700; color:#1d4ed8;">${pNew.toFixed(2)}${vSpec.pSuffix} / ${iNew.toFixed(2)}${vSpec.tSuffix} / ${dNew.toFixed(2)}${vSpec.tSuffix}</td>
@@ -4362,7 +4582,7 @@
               <th>Engineering Note</th>
             </tr>
           </thead>
-          <tbody>${ruleRows}</tbody>
+          <tbody>${ruleRows || `<tr><td colspan="6">추천 튜닝값을 계산하지 않았습니다. ${escapeHtml(state.blockReasons.join(' '))}</td></tr>`}</tbody>
         </table>
 
         <div class="pr-footer">
@@ -4456,7 +4676,8 @@
         { key: 'zn', label: 'Ziegler-Nichols' },
         { key: 'cc', label: 'Cohen-Coon' }
       ];
-      grid.innerHTML = '';
+      grid.innerHTML = state.blockReasons.length ? blockNoticeHtml() : '';
+      document.getElementById('sim-lambda-range').disabled = state.blockReasons.length > 0;
       items.forEach(({ key, label }) => {
         const pr = state.presets[key];
         if (!pr) return;
@@ -4569,6 +4790,8 @@
         state.rawRows = parsed.rows;
         state.fileName = file.name;
         state.pvUnit = '';
+        state.pvSpan = null;
+        document.getElementById('pv-span').value = '';
         document.querySelectorAll('.loop-chip').forEach(c => c.classList.remove('active'));
         populateMappingDropdowns(parsed.headers);
         runFullAnalysis(true);
@@ -4582,6 +4805,9 @@
       const pr = PETRO_LOOP_PRESETS[presetKey] || PETRO_LOOP_PRESETS.temp;
       state.activeLoopPreset = pr.key;
       state.pvUnit = pr.unit;
+      state.pvSpan = 100;
+      state.modelOrder = 'sopdt';   // 내장 예제는 모두 자기제어 공정
+      document.getElementById('pv-span').value = '100';
       state.parsed.sourceVendor = 'yokogawa';
       document.getElementById('log-source-vendor').value = 'yokogawa';
       document.querySelectorAll('.loop-chip').forEach(chip => {
@@ -4662,6 +4888,7 @@
           state.derivMode = state.algo === 'pid' ? 'error' : 'pv';
           updateVendorUI();
           identifyControllerCalibration(false);
+          reapplyActivePreset();
           renderAnalysisUI();
           syncPIDControlsFromState();
           runSimulationAndRender();
@@ -4674,6 +4901,7 @@
         state.derivMode = state.algo === 'pid' ? 'error' : 'pv';
         updateVendorUI();
         identifyControllerCalibration(false);
+        reapplyActivePreset();
         renderAnalysisUI();
         syncPIDControlsFromState();
         runSimulationAndRender();
@@ -4705,8 +4933,18 @@
         showToast(`Log PID 입력 단위를 ${DCS_VENDORS[e.target.value].name} 기준으로 재해석했습니다.`, 'info');
       });
 
+      document.getElementById('pv-span').addEventListener('change', (e) => {
+        const v = Number(e.target.value);
+        state.pvSpan = isFinite(v) && v > 0 ? v : null;
+        identifyControllerCalibration(false);
+        reapplyActivePreset();
+        renderAnalysisUI();
+        syncPIDControlsFromState();
+        runSimulationAndRender();
+      });
+
       document.getElementById('model-order-select').addEventListener('change', (e) => {
-        state.modelOrder = e.target.value === 'fopdt' ? 'fopdt' : 'sopdt';
+        state.modelOrder = ['fopdt', 'ipdt'].includes(e.target.value) ? e.target.value : 'sopdt';
         runFullAnalysis(true);
         showToast(`공정 식별 차수를 ${state.modelOrder.toUpperCase()} 모드로 재분석했습니다.`, 'info');
       });
@@ -4732,6 +4970,8 @@
           state.rawRows = parsed.rows;
           state.fileName = 'Excel_Pasted_Data';
           state.pvUnit = '';
+          state.pvSpan = null;
+          document.getElementById('pv-span').value = '';
           document.querySelectorAll('.loop-chip').forEach(c => c.classList.remove('active'));
           populateMappingDropdowns(parsed.headers);
           runFullAnalysis(true);
@@ -4905,6 +5145,7 @@
       document.getElementById('sim-cal-enable').addEventListener('change', (e) => {
         state.calibration.enabled = e.target.checked;
         computeTuningPresets();
+        reapplyActivePreset();
         renderAnalysisUI();
         syncPIDControlsFromState();
         runSimulationAndRender();
@@ -4913,7 +5154,10 @@
         const v = parseFloat(e.target.value);
         if (!isFinite(v) || v <= 0) return;
         state.calibration.gamma = v;
+        state.calibration.enabled = true;
+        state.calibration.manual = true;
         computeTuningPresets();
+        reapplyActivePreset();
         syncPIDControlsFromState('sim-cal-gamma');
         runSimulationAndRender();
       });
@@ -4923,22 +5167,27 @@
         syncPIDControlsFromState();
       });
       document.getElementById('btn-reset-gamma').addEventListener('click', () => {
-        state.calibration.gamma = state.calibration.autoGamma;
+        state.calibration.gamma = state.calibration.spanGamma || state.calibration.autoGamma;
         state.calibration.enabled = true;
+        state.calibration.manual = false;
         computeTuningPresets();
+        reapplyActivePreset();
         renderAnalysisUI();
         syncPIDControlsFromState();
         runSimulationAndRender();
-        showToast(`자동 산출 보정계수 γ=${state.calibration.autoGamma.toFixed(2)} 복원`, 'info');
+        showToast(`보정계수 γ=${fmtG(state.calibration.gamma)} 복원`, 'info');
       });
 
       const onModelEdit = () => {
+        state.model.manual = true;
         computeTuningPresets();
+        reapplyActivePreset();
+        renderTuningList();
         updateModelSummaryUI();
         syncPIDControlsFromState();
         runSimulationAndRender();
       };
-      document.getElementById('model-k-edit').addEventListener('input', (e) => { const v = Number(e.target.value); if (isFinite(v) && Math.abs(v) > 1e-4) { state.model.K = v; onModelEdit(); } });
+      document.getElementById('model-k-edit').addEventListener('input', (e) => { const v = Number(e.target.value); if (isFinite(v) && Math.abs(v) > 1e-12) { state.model.K = state.model.integrating ? v * state.model.tau : v; onModelEdit(); } });
       document.getElementById('model-tau-edit').addEventListener('input', (e) => { const v = Number(e.target.value); if (isFinite(v) && v >= 0.5) { state.model.tau = v; onModelEdit(); } });
       document.getElementById('model-tau2-edit').addEventListener('input', (e) => { const v = Number(e.target.value); if (isFinite(v) && v >= 0) { state.model.tau2 = v; onModelEdit(); } });
       document.getElementById('model-theta-edit').addEventListener('input', (e) => { const v = Number(e.target.value); if (isFinite(v) && v >= 0) { state.model.theta = v; onModelEdit(); } });
