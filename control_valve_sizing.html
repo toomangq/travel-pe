@@ -923,6 +923,7 @@
     <div class="sj-suite-footer-inner">
       <span class="sj-calc-disclaimer">⚠ 모든 계산은 사용자가 직접 검토/검증 필요합니다.</span>
       <span>FV-101 · Control Valve Sizing Studio (ANSI/ISA-75.01 / IEC 60534) · Engineering Tool Suite</span>
+      <span>소음(SPL)은 IEC 60534-8 방식이 아닌 참고용 근사치입니다.</span>
       <span class="sj-suite-footer-credit">produced by Travel P.E.</span>
     </div>
   </footer>
@@ -9578,6 +9579,15 @@
       } catch (e) {}
     }
 
+    // value written back into an input: 7 significant digits (fixed decimals lost small MMSCFD / MPa values)
+    const fmtIn = v => +v.toPrecision(7);
+
+    // blank / non-numeric input -> NaN (never a silent default)
+    function readNum(id) {
+      const t = document.getElementById(id).value.trim();
+      return t === "" ? NaN : Number(t);
+    }
+
     function parseNum(val, fallback) {
       const n = parseFloat(val);
       return Number.isNaN(n) ? fallback : n;
@@ -9589,13 +9599,16 @@
       return fallback;
     }
 
+    // Returns the trim key actually used. A user entry is never merged into a catalog trim,
+    // so catalog Cv/FL/XT and the catalog source label stay untouched.
     function mergeCustomValveIntoDB(item) {
       if (!item || !item.mfg || !item.model || !item.trim || !item.nps || !Array.isArray(item.cv) || item.cv.length === 0) return;
+      const trimKey = BASE_VALVE_DB[item.mfg]?.[item.model]?.[item.trim] ? `${item.trim} (사용자 입력)` : item.trim;
       if (!VALVE_DB[item.mfg]) VALVE_DB[item.mfg] = {};
       if (!VALVE_DB[item.mfg][item.model]) VALVE_DB[item.mfg][item.model] = {};
-      if (!VALVE_DB[item.mfg][item.model][item.trim]) {
+      if (!VALVE_DB[item.mfg][item.model][trimKey]) {
         const isRotary = item.style === "rotary";
-        VALVE_DB[item.mfg][item.model][item.trim] = {
+        VALVE_DB[item.mfg][item.model][trimKey] = {
           style: isRotary ? "rotary" : "globe",
           noiseAdj: Number.isFinite(Number(item.noiseAdj)) ? Number(item.noiseAdj) : 0,
           antiCav: !!item.antiCav,
@@ -9605,14 +9618,15 @@
         };
       }
       const npsKey = String(item.nps);
-      VALVE_DB[item.mfg][item.model][item.trim].sizes[npsKey] = {
+      VALVE_DB[item.mfg][item.model][trimKey].sizes[npsKey] = {
         dn: Math.round(Number(item.nps) * 25),
-        port: +(Number(item.nps) * 25.4 * 0.85).toFixed(1),
-        travel: item.style === "rotary" ? 90 : 38,
+        port: 0,     // not entered by the user - do not invent port / travel figures
+        travel: 0,
         cv: item.cv.map(Number),
         fl: sanitizeCoeff(item.fl, 0.88),
         xt: sanitizeCoeff(item.xt, 0.70)
       };
+      return trimKey;
     }
 
     // =========================================================================
@@ -9644,12 +9658,25 @@
       const z  = parseNum(document.getElementById("inp-z").value, 0.98);
       const t1_C = tempToC(parseNum(document.getElementById(phase === "liquid" ? "inp-t1-liq" : "inp-t1-gas").value, 25), units.temp);
 
+      if (kind === "flow" && ["min", "nor", "max"].some(c => Number.isFinite(readNum(`q-${c}`)))) {
+        const propsOk = phase === "liquid"
+          ? readNum("inp-sg") > 0
+          : readNum("inp-mw") > 0 && readNum("inp-z") > 0 && Number.isFinite(readNum("inp-t1-gas"));
+        const actualNeedsP1 = /Am3|ACFM/.test(oldVal + newVal);
+        const p1Missing = actualNeedsP1 && ["min", "nor", "max"].some(c => Number.isFinite(readNum(`q-${c}`)) && !Number.isFinite(readNum(`p1-${c}`)));
+        if (!propsOk || p1Missing) {
+          document.getElementById("unit-flow").value = oldVal;
+          showToast("유량 단위를 바꾸려면 유체 물성과 P1을 먼저 입력하세요.");
+          return;
+        }
+      }
+
       if (kind === "press") {
         ["p1-min", "p2-min", "p1-nor", "p2-nor", "p1-max", "p2-max"].forEach(id => {
           const v = parseFloat(document.getElementById(id).value);
           if (!isNaN(v)) {
             const barA = pressToBarA(v, oldVal);
-            document.getElementById(id).value = +barAToPress(barA, newVal).toFixed(3);
+            document.getElementById(id).value = fmtIn(barAToPress(barA, newVal));
           }
         });
         units.press = newVal;
@@ -9659,7 +9686,7 @@
           const v = parseFloat(document.getElementById(id).value);
           if (!isNaN(v)) {
             const barA = pressToBarA(v, oldVal);
-            document.getElementById(id).value = +barAToPress(barA, newVal).toFixed(3);
+            document.getElementById(id).value = fmtIn(barAToPress(barA, newVal));
           }
         });
         units.pv = newVal;
@@ -9671,11 +9698,11 @@
           if (!isNaN(v)) {
             if (phase === "liquid") {
               const m3h = liqFlowToM3h(v, oldVal, sg);
-              el.value = +m3hToLiqFlow(m3h, newVal, sg).toFixed(2);
+              el.value = fmtIn(m3hToLiqFlow(m3h, newVal, sg));
             } else {
               const p1BarA = pressToBarA(parseFloat(document.getElementById(`p1-${c}`).value) || 10, units.press);
               const kgh = gasFlowToKgh(v, oldVal, mw, p1BarA, t1_C, z);
-              el.value = +kghToGasFlow(kgh, newVal, mw, p1BarA, t1_C, z).toFixed(2);
+              el.value = fmtIn(kghToGasFlow(kgh, newVal, mw, p1BarA, t1_C, z));
             }
           }
         });
@@ -9694,7 +9721,7 @@
         const v = parseFloat(el.value);
         if (!isNaN(v)) {
           const cSt = viscToCSt(v, oldVal, sg);
-          el.value = +cStToVisc(cSt, newVal, sg).toFixed(3);
+          el.value = fmtIn(cStToVisc(cSt, newVal, sg));
         }
         units.visc = newVal;
         document.getElementById("unit-visc").value = newVal;
@@ -9703,7 +9730,7 @@
         const v = parseFloat(el.value);
         if (!isNaN(v)) {
           const kgm3 = densToKgM3(v, oldVal);
-          el.value = +kgM3ToDens(kgm3, newVal).toFixed(3);
+          el.value = fmtIn(kgM3ToDens(kgm3, newVal));
         }
         units.dens = newVal;
         document.getElementById("unit-dens").value = newVal;
@@ -9905,6 +9932,78 @@
       return String(sizeKey || "").replace(/\|/g, "_").replace(/[^a-zA-Z0-9._-]+/g, "_");
     }
 
+    // Valve Reynolds number (Cv, m3/h, cSt, d in mm)
+    function valveReynolds(C, q_m3h, nu_cSt, FL, Fd, d_mm) {
+      const geom = Math.pow((FL * FL * C * C) / (0.00214 * Math.pow(d_mm, 4)) + 1, 0.25);
+      return (76000 * Fd * q_m3h * geom) / (nu_cSt * Math.sqrt(C * FL));
+    }
+
+    // Reynolds number factor FR (laminar / transitional), full-size or reduced trim
+    function reynoldsFactor(C, Re, FL, d_mm, fullTrim) {
+      if (Re >= 10000) return 1;
+      const n = fullTrim
+        ? 0.00214 / Math.pow(Math.min(C / (d_mm * d_mm), 0.04), 2)
+        : 1 + 127 * Math.pow(C / (d_mm * d_mm), 2 / 3);
+      const lam = (0.026 / FL) * Math.sqrt(n * Re);
+      if (Re < 10) return Math.min(1, lam);
+      return Math.min(1, lam, 1 + (0.33 * Math.sqrt(FL) / Math.pow(n, 0.25)) * Math.log10(Re / 10000));
+    }
+
+    // Smallest C that satisfies C * FR(C) = Cturb. Returns null when no coefficient satisfies it.
+    function solveViscousCv(Cturb, reOf, frOf) {
+      const gap = C => C * frOf(C, reOf(C)) - Cturb;
+      let lo = Cturb, hi = Cturb;
+      if (gap(hi) < -1e-9 * Cturb) {
+        let found = false;
+        for (let i = 0; i < 400 && !found; i++) {
+          lo = hi; hi *= 1.02;
+          found = gap(hi) >= 0;
+        }
+        if (!found) return null;
+        for (let i = 0; i < 40; i++) {
+          const mid = (lo + hi) / 2;
+          if (gap(mid) >= 0) hi = mid; else lo = mid;
+        }
+      }
+      return { C: hi, FR: frOf(hi, reOf(hi)) };
+    }
+
+    // ---- input validation (no silent defaults) ----
+    function validateProcess(p) {
+      const global = [];
+      if (p.phase === "liquid") {
+        if (!(p.sg > 0)) global.push("비중 SG를 0보다 큰 값으로 입력하세요.");
+        if (!(p.rawVisc > 0)) global.push("점도를 0보다 큰 값으로 입력하세요.");
+        if (!(p.pv_barA >= 0)) global.push("증기압 Pv를 입력하세요 (절대압 0 이상).");
+        if (!(p.pc_barA > p.pv_barA)) global.push("임계압력 Pc는 증기압 Pv보다 커야 합니다.");
+      } else {
+        if (!(p.mw > 0)) global.push("분자량 MW를 0보다 큰 값으로 입력하세요.");
+        if (!(p.k > 1)) global.push("비열비 k는 1보다 커야 합니다.");
+        if (!(p.z > 0)) global.push("압축인자 Z를 0보다 큰 값으로 입력하세요.");
+      }
+      if (!(p.t1_c > -273.15)) global.push("운전 온도 T1을 절대영도보다 높은 값으로 입력하세요.");
+
+      const cases = {}, unused = {};
+      ["min", "nor", "max"].forEach(key => {
+        const c = p.cases[key], e = [];
+        // Min / Max may be left completely blank; Normal is mandatory
+        unused[key] = key !== "nor" && c.blank;
+        if (!unused[key]) {
+          if (!(c.rawFlow > 0)) e.push("유량을 0보다 큰 값으로 입력하세요.");
+          if (!Number.isFinite(c.p1_barA) || !Number.isFinite(c.p2_barA)) e.push("P1과 P2를 모두 입력하세요.");
+          else if (!(c.p2_barA > 0)) e.push("P2 절대압이 0 이하입니다.");
+          else if (!(c.p1_barA > c.p2_barA)) e.push("P1이 P2보다 커야 합니다.");
+          else if (p.phase === "liquid" && c.p1_barA <= p.pv_barA) e.push("입구 절대압 P1이 증기압 Pv 이하입니다 (입구에서 이미 기화).");
+        }
+        cases[key] = e;
+      });
+      return { global, cases, unused };
+    }
+
+    function hasInputError(res) {
+      return Object.values(res.cases).some(c => !c.valid && !c.unused);
+    }
+
     function computeSizingForValve(valveInfo, process) {
       const { trimObj, sizeObj, nps } = valveInfo;
       const steps = trimObj.steps;
@@ -9916,6 +10015,8 @@
       const K1 = 0.5 * Math.pow(1 - ratio2, 2);
       const K2 = 1.0 * Math.pow(1 - ratio2, 2);
       const sumK = K1 + K2;
+      const sumKin = K1 + (1 - ratio2 * ratio2); // inlet: K1 + Bernoulli KB1
+      const fullTrim = ratedCv / (d_mm * d_mm) >= 0.016;
 
       const cases = ["min", "nor", "max"].map(key => {
         const c = process.cases[key];
@@ -9924,9 +10025,10 @@
         const dP = P1 - P2;
         const rawFlow = c.rawFlow;
 
-        if (dP <= 0 || P1 <= 0.005 || P2 <= 0.001 || rawFlow <= 0) {
-          return {
-            key, valid: false, rawFlow, q_m3h: 0, w_kgh: 0, P1, P2, dP,
+        const unused = process.errors.unused[key];
+        const errors = unused ? [] : [...process.errors.global, ...process.errors.cases[key]];
+        const invalidCase = errs => ({
+            key, valid: false, unused, errors: errs, rawFlow, q_m3h: 0, w_kgh: 0, P1, P2, dP,
             reqCv: 0, ratedCv, travel: 0, travelPct: 0, maxOpening, Fp: 1,
             FL: getValAtTravel(sizeObj.fl, steps, maxOpening),
             XT: getValAtTravel(sizeObj.xt, steps, maxOpening),
@@ -9934,15 +10036,16 @@
             cavitation: false, incipientCav: false, dPmax: 0, FF: 0,
             sigma: 99, sigmaInc: 1, Y: 1, x: 0, xLim: 0,
             velocity_ms: 0, mach2: 0, spl: 0, Pvc: P1
-          };
-        }
+        });
+        if (unused || errors.length) return invalidCase(errors);
 
         const q_m3h = (process.phase === "liquid") ? liqFlowToM3h(rawFlow, units.flow, process.sg) : 0;
         const w_kgh = (process.phase !== "liquid")
           ? gasFlowToKgh(rawFlow, units.flow, process.mw, P1, process.t1_c, process.z)
           : q_m3h * process.sg * WATER_DENS_KGM3;
 
-        const kinVisc_cSt = Math.max(0.01, process.kinVisc_cSt);
+        const kinVisc_cSt = process.kinVisc_cSt;
+        let nonTurbulent = false, noViscousSolution = false;
 
         let Fp = 1.0;
         let FL = getValAtTravel(sizeObj.fl, steps, maxOpening * 0.7);
@@ -9953,37 +10056,30 @@
 
         for (let iter = 0; iter < 10; iter++) {
           if (process.phase === "liquid") {
-            const Pv = Math.max(0.0001, process.pv_barA);
-            const Pc = Math.max(Pv + 0.1, process.pc_barA);
+            const Pv = process.pv_barA;
+            const Pc = process.pc_barA;
             FF = 0.96 - 0.28 * Math.sqrt(Pv / Pc);
+            const Fd = getValAtTravel(sizeObj.fd || 0.42, steps, travel || 50);
+            const reOf = C => valveReynolds(C, q_m3h, kinVisc_cSt, FL, Fd, d_mm);
+            nonTurbulent = reOf(q_m3h / (0.865 * Math.sqrt(dP / process.sg))) < 10000;
+            // Fitting effects are not defined for non-turbulent flow
+            if (nonTurbulent) { Fp = 1.0; FLP = FL; }
             const flRatio = (FLP / Fp);
             dPmax = Math.max(0.001, flRatio * flRatio * (P1 - FF * Pv));
             choked = dP >= dPmax;
             const dPeff = choked ? dPmax : dP;
-            reqCv = q_m3h / (0.865 * Fp * FR * Math.sqrt(dPeff / Math.max(0.05, process.sg)));
-
-            if (reqCv > 0) {
-              const Fd = getValAtTravel(sizeObj.fd || 0.42, steps, travel || 50);
-              const cvTerm = Math.pow(FL * reqCv, 0.5);
-              const geomTerm = Math.pow(Math.pow(FL, 2) * Math.pow(reqCv, 2) / (890 * Math.pow(d_mm / 25.4, 4)) + 1, 0.25);
-              Rev = (76000 * Fd * q_m3h) / (kinVisc_cSt * cvTerm * geomTerm);
-
-              if (Rev < 10000) {
-                if (Rev < 10) {
-                  FR = Math.max(0.08, 0.019 * Math.pow(Rev, 0.67));
-                } else {
-                  const n1_fr = 1 + (0.33 * Math.sqrt(FL)) / Math.pow(Math.max(10, Rev), 0.15);
-                  const frLaminar = 0.026 * Math.pow(n1_fr * Rev, 0.67);
-                  const frTrans = 1.044 - 0.358 * Math.pow(10000 / Math.max(10, Rev), 0.17);
-                  FR = Math.max(0.08, Math.min(1.0, Math.min(frLaminar, frTrans)));
-                }
-              } else {
-                FR = 1.0;
-              }
+            reqCv = q_m3h / (0.865 * Fp * Math.sqrt(dPeff / process.sg));
+            FR = 1.0;
+            noViscousSolution = false;
+            if (nonTurbulent) {
+              const sol = solveViscousCv(reqCv, reOf, (C, Re) => reynoldsFactor(C, Re, FL, d_mm, fullTrim));
+              if (sol) { reqCv = sol.C; FR = sol.FR; }
+              else noViscousSolution = true;
             }
+            Rev = reOf(reqCv);
           } else {
             const Fk = process.k / 1.4;
-            const xTP = XT / (Fp * Fp);
+            const xTP = (XT / (Fp * Fp)) / (1 + ((XT * sumKin) / 0.00241) * Math.pow(reqCv / (d_mm * d_mm), 2));
             x = dP / P1;
             xLim = Fk * xTP;
             choked = x >= xLim;
@@ -9998,14 +10094,16 @@
           FL = getValAtTravel(sizeObj.fl, steps, clampedTravel);
           XT = getValAtTravel(sizeObj.xt, steps, clampedTravel);
 
-          if (D_mm > d_mm + 0.5 && reqCv > 0) {
+          if (D_mm > d_mm + 0.5 && reqCv > 0 && !nonTurbulent) {
             Fp = 1 / Math.sqrt(1 + (sumK / 0.00214) * Math.pow(reqCv / (d_mm * d_mm), 2));
-            FLP = FL / Math.sqrt(1 + (K1 / 0.00214) * Math.pow((FL * reqCv) / (d_mm * d_mm), 2));
+            FLP = FL / Math.sqrt(1 + (sumKin / 0.00214) * Math.pow((FL * reqCv) / (d_mm * d_mm), 2));
           } else {
             Fp = 1.0;
             FLP = FL;
           }
         }
+
+        if (noViscousSolution) return invalidCase(["점도 보정(FR) 해가 없습니다. 밸브 사이즈·트림 또는 운전 조건을 확인하세요."]);
 
         const travelPct = (travel / maxOpening) * 100;
         let flashing = false, cavitation = false, incipientCav = false;
@@ -10024,7 +10122,7 @@
           Pvc = Math.max(Pv * 0.92, P1 - dP / Math.max(0.15, FL * FL));
           velocity_ms = (q_m3h / 3600) / pipeArea_m2;
 
-          // Calibrated IEC 60534-8-4 Hydrodynamic Noise Model (SCH 40 Pipe @ 1m)
+          // Simplified in-house noise approximation (SCH 40 pipe @ 1 m) - NOT the IEC 60534-8-4 method
           const rhoLiq = Math.max(100, process.sg * WATER_DENS_KGM3);
           const mechPowerW = (q_m3h / 3600) * (dP * 1e5);
           const uVc = Math.sqrt((2 * dP * 1e5) / rhoLiq) / Math.max(0.3, FL); // Vena contracta jet velocity (m/s)
@@ -10035,7 +10133,7 @@
           const deltaTL = Math.max(-5, Math.min(5, 12 * Math.log10(wallMm / 7.11) - 4 * Math.log10(Math.max(25, D_mm) / 154)));
           let baseSpl = 36.0 + 10 * Math.log10(Math.max(1, mechPowerW)) + 10 * Math.log10(Math.max(0.001, uVc / cLiquid)) - deltaTL;
 
-          // Cavitation & Flashing acoustic efficiency boost (IEC 60534-8-4 xF vs xFz)
+          // Cavitation & flashing boost (xF vs xFz), approximation
           const xF = dP / Math.max(0.001, P1 - Pv);
           const xFz = Math.min(0.95, Kc);
           if (flashing) {
@@ -10088,14 +10186,32 @@
       const velUnit = isUS ? "ft/s" : "m/s";
       const velFmt = v => (isUS ? v * 3.28084 : v).toFixed(1);
 
-      if (!nor.valid) {
+      const caseName = c => c.key === "nor" ? "Normal" : (c.key === "max" ? "Max" : "Min");
+      if (process.errors.global.length) {
         alarms.push({
-          level: "critical", title: "입력값 오류 (Invalid Process Input)",
-          detail: "Normal 케이스의 입구 절대압(P1)이 출구 절대압(P2)보다 크고 유량이 0보다 커야 합니다.",
-          advice: "Gauge 압력 입력 시 P2가 진공 한계(-1.013 bar(g)) 이하인지, P1 > P2인지 확인하세요."
+          level: "critical", title: "입력값 오류 — 유체 물성",
+          detail: process.errors.global.join(" "),
+          advice: "오류를 해결하기 전에는 계산 결과와 CSV·A4 출력을 제공하지 않습니다."
         });
         return alarms;
       }
+      [nor, min, max].forEach(c => {
+        if (c.valid || c.unused) return;
+        alarms.push({
+          level: "critical", title: `입력값 오류 — ${caseName(c)} 케이스`,
+          detail: c.errors.join(" "),
+          advice: "오류를 해결하기 전에는 CSV·A4 출력을 제공하지 않습니다."
+        });
+      });
+      const unusedCases = [min, max].filter(c => c.unused).map(caseName);
+      if (unusedCases.length) {
+        alarms.push({
+          level: "warning", title: `미입력 케이스 (${unusedCases.join(", ")})`,
+          detail: "입력이 없는 케이스는 검토에서 제외했습니다.",
+          advice: "제어 범위를 확인하려면 Min·Max 조건을 모두 입력하세요."
+        });
+      }
+      if (!nor.valid) return alarms;
 
       if (max.valid && max.travelPct > 100) {
         alarms.push({
@@ -10120,29 +10236,32 @@
       }
 
       if (process.phase === "liquid") {
-        if (nor.FR < 0.98) {
+        const all = [nor, max, min].filter(c => c.valid);
+        const visc = all.find(c => c.FR < 0.98);
+        if (visc) {
           alarms.push({
-            level: "warning", title: `고점도 층류/천이 유동 보정 적용 (Rev=${Math.round(nor.Rev)}, FR=${nor.FR.toFixed(3)})`,
+            level: "warning", title: `고점도 층류/천이 유동 보정 적용 (Rev=${Math.round(visc.Rev)}, FR=${visc.FR.toFixed(3)})`,
             detail: `점도 ${process.rawVisc} ${units.visc} (ν=${process.kinVisc_cSt.toFixed(1)} cSt)로 인해 Valve Reynolds Number가 10,000 미만이며 요구 Cv가 증가했습니다.`,
             advice: "고점도 유체는 유로가 단순한 Contoured Plug(EZ/21000)나 Rotary(8580) 밸브가 막힘 방지에 유리합니다."
           });
         }
 
-        if (nor.flashing || (max.valid && max.flashing)) {
+        const flash = all.find(c => c.flashing), cav = all.find(c => c.cavitation), incip = all.find(c => c.incipientCav);
+        if (flash) {
           alarms.push({
             level: "critical", title: "Flashing (플래싱) 발생",
-            detail: `출구 절대압 P2(${barAToPress(nor.P2, units.pv).toFixed(2)} ${getPressDisplayLabel(units.pv)})가 유체 증기압 Pv(${barAToPress(process.pv_barA, units.pv).toFixed(2)} ${getPressDisplayLabel(units.pv)}) 이하로 떨어져 2상 유동이 유지됩니다.`,
+            detail: `[${caseName(flash)} 케이스] 출구 절대압 P2(${barAToPress(flash.P2, units.pv).toFixed(2)} ${getPressDisplayLabel(units.pv)})가 유체 증기압 Pv(${barAToPress(process.pv_barA, units.pv).toFixed(2)} ${getPressDisplayLabel(units.pv)}) 이하로 떨어져 2상 유동이 유지됩니다.`,
             advice: "Alloy 6(Stellite) 등 경화 트림, Angle Body, 하류 배압 상승 또는 하류 배관 확대를 적용하세요."
           });
-        } else if (nor.cavitation || (max.valid && max.cavitation)) {
+        } else if (cav) {
           alarms.push({
-            level: "critical", title: `Cavitation (캐비테이션) 및 Choked Flow 발생 (σ=${nor.sigma.toFixed(2)})`,
-            detail: `실제 차압 ΔP(${barDiffToUnit(nor.dP, units.press).toFixed(2)}) ≥ ΔPmax(${barDiffToUnit(nor.dPmax, units.press).toFixed(2)} ${getDpUnitLabel(units.press)}). Vena Contracta 기포가 출구에서 붕괴하며 트림을 손상시킵니다.`,
+            level: "critical", title: `Cavitation (캐비테이션) 및 Choked Flow 발생 (σ=${cav.sigma.toFixed(2)})`,
+            detail: `[${caseName(cav)} 케이스] 실제 차압 ΔP(${barDiffToUnit(cav.dP, units.press).toFixed(2)}) ≥ ΔPmax(${barDiffToUnit(cav.dPmax, units.press).toFixed(2)} ${getDpUnitLabel(units.press)}). Vena Contracta 기포가 출구에서 붕괴하며 트림을 손상시킵니다.`,
             advice: "Anti-Cavitation 다단 트림(예: Masoneilan Double Stage, Fisher Cavitrol III) 적용 또는 FL 값이 높은 Globe 밸브로 변경하세요."
           });
-        } else if (nor.incipientCav || (max.valid && max.incipientCav)) {
+        } else if (incip) {
           alarms.push({
-            level: "warning", title: `초기 캐비테이션 주의 (Incipient Cavitation, σ=${nor.sigma.toFixed(2)} < ${nor.sigmaInc.toFixed(2)})`,
+            level: "warning", title: `초기 캐비테이션 주의 (Incipient Cavitation, σ=${incip.sigma.toFixed(2)} < ${incip.sigmaInc.toFixed(2)})`,
             detail: "완전 Choked 상태는 아니나 국부적 기포 발생 및 미세 소음·침식이 시작될 수 있는 구간입니다.",
             advice: "경화 트림(Hardened Trim) 적용 또는 FL이 더 높은 밸브(Globe EZ/21000 등)와 비교해 보세요."
           });
@@ -10163,9 +10282,10 @@
           });
         }
       } else {
-        if (nor.choked || (max.valid && max.choked)) {
+        const chk = [nor, max, min].find(c => c.valid && c.choked);
+        if (chk) {
           alarms.push({
-            level: "warning", title: `Gas/Steam Choked Flow (임계 유동, x=${nor.x.toFixed(3)} ≥ Fk·XT=${nor.xLim.toFixed(3)})`,
+            level: "warning", title: `Gas/Steam Choked Flow [${caseName(chk)} 케이스] (임계 유동, x=${chk.x.toFixed(3)} ≥ Fk·XT=${chk.xLim.toFixed(3)})`,
             detail: "밸브 오리피스에서 음속 유동에 도달하여 출구 압력을 더 낮추어도 유량이 증가하지 않습니다(Y=0.667).",
             advice: "소음 및 진동이 급격히 증가하므로 Low-Noise Trim(예: Whisper Trim I) 및 출구 마하수를 반드시 확인하세요."
           });
@@ -10299,43 +10419,63 @@
     }
 
     function getProcessInputs() {
-      const sg = parseNum(document.getElementById("inp-sg").value, 1.0);
-      const rawVisc = parseNum(document.getElementById(phase === "liquid" ? "inp-visc" : "inp-gas-visc").value, 1.0);
+      const sg = readNum("inp-sg");
+      const rawVisc = readNum(phase === "liquid" ? "inp-visc" : "inp-gas-visc");
       const kinVisc_cSt = phase === "liquid" ? viscToCSt(rawVisc, units.visc, sg) : 0.015;
-      return {
+      const caseOf = key => {
+        const ids = [`q-${key}`, `p1-${key}`, `p2-${key}`];
+        return {
+          rawFlow: readNum(ids[0]),
+          p1_barA: pressToBarA(readNum(ids[1]), units.press),
+          p2_barA: pressToBarA(readNum(ids[2]), units.press),
+          blank: ids.every(id => document.getElementById(id).value.trim() === "")
+        };
+      };
+      const process = {
         phase,
         fluidName: document.getElementById("inp-fluid-name").value.trim() || "Custom Fluid",
         lineNps: parseNum(document.getElementById("inp-line-size").value, 4),
         sg,
         rawVisc,
         kinVisc_cSt,
-        pv_barA: pressToBarA(parseNum(document.getElementById("inp-pv").value, 0.03), units.pv),
-        pc_barA: pressToBarA(parseNum(document.getElementById("inp-pc").value, 221.2), units.pv),
-        t1_c: tempToC(parseNum(document.getElementById(phase === "liquid" ? "inp-t1-liq" : "inp-t1-gas").value, 25), units.temp),
-        mw: parseNum(document.getElementById("inp-mw").value, 18.015),
-        k: parseNum(document.getElementById("inp-k").value, 1.31),
-        z: parseNum(document.getElementById("inp-z").value, 0.98),
-        cases: {
-          min: {
-            rawFlow: parseNum(document.getElementById("q-min").value, 0),
-            p1_barA: pressToBarA(parseNum(document.getElementById("p1-min").value, 0), units.press),
-            p2_barA: pressToBarA(parseNum(document.getElementById("p2-min").value, 0), units.press)
-          },
-          nor: {
-            rawFlow: parseNum(document.getElementById("q-nor").value, 0),
-            p1_barA: pressToBarA(parseNum(document.getElementById("p1-nor").value, 0), units.press),
-            p2_barA: pressToBarA(parseNum(document.getElementById("p2-nor").value, 0), units.press)
-          },
-          max: {
-            rawFlow: parseNum(document.getElementById("q-max").value, 0),
-            p1_barA: pressToBarA(parseNum(document.getElementById("p1-max").value, 0), units.press),
-            p2_barA: pressToBarA(parseNum(document.getElementById("p2-max").value, 0), units.press)
-          }
-        }
+        pv_barA: pressToBarA(readNum("inp-pv"), units.pv),
+        pc_barA: pressToBarA(readNum("inp-pc"), units.pv),
+        t1_c: tempToC(readNum(phase === "liquid" ? "inp-t1-liq" : "inp-t1-gas"), units.temp),
+        mw: readNum("inp-mw"),
+        k: readNum("inp-k"),
+        z: readNum("inp-z"),
+        cases: { min: caseOf("min"), nor: caseOf("nor"), max: caseOf("max") }
+      };
+      process.errors = validateProcess(process);
+      return process;
+    }
+
+    // Flow numbers have a different basis per phase, so each phase keeps its own case data.
+    const phaseStore = {};
+    const GAS_PROP_IDS = ["inp-mw", "inp-gg", "inp-k", "inp-z", "inp-gas-visc"];
+
+    function savePhaseState() {
+      const val = id => document.getElementById(id).value;
+      const badge = document.getElementById("fluid-mode-badge");
+      phaseStore[phase] = {
+        flowUnit: units.flow,
+        q: ["min", "nor", "max"].map(c => val(`q-${c}`)),
+        p: ["min", "nor", "max"].flatMap(c => [`p1-${c}`, `p2-${c}`]).map(id => [id, pressToBarA(readNum(id), units.press)]),
+        name: val("inp-fluid-name"),
+        preset: val("sel-fluid-preset"),
+        badge: badge ? [badge.textContent, badge.className] : null,
+        gas: phase === "liquid" ? null : { props: GAS_PROP_IDS.map(val), t1_c: tempToC(readNum("inp-t1-gas"), units.temp) }
       };
     }
 
     function setPhase(newPhase, skipPreset) {
+      const initialized = document.getElementById("unit-flow").options.length > 0;
+      const switching = initialized && newPhase !== phase;
+      // Clicking the active phase again must not reset units or typed properties
+      if (initialized && !switching && !skipPreset) return;
+      const keptFlowUnit = initialized && !switching ? units.flow : null;
+      if (switching) savePhaseState();
+      const stored = switching ? phaseStore[newPhase] : null;
       phase = newPhase;
       ["liquid", "gas", "steam"].forEach(p => {
         const btn = document.getElementById(`phase-${p}`);
@@ -10350,14 +10490,32 @@
       const defaultFlowUnit = phase === "liquid"
         ? (isUS ? "gpm" : "m3/h")
         : (phase === "gas" ? (isUS ? "SCFH" : "Nm3/h") : (isUS ? "lb/h" : "kg/h"));
-      populateFlowUnitDropdown(defaultFlowUnit);
+      populateFlowUnitDropdown(stored ? stored.flowUnit : (keptFlowUnit || defaultFlowUnit));
+      if (switching) {
+        ["min", "nor", "max"].forEach((c, i) => { document.getElementById(`q-${c}`).value = stored ? stored.q[i] : ""; });
+        if (stored) stored.p.forEach(([id, barA]) => {
+          document.getElementById(id).value = Number.isFinite(barA) ? fmtIn(barAToPress(barA, units.press)) : "";
+        });
+      }
 
       const sel = document.getElementById("sel-fluid-preset");
       sel.innerHTML = FLUID_PRESETS[phase].map(f => `<option value="${f.id}">${f.name}</option>`).join("");
-      if (!skipPreset) {
+      if (!skipPreset && stored) {
+        sel.value = stored.preset;
+        document.getElementById("inp-fluid-name").value = stored.name;
+        const badge = document.getElementById("fluid-mode-badge");
+        if (badge && stored.badge) [badge.textContent, badge.className] = stored.badge;
+        if (stored.gas) {
+          GAS_PROP_IDS.forEach((id, i) => { document.getElementById(id).value = stored.gas.props[i]; });
+          const t = stored.gas.t1_c;
+          document.getElementById("inp-t1-gas").value = Number.isFinite(t) ? fmtIn(cToTemp(t, units.temp)) : "";
+        }
+        recalculate();
+      } else if (!skipPreset) {
         const defaultPreset = FLUID_PRESETS[phase][1].id;
         sel.value = defaultPreset;
         applyFluidPreset(defaultPreset);
+        if (switching) showToast("상(Phase)이 바뀌어 유량을 비웠습니다. 새 유량을 입력하세요 (압력은 유지).");
       } else {
         recalculate();
       }
@@ -10378,10 +10536,10 @@
         document.getElementById("inp-sg").value = f.sg;
         document.getElementById("inp-density").value = +kgM3ToDens(f.sg * WATER_DENS_KGM3, units.dens).toFixed(3);
         document.getElementById("inp-t1-liq").value = +cToTemp(f.t1, units.temp).toFixed(1);
-        document.getElementById("inp-pv").value = +barAToPress(f.pv, units.pv).toFixed(3);
-        document.getElementById("inp-pc").value = +barAToPress(f.pc, units.pv).toFixed(2);
+        document.getElementById("inp-pv").value = fmtIn(barAToPress(f.pv, units.pv));
+        document.getElementById("inp-pc").value = fmtIn(barAToPress(f.pc, units.pv));
         const cSt = f.mu / f.sg;
-        document.getElementById("inp-visc").value = +cStToVisc(cSt, units.visc, f.sg).toFixed(3);
+        document.getElementById("inp-visc").value = fmtIn(cStToVisc(cSt, units.visc, f.sg));
       } else {
         document.getElementById("inp-t1-gas").value = +cToTemp(f.t1, units.temp).toFixed(1);
         document.getElementById("inp-mw").value = f.mw;
@@ -10396,26 +10554,26 @@
     function applyScenario(key) {
       if (!key) return;
       const setLiqCases = (qMin, p1Min, p2Min, qNor, p1Nor, p2Nor, qMax, p1Max, p2Max, sg) => {
-        document.getElementById("q-min").value = +m3hToLiqFlow(qMin, units.flow, sg).toFixed(2);
-        document.getElementById("p1-min").value = +barAToPress(p1Min, units.press).toFixed(2);
-        document.getElementById("p2-min").value = +barAToPress(p2Min, units.press).toFixed(2);
-        document.getElementById("q-nor").value = +m3hToLiqFlow(qNor, units.flow, sg).toFixed(2);
-        document.getElementById("p1-nor").value = +barAToPress(p1Nor, units.press).toFixed(2);
-        document.getElementById("p2-nor").value = +barAToPress(p2Nor, units.press).toFixed(2);
-        document.getElementById("q-max").value = +m3hToLiqFlow(qMax, units.flow, sg).toFixed(2);
-        document.getElementById("p1-max").value = +barAToPress(p1Max, units.press).toFixed(2);
-        document.getElementById("p2-max").value = +barAToPress(p2Max, units.press).toFixed(2);
+        document.getElementById("q-min").value = fmtIn(m3hToLiqFlow(qMin, units.flow, sg));
+        document.getElementById("p1-min").value = fmtIn(barAToPress(p1Min, units.press));
+        document.getElementById("p2-min").value = fmtIn(barAToPress(p2Min, units.press));
+        document.getElementById("q-nor").value = fmtIn(m3hToLiqFlow(qNor, units.flow, sg));
+        document.getElementById("p1-nor").value = fmtIn(barAToPress(p1Nor, units.press));
+        document.getElementById("p2-nor").value = fmtIn(barAToPress(p2Nor, units.press));
+        document.getElementById("q-max").value = fmtIn(m3hToLiqFlow(qMax, units.flow, sg));
+        document.getElementById("p1-max").value = fmtIn(barAToPress(p1Max, units.press));
+        document.getElementById("p2-max").value = fmtIn(barAToPress(p2Max, units.press));
       };
       const setGasCases = (wMin, p1Min, p2Min, wNor, p1Nor, p2Nor, wMax, p1Max, p2Max, mw, t1C, z) => {
-        document.getElementById("q-min").value = +kghToGasFlow(wMin, units.flow, mw, p1Min, t1C, z).toFixed(1);
-        document.getElementById("p1-min").value = +barAToPress(p1Min, units.press).toFixed(2);
-        document.getElementById("p2-min").value = +barAToPress(p2Min, units.press).toFixed(2);
-        document.getElementById("q-nor").value = +kghToGasFlow(wNor, units.flow, mw, p1Nor, t1C, z).toFixed(1);
-        document.getElementById("p1-nor").value = +barAToPress(p1Nor, units.press).toFixed(2);
-        document.getElementById("p2-nor").value = +barAToPress(p2Nor, units.press).toFixed(2);
-        document.getElementById("q-max").value = +kghToGasFlow(wMax, units.flow, mw, p1Max, t1C, z).toFixed(1);
-        document.getElementById("p1-max").value = +barAToPress(p1Max, units.press).toFixed(2);
-        document.getElementById("p2-max").value = +barAToPress(p2Max, units.press).toFixed(2);
+        document.getElementById("q-min").value = fmtIn(kghToGasFlow(wMin, units.flow, mw, p1Min, t1C, z));
+        document.getElementById("p1-min").value = fmtIn(barAToPress(p1Min, units.press));
+        document.getElementById("p2-min").value = fmtIn(barAToPress(p2Min, units.press));
+        document.getElementById("q-nor").value = fmtIn(kghToGasFlow(wNor, units.flow, mw, p1Nor, t1C, z));
+        document.getElementById("p1-nor").value = fmtIn(barAToPress(p1Nor, units.press));
+        document.getElementById("p2-nor").value = fmtIn(barAToPress(p2Nor, units.press));
+        document.getElementById("q-max").value = fmtIn(kghToGasFlow(wMax, units.flow, mw, p1Max, t1C, z));
+        document.getElementById("p1-max").value = fmtIn(barAToPress(p1Max, units.press));
+        document.getElementById("p2-max").value = fmtIn(barAToPress(p2Max, units.press));
       };
 
       if (key === "normal_water") {
@@ -10471,16 +10629,25 @@
       recalculate();
     }
 
+    function inputErrorBlocks(process) {
+      const e = process.errors;
+      const bad = e.global.length > 0 || Object.values(e.cases).some(list => list.length > 0);
+      if (bad) showToast("입력값 오류를 먼저 해결하세요.");
+      return bad;
+    }
+
     function autoSelectBestSize() {
       const valveInfo = getCurrentValveInfo();
       if (!valveInfo) return;
       const process = getProcessInputs();
+      if (inputErrorBlocks(process)) return;
       const sizes = sortSizeKeys(valveInfo.trimObj.sizes);
-      let bestSize = sizes[sizes.length - 1], bestScore = 1e9;
+      let bestSize = null, bestScore = 1e9;
 
       sizes.forEach(s => {
         const testInfo = { ...valveInfo, nps: s, sizeObj: valveInfo.trimObj.sizes[s] };
         const res = computeSizingForValve(testInfo, process);
+        if (hasInputError(res)) return;
         const norT = res.cases.nor.travelPct, maxT = res.cases.max.travelPct;
         let penalty = Math.abs(norT - 62);
         if (maxT > 92) penalty += 500 + (maxT - 92) * 10;
@@ -10489,6 +10656,7 @@
         if (penalty < bestScore) { bestScore = penalty; bestSize = s; }
       });
 
+      if (bestSize === null) { showToast("계산 가능한 사이즈가 없습니다."); return; }
       document.getElementById("sel-size").value = bestSize;
       recalculate();
       showToast(`최적 사이즈 자동 선정: ${formatSizeShort(bestSize, valveInfo.trimObj.sizes[bestSize])}`);
@@ -10500,6 +10668,7 @@
     let lastRecommendations = [];
 
     function openRecommendModal() {
+      if (inputErrorBlocks(getProcessInputs())) return;
       const mfgSel = document.getElementById("rec-filter-mfg");
       const prevMfg = mfgSel.value || "ALL";
       const mfgs = Object.keys(VALVE_DB);
@@ -10554,7 +10723,7 @@
               const valveInfo = { mfg, model, trim, nps, trimObj, sizeObj };
               const res = computeSizingForValve(valveInfo, process);
               const minC = res.cases.min, norC = res.cases.nor, maxC = res.cases.max;
-              if (!norC || !norC.valid) continue;
+              if (!norC || !norC.valid || hasInputError(res)) continue;
 
               // Skip severely undersized valves where Max reqCv exceeds Rated Cv by > 5%
               if (maxC.valid && maxC.reqCv > maxC.ratedCv * 1.05) continue;
@@ -10953,6 +11122,16 @@
       document.getElementById("kpi-travel-bar").style.width = `${Math.min(100, Math.max(0, nor.travelPct))}%`;
 
       const tStatus = document.getElementById("kpi-travel-status");
+      if (!nor.valid) {
+        ["kpi-travel-val", "kpi-dp-val", "kpi-diag-val"].forEach(id => { document.getElementById(id).textContent = "-"; });
+        ["kpi-dp-unit", "kpi-diag-unit", "kpi-dp-sub", "kpi-diag-sub", "kpi-travel-sub"].forEach(id => { document.getElementById(id).textContent = ""; });
+        document.getElementById("kpi-travel-bar").style.width = "0%";
+        [tStatus, document.getElementById("kpi-choke-badge"), document.getElementById("kpi-noise-badge")].forEach(el => {
+          el.className = "text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500";
+          el.textContent = "-";
+        });
+        return;
+      }
       if (nor.travelPct > 100) {
         tStatus.className = "text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700";
         tStatus.textContent = "UNDERSIZED";
@@ -11048,7 +11227,7 @@
         );
       }
 
-      rows.push([`추정 소음 SPL (dBA @ 1m)`, c => `<span class="${c.spl>=95?'text-rose-600 font-bold':(c.spl>=85?'text-amber-600 font-bold':'')}">${c.spl.toFixed(1)} dBA</span>`]);
+      rows.push([`추정 소음 SPL (근사, dBA @ 1m)`, c => `<span class="${c.spl>=95?'text-rose-600 font-bold':(c.spl>=85?'text-amber-600 font-bold':'')}">${c.spl.toFixed(1)} dBA</span>`]);
 
       document.getElementById("detail-table-body").innerHTML = rows.map(([label, fn]) => `
         <tr class="hover:bg-slate-50/80">
@@ -11194,7 +11373,8 @@
     function renderProfileChart(res, process) {
       const ctx = document.getElementById("profileChart").getContext("2d");
       const nor = res.cases.nor;
-      if (profileChartInstance) profileChartInstance.destroy();
+      if (profileChartInstance) { profileChartInstance.destroy(); profileChartInstance = null; }
+      if (!nor.valid) { document.getElementById("profile-chart-badge").textContent = "-"; return; }
 
       if (process.phase === "liquid") {
         // Always display absolute pressure in the selected Pv absolute unit so P1, Pvc, P2, Pv compare cleanly
@@ -11259,13 +11439,13 @@
             datasets: [
               {
                 label: "운전 압력강하비 (x = ΔP/P1)",
-                data: [min.x, nor.x, max.x],
+                data: [min, nor, max].map(c => c.valid ? c.x : null),
                 backgroundColor: [min.choked ? "#ef4444" : "#3b82f6", nor.choked ? "#dc2626" : "#2563eb", max.choked ? "#ef4444" : "#3b82f6"],
                 borderRadius: 6
               },
               {
                 label: "초크 한계 (Fk·XT)",
-                data: [min.xLim, nor.xLim, max.xLim],
+                data: [min, nor, max].map(c => c.valid ? c.xLim : null),
                 type: "line",
                 borderColor: "#d97706",
                 borderDash: [5, 4],
@@ -11307,20 +11487,22 @@
 
     function autoCompareAll() {
       const process = getProcessInputs();
+      if (inputErrorBlocks(process)) return;
       compareList = [];
       Object.keys(VALVE_DB).forEach(mfg => {
         Object.keys(VALVE_DB[mfg]).forEach(model => {
           Object.keys(VALVE_DB[mfg][model]).forEach(trim => {
             const trimObj = VALVE_DB[mfg][model][trim];
             const sizes = sortSizeKeys(trimObj.sizes);
-            let bestS = sizes[sizes.length - 1], bestScore = 1e9;
+            let bestS = null, bestScore = 1e9;
             sizes.forEach(s => {
               const res = computeSizingForValve({ mfg, model, trim, nps: s, trimObj, sizeObj: trimObj.sizes[s] }, process);
+              if (hasInputError(res)) return;
               const norT = res.cases.nor.travelPct, maxT = res.cases.max.travelPct;
               let score = Math.abs(norT - 60) + (maxT > 90 ? 400 : 0) + (norT < 20 ? 100 : 0);
               if (score < bestScore) { bestScore = score; bestS = s; }
             });
-            compareList.push({ key: `${mfg}|${model}|${trim}|${bestS}`, mfg, model, trim, nps: bestS });
+            if (bestS !== null) compareList.push({ key: `${mfg}|${model}|${trim}|${bestS}`, mfg, model, trim, nps: bestS });
           });
         });
       });
@@ -11376,7 +11558,7 @@
             <td class="py-2 px-2 text-right font-mono-num">${nor.ratedCv}</td>
             <td class="py-2 px-2 text-right font-mono-num font-semibold">${nor.valid ? fmtCv(nor.reqCv) : "-"}</td>
             <td class="py-2 px-2 text-right font-mono-num">${norTravelStr} / ${maxTravelStr}</td>
-            <td class="py-2 px-2 text-right font-mono-num">${nor.FL.toFixed(2)} / ${nor.XT.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right font-mono-num">${nor.valid ? `${nor.FL.toFixed(2)} / ${nor.XT.toFixed(2)}` : "-"}</td>
             <td class="py-2 px-2 text-right font-mono-num ${nor.valid && nor.spl>=85?'text-amber-700 font-bold':''}">${nor.valid ? nor.spl.toFixed(0) + " dBA" : "-"}</td>
             <td class="py-2 px-3">${statusHtml}</td>
             <td class="py-2 px-2 text-center">
@@ -11516,9 +11698,9 @@
       let existing = [];
       try { existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) {}
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...existing, ...itemsToAdd])); } catch (e) {}
-      itemsToAdd.forEach(item => mergeCustomValveIntoDB(item));
+      const lastTrim = itemsToAdd.map(item => mergeCustomValveIntoDB(item)).pop();
       const last = itemsToAdd[itemsToAdd.length - 1];
-      populateMfgDropdown(last.mfg); onMfgChange(last.model); onModelChange(last.trim); onTrimChange(String(last.nps));
+      populateMfgDropdown(last.mfg); onMfgChange(last.model); onModelChange(lastTrim); onTrimChange(String(last.nps));
       closeCustomModal();
       showToast(`${itemsToAdd.length}개 밸브가 DB에 추가되었습니다.`);
     }
@@ -11544,8 +11726,12 @@
     function exportSizingCSV() {
       if (!lastResults) return;
       const { res, process } = lastResults;
+      if (hasInputError(res)) { showToast("입력값 오류가 있어 CSV를 만들지 않았습니다."); return; }
       const v = res.valveInfo;
       const { min, nor, max } = res.cases;
+      const alarms = generateAlarms(res, process);
+      const tr = text => window.TPE_I18N ? window.TPE_I18N.t(text) : text;
+      const status = alarms.some(a => a.level === "critical") ? "CRITICAL" : (alarms.length ? "WARNING" : "NORMAL");
       const fmtCase = (c, fn) => (c && c.valid) ? fn(c) : "-";
       const csvCell = val => {
         const s = String(val ?? "");
@@ -11569,7 +11755,11 @@
         ["FR (Viscosity)", fmtCase(min, c => c.FR.toFixed(3)), fmtCase(nor, c => c.FR.toFixed(3)), fmtCase(max, c => c.FR.toFixed(3))],
         ["FL", fmtCase(min, c => c.FL.toFixed(3)), fmtCase(nor, c => c.FL.toFixed(3)), fmtCase(max, c => c.FL.toFixed(3))],
         ["XT", fmtCase(min, c => c.XT.toFixed(3)), fmtCase(nor, c => c.XT.toFixed(3)), fmtCase(max, c => c.XT.toFixed(3))],
-        ["Est. SPL (dBA)", fmtCase(min, c => c.spl.toFixed(1)), fmtCase(nor, c => c.spl.toFixed(1)), fmtCase(max, c => c.spl.toFixed(1))]
+        ["Est. SPL (dBA, simplified approximation)", fmtCase(min, c => c.spl.toFixed(1)), fmtCase(nor, c => c.spl.toFixed(1)), fmtCase(max, c => c.spl.toFixed(1))],
+        [],
+        ["Status", status],
+        ["Level", "Diagnostic", "Detail", "Advice"],
+        ...alarms.map(a => [a.level.toUpperCase(), tr(a.title), tr(a.detail), tr(a.advice)])
       ];
       const csv = "\uFEFF" + lines.map(r => r.map(csvCell).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -11724,7 +11914,7 @@
           [`출구 마하수 (Mach) / 유속 (${velUnit})`, c => `${c.mach2.toFixed(3)} / ${velConv(c.velocity_ms)}`]
         );
       }
-      calcRows.push(["추정 소음 SPL (dBA @ 1m)", c => `<strong style="color:${c.spl >= 95 ? "#dc2626" : (c.spl >= 85 ? "#d97706" : "#0f172a")}">${c.spl.toFixed(1)} dBA</strong>`]);
+      calcRows.push(["추정 소음 SPL (근사, dBA @ 1m)", c => `<strong style="color:${c.spl >= 95 ? "#dc2626" : (c.spl >= 85 ? "#d97706" : "#0f172a")}">${c.spl.toFixed(1)} dBA</strong>`]);
 
       // Compact Engineering Diagnostics (keeps Page 1 strictly within 1 A4 page even with multiple alarms)
       const useTwoColAlarms = alarms.length >= 3;
@@ -11921,7 +12111,7 @@
           <!-- Footer -->
           <div style="margin-top:8px; padding-top:4px; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; font-size:7.5px; color:#64748b;">
             <span>Control Valve Sizing Studio · ANSI/ISA-75.01 / IEC 60534-2-1 · produced by Travel P.E.</span>
-            <span>* 소음(SPL)은 근사 추정치이며, 최종 구매 시 제조사 공식 사이징 시트 검증을 권장합니다.</span>
+            <span>* 소음(SPL)은 IEC 60534-8 방식이 아닌 자체 근사 추정치이며, 최종 구매 시 제조사 공식 사이징 시트 검증을 권장합니다.</span>
           </div>
 
           <!-- Optional Page 2: Comparison Summary -->
@@ -11943,11 +12133,11 @@
         badge: () => withCompare() ? "A4 세로 · 2장 (계산서 + 비교표)" : "A4 세로 · 1장",
         controls: wrap,
         fit: () => !withCompare(),
-        emptyMessage: "먼저 밸브를 선택하고 계산을 실행하세요.",
+        emptyMessage: "계산 결과가 없거나 입력값 오류가 있습니다. 입력값을 확인하세요.",
         render: () => {
           wrap.hidden = compareList.length === 0;
           if (compareList.length === 0) chk.checked = false;
-          if (!lastResults) return null;
+          if (!lastResults || hasInputError(lastResults.res)) return null;
           const div = document.createElement("div");
           div.innerHTML = buildPdfReportHtml(lastResults.res, lastResults.process, { includeCompare: withCompare() });
           return div;
