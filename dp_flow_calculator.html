@@ -1026,6 +1026,11 @@
         return Math.max(lo, Math.min(hi, val));
       }
 
+      function localToday() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -2045,8 +2050,17 @@
       }
 
       function showInputError(msg) {
+        // No result may survive an input error (screen, CSV, datasheet).
+        state.lastCalc = null;
         document.getElementById('kpiMainVal').textContent = '입력 확인';
-        document.getElementById('kpiMainSub').textContent = '-';
+        ['kpiMainSub', 'kpiBetaVal', 'kpiBetaSub', 'kpiCdVal', 'kpiEpsSub', 'kpiReVal', 'kpiVelSub', 'kpiLossVal', 'kpiLossSub', 'kpiSecVal', 'kpiSecSub']
+          .forEach(id => { document.getElementById(id).textContent = '-'; });
+        ['dpMultiGrid', 'detailsTableBody', 'straightRunBody', 'calTableBody', 'uncertSummaryTag', 'printInputSummary', 'printBannerMeta']
+          .forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+        if (state.chart) { state.chart.destroy(); state.chart = null; }
+        const chartCanvas = document.getElementById('dpChart');
+        const chartCtx = chartCanvas && chartCanvas.getContext('2d');
+        if (chartCtx) chartCtx.clearRect(0, 0, chartCanvas.width, chartCanvas.height);
         document.getElementById('statusBadges').innerHTML = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">입력 오류</span>`;
         document.getElementById('validationBox').innerHTML = `<div class="text-xs px-3 py-1.5 rounded-lg border bg-rose-50 text-rose-800 border-rose-200 flex items-center gap-2"><span class="font-bold">!</span><span>${escapeHtml(msg)}</span></div>`;
       }
@@ -2139,6 +2153,10 @@
 
         if (!res || !isFinite(res.qm) || !isFinite(res.dp_Pa) || !isFinite(res.Cd)) {
           showInputError('현재 입력 조건으로 수렴해를 계산할 수 없습니다. 배관 내경, 차압, 유량을 확인하세요.');
+          return;
+        }
+        if (state.phase === 'liquid' && res.dp_Pa >= inp.p1_abs_Pa) {
+          showInputError('액체 차압(ΔP)이 상류 절대압력(P₁) 이상이어서 하류 압력이 0 이하가 됩니다(물리적 불가능).');
           return;
         }
 
@@ -2251,6 +2269,8 @@
           }
         } else if (state.element === 'venturi' && res.ReD < 2e5) {
           checks.push({ level: 'warn', msg: `벤츄리 레이놀즈 수(${fmt(res.ReD, 0)})가 ISO 5167-4 표준 하한(200,000) 미만입니다.` });
+        } else if (state.element === 'venturi' && res.ReD > (state.typeId === 'venturi_machined' ? 1e6 : 2e6)) {
+          checks.push({ level: 'warn', msg: `벤츄리 레이놀즈 수(${fmt(res.ReD, 0)})가 ISO 표준 상한(${fmt(state.typeId === 'venturi_machined' ? 1e6 : 2e6, 0)})을 초과했습니다.` });
         } else if (state.element === 'nozzle') {
           const minReNoz = state.typeId === 'nozzle_isa1932' ? (res.beta <= 0.44 ? 7e4 : 2e4) : 1e4;
           if (res.ReD < minReNoz) {
@@ -2388,7 +2408,7 @@
         const fluidNameVal = document.getElementById('dsFluidName').value || '-';
         const printMeta = document.getElementById('printBannerMeta');
         if (printMeta) {
-          printMeta.textContent = `Tag: ${tagNoVal} · ${elemMeta.name} (${elemMeta.std}) · Fluid: ${fluidNameVal} · ${new Date().toISOString().slice(0, 10)}`;
+          printMeta.textContent = `Tag: ${tagNoVal} · ${elemMeta.name} (${elemMeta.std}) · Fluid: ${fluidNameVal} · ${localToday()}`;
         }
         const printSummary = document.getElementById('printInputSummary');
         if (printSummary) {
@@ -2441,7 +2461,19 @@
         document.getElementById('inputDpGroup').classList.toggle('hidden', state.mode === 'dp' || (isPitot && state.mode === 'size'));
       }
 
+      // A manual Cd/K belongs to the element it was typed for.
+      function resetManualCd() {
+        const chk = document.getElementById('manualCdCheck');
+        if (!chk.checked) return;
+        chk.checked = false;
+        document.getElementById('manualCdVal').disabled = true;
+        const tag = document.getElementById('cdModeTag');
+        tag.textContent = '자동';
+        tag.className = 'text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-500';
+      }
+
       function setElement(elem) {
+        if (elem !== state.element) resetManualCd();
         state.element = elem;
         const map = {
           orifice: 'elemOrificeBtn',
@@ -2499,6 +2531,7 @@
 
       document.getElementById('elementType').addEventListener('change', (e) => {
         state.typeId = e.target.value;
+        resetManualCd();
         updateTypeMeta();
         runCalculation();
       });
@@ -2516,7 +2549,7 @@
         const parts = val.split('|');
         const idMm = parseFloat(parts[0]);
         if (isFinite(idMm) && idMm > 0) {
-          document.getElementById('pipeDUnit').value = 'mm';
+          setUnit('pipeDUnit', 'mm');
           document.getElementById('pipeD').value = idMm.toFixed(2);
           if (parts[1]) document.getElementById('dsPipeSch').value = parts[1];
           runCalculation();
@@ -2567,22 +2600,22 @@
         state.prevP1Unit = p.p1Unit;
         document.getElementById('p1Val').value = p.p1;
         document.getElementById('tempVal').value = p.temp;
-        document.getElementById('tempUnit').value = p.tempUnit;
+        setUnit('tempUnit', p.tempUnit);
         document.getElementById('rhoVal').value = p.rho;
-        document.getElementById('rhoUnit').value = 'kg/m3';
+        setUnit('rhoUnit', 'kg/m3');
         document.getElementById('rhoStdVal').value = p.rhoStd;
-        document.getElementById('rhoStdUnit').value = 'kg/m3';
+        setUnit('rhoStdUnit', 'kg/m3');
         document.getElementById('viscVal').value = p.visc;
-        document.getElementById('viscUnit').value = 'cP';
+        setUnit('viscUnit', 'cP');
         document.getElementById('kappaVal').value = p.kappa;
         document.getElementById('zFactorVal').value = p.z.toFixed(3);
         document.getElementById('flowVal').value = p.flow;
-        document.getElementById('flowUnit').value = p.flowUnit;
+        setUnit('flowUnit', p.flowUnit);
         document.getElementById('dpVal').value = p.dp;
         document.getElementById('dpUnit').value = p.dpUnit;
         state.prevDpUnit = p.dpUnit;
         document.getElementById('pipeD').value = p.D;
-        document.getElementById('pipeDUnit').value = 'mm';
+        setUnit('pipeDUnit', 'mm');
         if (p.pipeSch) document.getElementById('dsPipeSch').value = p.pipeSch;
         if (p.fluidName) document.getElementById('dsFluidName').value = p.fluidName;
         if (p.service) document.getElementById('dsService').value = p.service;
@@ -2632,10 +2665,69 @@
       });
       document.getElementById('manualCdVal').addEventListener('input', runCalculation);
 
+      // Changing a unit converts the typed value so the physical quantity stays the same.
+      // dataset.prev holds the unit the current value is written in.
+      function setUnit(selectId, unit) {
+        const sel = document.getElementById(selectId);
+        sel.value = unit;
+        sel.dataset.prev = unit;
+      }
+
+      function setConverted(inputId, convert) {
+        const el = document.getElementById(inputId);
+        const v = parseFloat(el.value);
+        if (!isFinite(v)) return;
+        const out = convert(v);
+        if (isFinite(out)) el.value = Number(out.toPrecision(10));
+      }
+
+      function bindUnitSelect(selectId, inputId, convert) {
+        const sel = document.getElementById(selectId);
+        sel.dataset.prev = sel.value;
+        sel.addEventListener('change', () => {
+          const from = sel.dataset.prev;
+          setConverted(inputId, v => convert(v, from, sel.value));
+          sel.dataset.prev = sel.value;
+          runCalculation();
+        });
+      }
+
+      const byFactor = factors => (v, from, to) => v * factors[from] / factors[to];
+      const LEN_TO_MM = { mm: 1, in: 25.4 };
+      const DENSITY_TO_KGM3 = { 'kg/m3': 1, 'g/cm3': 1000, 'lb/ft3': 16.018463 };
+      bindUnitSelect('pipeDUnit', 'pipeD', byFactor(LEN_TO_MM));
+      bindUnitSelect('boreDUnit', 'boreD', byFactor(LEN_TO_MM));
+      bindUnitSelect('rhoUnit', 'rhoVal', byFactor(DENSITY_TO_KGM3));
+      bindUnitSelect('rhoStdUnit', 'rhoStdVal', byFactor(DENSITY_TO_KGM3));
+      bindUnitSelect('viscUnit', 'viscVal', byFactor({ cP: 1, 'mPa.s': 1, 'Pa.s': 1000 }));
+      bindUnitSelect('tempUnit', 'tempVal', (v, from, to) => {
+        const c = from === 'F' ? (v - 32) * 5 / 9 : from === 'K' ? v - 273.15 : v;
+        return to === 'F' ? c * 9 / 5 + 32 : to === 'K' ? c + 273.15 : c;
+      });
+
+      // Flow units go through mass flow; standard/normal units need the reference density
+      // of the unit being left and of the unit being entered.
+      const flowUnitSel = document.getElementById('flowUnit');
+      flowUnitSel.dataset.prev = flowUnitSel.value;
+      flowUnitSel.addEventListener('change', () => {
+        const from = flowUnitSel.dataset.prev;
+        const to = flowUnitSel.value;
+        const readRhoStd = () => (parseFloat(document.getElementById('rhoStdVal').value) || 0)
+          * DENSITY_TO_KGM3[document.getElementById('rhoStdUnit').value];
+        const oldRhoStd = readRhoStd();
+        updateStdDensityUI();
+        const rho = getInputs().rho; // also refreshes the auto-corrected reference density
+        const newRhoStd = readRhoStd();
+        ['flowVal', 'dsNormalFlow'].forEach(id => setConverted(id,
+          v => convertMassToFlowUnit(convertFlowToMass(v, from, rho, oldRhoStd) || NaN, to, rho, newRhoStd)));
+        flowUnitSel.dataset.prev = to;
+        runCalculation();
+      });
+
       [
-        'pipeD', 'pipeDUnit', 'boreD', 'boreDUnit', 'flowVal', 'flowUnit',
-        'dpVal', 'p1Val', 'tempVal', 'tempUnit', 'rhoVal', 'rhoUnit',
-        'rhoStdVal', 'rhoStdUnit', 'viscVal', 'viscUnit', 'kappaVal', 'zFactorVal',
+        'pipeD', 'boreD', 'flowVal',
+        'dpVal', 'p1Val', 'tempVal', 'rhoVal',
+        'rhoStdVal', 'viscVal', 'kappaVal', 'zFactorVal',
         'dsNormalFlow', 'dsTagNo', 'dsFluidName', 'dsPipeSch'
       ].forEach(id => {
         const el = document.getElementById(id);
@@ -2690,7 +2782,10 @@
       // =========================================================================
       function buildDatasheet() {
         const lc = state.lastCalc;
-        if (!lc) return;
+        if (!lc) {
+          document.getElementById('datasheetSheet').innerHTML = '<div class="p-6 text-center">입력값 오류가 있어 데이터시트를 만들 수 없습니다.</div>';
+          return;
+        }
         const { res, inp, elemMeta, uncert, straightRuns, Ev, ReBore, d_op_mm, d_cold_mm, D_mm, D_cold_mm, qv_m3h, qv_std_m3h, qm_kgh } = lc;
 
         const tagNo = escapeHtml(document.getElementById('dsTagNo').value || '-');
@@ -2745,7 +2840,7 @@
         const dsBaseTemp = isNorm ? '0.0000' : '15.5600';
         const dsBaseTag = isNorm ? 'Norm' : 'Std';
         const maxFlowDisp = isFinite(qv_std_m3h) ? fmt(qv_std_m3h, 4) : '-';
-        const todayStr = new Date().toISOString().slice(0, 10);
+        const todayStr = localToday();
         const modeText = state.mode === 'size' ? 'Exact Bore' : state.mode === 'flow' ? 'Flow Rate' : 'Diff. Pressure';
         const srElbow1 = straightRuns[0];
         const srDown = straightRuns[4];
