@@ -1,6 +1,21 @@
 // TRAVEL P.E. — 해외 나라별 이야기 목록. scripts/publish.py <나라> --site 가 고쳐 쓴다 (손으로 고칠 때는 JSON 형식 그대로: 큰따옴표, 마지막 쉼표 없음).
 window.TRAVEL_STORIES = [
   {
+    "slug": "new_zealand",
+    "name_ko": "뉴질랜드",
+    "name_en": "New Zealand",
+    "iso": "NZ",
+    "iso_num": "554",
+    "title": "뉴질랜드, 호수 앞에 앉아",
+    "subtitle": "퀸스타운에서 마운트 쿡까지 남섬의 길 — 그리고 가스가 저무는 나라의 에너지 이야기",
+    "title_en": "New Zealand, Sitting by the Lake",
+    "subtitle_en": "A road through the South Island, from Queenstown to Mount Cook — and the energy story of a country running low on gas",
+    "hero": "travel/world/new_zealand/3f106613033a.webp",
+    "href": "travel/world/new_zealand/index.html",
+    "href_en": "travel/world/new_zealand/index.en.html",
+    "published": "2026-12-22"
+  },
+  {
     "slug": "guatemala",
     "name_ko": "과테말라",
     "name_en": "Guatemala",
