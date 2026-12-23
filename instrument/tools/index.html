@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instrument Tool · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <meta name="description" content="TRAVEL P.E. (트래블기술사) Instrument Tool — 컨트롤 밸브, 차압 유량, 레벨, 써모웰, PID, 트렌드 계산 도구 7종 | produced by Travel P.E." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared-theme.css" />
+  <link rel="stylesheet" href="../../assets/travel.css" />
+  <style>.spec-tag.pdf-tag { color: #0f5132; background: #ecfdf5; border-color: #a7f3d0; }</style>
+  <script src="../../assets/i18n/en-portal.js"></script>
+  <script src="../../assets/i18n.js"></script>
+</head>
+<body>
+  <nav class="sj-portal-bar" aria-label="TRAVEL P.E. Main Navigation">
+    <div class="sj-portal-bar-inner">
+      <div class="sj-portal-left">
+        <a href="../../index.html" class="sj-portal-brand">
+          <span class="sj-portal-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8" />
+              <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.3" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span>TRAVEL P.E.</span>
+          <span class="sj-portal-brand-sub">(트래블기술사)</span>
+        </a>
+        <span class="sj-portal-sep" aria-hidden="true"></span>
+        <span class="sj-portal-cat">02 · 계측제어</span>
+      </div>
+
+      <div class="sj-portal-nav" role="menubar">
+        <a href="../../index.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">MAIN</span>
+          <span>Home</span>
+        </a>
+        <a href="../../travel.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">01</span>
+          <span>여행</span>
+        </a>
+        <a href="../../instrumentation.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">02</span>
+          <span>계측제어</span>
+        </a>
+        <span class="sj-nav-divider" aria-hidden="true"></span>
+        <a href="index.html" class="sj-nav-link active" role="menuitem" aria-current="page">
+          <span class="sj-nav-tag">TOOL</span>
+          <span>Instrument Tool</span>
+        </a>
+        <a href="../notes/index.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">NOTE</span>
+          <span>기술 노트</span>
+        </a>
+      </div>
+
+      <div class="sj-portal-credit" aria-label="Author attribution">
+        <span class="sj-portal-credit-dot" aria-hidden="true"></span>
+        <span>produced by Travel P.E.</span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-travel" aria-label="Instrument Tool">
+    <div class="hero-inner is-compact">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="현재 위치">
+          <a href="../../index.html">Home</a><span class="sep">›</span>
+          <a href="../../instrumentation.html">02 계측제어</a><span class="sep">›</span>
+          <span aria-current="page">Instrument Tool</span>
+        </nav>
+        <h1 class="hero-title">
+          Instrument Tool
+          <span class="hero-title-sub">계장 설계·운전 검토용 계산 도구 7종</span>
+        </h1>
+        <p class="hero-desc">필요한 도구를 고르면 바로 계산할 수 있습니다. 결과는 A4 PDF로 저장하거나 인쇄합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="tools-section">
+    <div class="category-header">
+      <div>
+        <div class="category-kicker">02-A · INSTRUMENT TOOL</div>
+        <h2 class="category-title" id="tools-title"><span>Instrument Tool</span><span class="category-count" id="tools-count">07 Modules</span></h2>
+        <p class="category-subtitle">석유화학 플랜트 계장 설계·운전 검토용 7종 엔지니어링 도구를 일관된 인터페이스와 PDF 출력 규격으로 제공합니다.</p>
+      </div>
+      <nav class="category-tabs" aria-label="계측제어 갈래">
+        <a class="cat-tab active" href="index.html" aria-current="page">Instrument Tool</a>
+        <a class="cat-tab" href="../notes/index.html">기술 노트</a>
+      </nav>
+    </div>
+
+    <!-- 7 Standalone Tool Cards -->
+    <div class="tools-grid">
+      <!-- 1. Control Valve Sizing Studio -->
+      <a href="../../control_valve_sizing.html" class="tool-card">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3,10 12,15 3,20" />
+                  <polygon points="21,10 12,15 21,20" />
+                  <line x1="12" y1="15" x2="12" y2="7" />
+                  <path d="M7 7 C7 3.5 17 3.5 17 7 Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>FV-101</span>
+                  <span class="tool-std">ANSI/ISA-75.01 · IEC 60534</span>
+                </div>
+                <h3 class="tool-name">Control Valve Sizing Studio</h3>
+                <p class="tool-ko-name">컨트롤 밸브 Cv 사이징 및 유체 진단 계산기</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc">
+            액체·기체·스팀 조건에서 제조사별 밸브 DB를 기반으로 요구 Cv 및 예상 개도(%)를 산출하고,
+            Cavitation·Flashing·Choked Flow·소음(SPL) 진단과 A4 PDF 계산서 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Sizing Sheet PDF</span>
+            <span class="spec-tag">CSV Export</span>
+            <span class="spec-tag">Valve Recommendation</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 2. Orifice & Venturi Flow Calculator -->
+      <a href="../../dp_flow_calculator.html" class="tool-card">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="2" y1="8" x2="22" y2="8" />
+                  <line x1="2" y1="16" x2="22" y2="16" />
+                  <line x1="12" y1="5" x2="12" y2="10.2" stroke-width="2.4" />
+                  <line x1="12" y1="13.8" x2="12" y2="19" stroke-width="2.4" />
+                  <path d="M8 8 V4 H16 V8" stroke-dasharray="2 2" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>FE-201</span>
+                  <span class="tool-std">ISO 5167-2 / 4 · ASME MFC-3M</span>
+                </div>
+                <h3 class="tool-name">Orifice &amp; Venturi Flow Calculator</h3>
+                <p class="tool-ko-name">차압식 유량계 구경·유량·차압 계산기</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc">
+            Orifice Plate, Venturi Tube, Flow Nozzle의 구경(Beta Ratio)·유량·차압(ΔP) 양방향 계산,
+            레이놀즈수·영구압력손실 분석, 압력 단위 변환기 및 A4 Flow Element Data Sheet PDF 출력을 제공합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Data Sheet PDF</span>
+            <span class="spec-tag">Pressure Unit Converter</span>
+            <span class="spec-tag">Liquid / Gas / Steam</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 3. DP Level Sketch & Calibration Calculator -->
+      <a href="../../dp_level_calculator.html" class="tool-card">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="10" height="18" rx="4" />
+                  <path d="M4 13 H14" />
+                  <path d="M14 7 H19 V17 H14" />
+                  <circle cx="19" cy="12" r="2.2" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>LT-301</span>
+                  <span class="tool-std">Wet/Dry Leg · Diaphragm Seal</span>
+                </div>
+                <h3 class="tool-name">DP Level Sketch &amp; Calibration Calculator</h3>
+                <p class="tool-ko-name">차압식 레벨 스케치 및 LRV/URV 교정 계산기</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc">
+            Closed/Open 드럼의 Wet Leg·Dry Leg·Diaphragm Seal(1-Seal/2-Seal) 구성에서 Rosemount·Yokogawa·ABB·E+H
+            실 유체 DB를 기반으로 LRV·URV·Span·Zero Shift 산출, 인터랙티브 스케치 및 A4 Level Data Sheet PDF 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Level Sketch PDF</span>
+            <span class="spec-tag">Vendor Seal DB</span>
+            <span class="spec-tag">LRV / URV / Span</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 4. Displacer Level Transmitter Sizing Studio -->
+      <a href="../../displacer_level_calculator.html" class="tool-card">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="3" />
+                  <line x1="12" y1="2" x2="12" y2="6" />
+                  <rect x="9.5" y="6" width="5" height="12" rx="2.2" />
+                  <path d="M5 13 H9.5 M14.5 13 H19" stroke-dasharray="1.6 1.6" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>LT-302</span>
+                  <span class="tool-std">Archimedes · 4–20 mA</span>
+                </div>
+                <h3 class="tool-name">Displacer Level Transmitter Sizing Studio</h3>
+                <p class="tool-ko-name">부력식 레벨·계면·밀도 트랜스미터 사이징 및 교정 계산기</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc">
+            Level·Interface·Density 측정에서 Masoneilan·Fisher·Magnetrol·Eckardt Displacer DB 또는 Custom 제원으로 부력 Span·겉보기 중량을 산출하고,
+            밀도 변동 오차 진단, Dry/Wet 교정값, 제조사 비교 매트릭스 및 A4 계산서 PDF 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Calc Sheet PDF</span>
+            <span class="spec-tag">Vendor Displacer DB</span>
+            <span class="spec-tag">Dry / Wet Calibration</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 5. Thermowell Wake Frequency Calculator -->
+      <a href="../../thermowell_wake_calculator.html" class="tool-card">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="6" x2="20" y2="6" />
+                  <path d="M9 6 L10.5 18.5 A1.5 1.5 0 0 0 13.5 18.5 L15 6" />
+                  <path d="M2 13 Q4 11 6 13" opacity="0.7" />
+                  <path d="M18 13 Q20 15 22 13" opacity="0.7" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>TW-401</span>
+                  <span class="tool-std">ASME PTC 19.3 TW</span>
+                </div>
+                <h3 class="tool-name">Thermowell Wake Frequency Calculator</h3>
+                <p class="tool-ko-name">써모웰 고유진동수·와류진동수 공진 검토 계산기</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc">
+            Tapered·Straight·Stepped 섕크와 Flanged·Threaded·Welded 장착 조건에서 316SS·Inconel 등 재질별 고유진동수(f<sub>n</sub>),
+            와류진동수(f<sub>s</sub>), 진동수비(r = f<sub>s</sub>/f<sub>n</sub>) 공진 스크리닝 및 A4 Data Sheet PDF 출력을 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Wake Sheet PDF</span>
+            <span class="spec-tag">ASME PTC 19.3 TW</span>
+            <span class="spec-tag">Tapered / Stepped</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 6. PID Loop Analyzer & Tuning Simulator -->
+      <a href="../../pid_tuning_simulator_offline.html" class="tool-card">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" y1="19" x2="21" y2="19" />
+                  <line x1="3" y1="5" x2="3" y2="19" />
+                  <line x1="3" y1="10" x2="21" y2="10" stroke-dasharray="3 3" opacity="0.55" />
+                  <path d="M3 18 C7 18 8 6.5 11.5 8 C14.5 9.2 15.5 11.2 18 10.1 C19.5 9.6 20.5 10 21 10" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>TIC-501</span>
+                  <span class="tool-std">Yokogawa · Honeywell · ABB</span>
+                </div>
+                <h3 class="tool-name">PID Loop Analyzer &amp; Tuning Simulator</h3>
+                <p class="tool-ko-name">공정 모델 식별 및 DCS PID 튜닝 시뮬레이터</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc">
+            폐쇄망·오프라인 환경에서도 Excel/CSV 실측 트렌드로부터 FOPDT 공정 모델(K, τ, θ)을 자동 식별하고,
+            Yokogawa CENTUM·Honeywell Experion·ABB 800xA 기준 PID 튜닝 및 What-If 응답을 시뮬레이션합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Tuning Report PDF</span>
+            <span class="spec-tag">100% Offline Ready</span>
+            <span class="spec-tag">Excel Copy &amp; Paste</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 7. Trend Raw Data Viewer -->
+      <a href="../../trend_viewer_v2.html" class="tool-card">
+        <div>
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 20 9 4 6 12 2 12" />
+                </svg>
+              </div>
+              <div>
+                <div class="tool-isa-tag">
+                  <span>TR-601</span>
+                  <span class="tool-std">DCS Historian · Multi-Tag</span>
+                </div>
+                <h3 class="tool-name">Trend Raw Data Viewer</h3>
+                <p class="tool-ko-name">플랜트 대용량 Raw 트렌드 데이터 분석기</p>
+              </div>
+            </div>
+          </div>
+          <p class="tool-desc">
+            플랜트 DCS/Historian에서 추출한 Excel(.xlsx/.xls/.csv) Raw Data를 드래그 앤 드롭으로 즉시 시각화하고,
+            다중 태그 독립 Y축 스케일링, 구간 줌/팬, 커서 판독 및 PNG·CSV 내보내기를 지원합니다.
+          </p>
+        </div>
+
+        <div class="tool-footer">
+          <div class="tool-specs">
+            <span class="spec-tag pdf-tag">A4 Trend Report PDF</span>
+            <span class="spec-tag">.xlsx / .xls / .csv</span>
+            <span class="spec-tag">PNG &amp; CSV Export</span>
+          </div>
+          <span class="tool-launch">
+            <span>도구 열기</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="architecture-strip">
+      <div class="arch-left">
+        <span class="arch-badge">02-A · TOOL</span>
+        <span>모든 계산은 사용자가 직접 검토/검증 필요합니다.</span>
+      </div>
+      <div class="arch-right"><a href="../../instrumentation.html" style="color:inherit;">← 02 계측제어로</a></div>
+    </div>
+  </main>
+
+  <footer class="sj-suite-footer">
+    <div class="sj-suite-footer-inner">
+      <span>TRAVEL P.E. (트래블기술사) · Category 02: 계측제어 · Instrument Tool</span>
+      <span class="sj-suite-footer-credit">produced by Travel P.E.</span>
+    </div>
+  </footer>
+
+  <script src="../../assets/admin.js"></script>
+</body>
+</html>

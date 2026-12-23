@@ -1,0 +1,99 @@
+/* TRAVEL P.E. — 02 계측제어 · 기술 노트: cards on instrument/notes/ and the note pages (instrument/<slug>/).
+   Every class starts with tn- so nothing here touches the tool cards or a note's own simulator. */
+
+/* JetBrains Mono has no Korean: fall back to Noto Sans KR, not to a system bitmap font */
+:root { --tn-mono: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', monospace; }
+
+/* ---------- cards (instrument/notes/) ---------- */
+.tn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.tn-card {
+  display: flex; flex-direction: column; overflow: hidden; background: #fff; color: inherit; text-decoration: none;
+  border: 1px solid #d5dfe9; border-radius: 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tn-card:hover, .tn-card:focus-visible { transform: translateY(-3px); border-color: #38bdf8; box-shadow: 0 14px 30px rgba(15, 27, 45, 0.1); outline: none; }
+.tn-card:focus-visible { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45); }
+.tn-cover { position: relative; aspect-ratio: 2 / 1; background: linear-gradient(160deg, #070e1a, #16263d); overflow: hidden; }
+.tn-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tn-cat {
+  position: absolute; left: 12px; top: 12px; padding: 3px 9px; border-radius: 6px;
+  font: 700 10.5px/1.5 var(--tn-mono); color: #f8fafc; background: rgba(7, 13, 23, 0.82); border: 1px solid rgba(56, 189, 248, 0.5);
+}
+.tn-card-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 18px 20px; }
+.tn-card-body h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; color: #0f172a; }
+.tn-card-body p { font-size: 13.5px; line-height: 1.62; color: #475569; }
+.tn-card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tn-card-tags span { font: 500 11px/1.5 var(--tn-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 2px 8px; }
+.tn-card-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid #e8eef5; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #0f1b2d; }
+.tn-card-foot span:last-child { font: 500 11px var(--tn-mono); color: #64748b; }
+.tn-card:hover .tn-card-foot span:first-child { color: #0284c7; }
+.tn-empty { font-size: 13.5px; color: #475569; }
+
+/* ---------- note page ---------- */
+.tn-page, .tn-page *, .tn-page *::before, .tn-page *::after { box-sizing: border-box; }
+.tn-page { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #f3f6fa; color: #0f172a; font-family: var(--sj-font-sans); line-height: 1.8; -webkit-font-smoothing: antialiased; }
+.tn-page :is(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, pre) { margin: 0; padding: 0; }
+.tn-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.tn-private { background: #b91c1c; color: #fff; text-align: center; font-weight: 700; padding: 8px; }
+.tn-head { color: #f8fafc; background: linear-gradient(180deg, #070e1a, #11233b); border-bottom: 1px solid #1d314d; padding: 26px 0 34px; }
+.tn-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font: 600 11.5px/1.5 var(--tn-mono); color: #64748b; margin-bottom: 22px; }
+.tn-crumbs a { color: #7dd3fc; text-decoration: none; }
+.tn-crumbs a:hover { color: #fff; text-decoration: underline; }
+.tn-crumbs [aria-current] { color: #fbbf24; }
+.tn-kicker { font: 700 12px/1.5 var(--tn-mono); letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 8px; }
+.tn-head h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; word-break: keep-all; overflow-wrap: anywhere; }
+.tn-page .tn-sub { margin-top: 10px; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.6; color: #b6c4d6; word-break: keep-all; }
+.tn-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; font: 500 12px/1.5 var(--tn-mono); color: #94a3b8; }
+.tn-tag { color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 5px; padding: 1px 8px; }
+.tn-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; align-items: start; padding-top: 30px; padding-bottom: 60px; }
+.tn-toc { position: sticky; top: 20px; font-size: 13px; line-height: 1.5; }
+.tn-toc b { display: block; margin-bottom: 8px; color: #0f172a; }
+.tn-toc ol { list-style: none; border-left: 2px solid #d5dfe9; }
+.tn-toc a { display: block; padding: 5px 0 5px 12px; color: #475569; text-decoration: none; word-break: keep-all; }
+.tn-toc a:hover, .tn-toc a:focus-visible { color: #0284c7; }
+.tn-article { background: #fff; border: 1px solid #d8e1ec; border-radius: 14px; padding: 34px 38px; font-size: 16px; word-break: keep-all; overflow-wrap: break-word; }
+.tn-article h2 { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; margin: 44px 0 14px; padding-bottom: 7px; border-bottom: 2px solid #e5ecf4; scroll-margin-top: 16px; }
+.tn-article h3 { font-size: 1.1rem; font-weight: 700; margin: 28px 0 10px; color: #0369a1; }
+.tn-article > :first-child { margin-top: 0; }
+.tn-article > :is(p, ul, ol, pre, blockquote, figure), .tn-box > :is(p, ul, ol), .tn-table { margin-bottom: 16px; }
+.tn-article :is(ul, ol):not(.vsim *) { padding-left: 24px; }
+.tn-article a { color: #0369a1; text-underline-offset: 3px; }
+.tn-article .tn-check { list-style: none; margin-left: -22px; }
+.tn-table { overflow-x: auto; }
+.tn-table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.6; }
+.tn-table :is(th, td) { border: 1px solid #d8e1ec; padding: 8px 11px; text-align: left; vertical-align: top; }
+.tn-table th { background: #f1f5f9; font-weight: 700; }
+.tn-article pre { background: #0f1b2d; color: #e2e8f0; padding: 14px 18px; border-radius: 8px; overflow-x: auto; font: 0.9rem/1.7 var(--tn-mono); }
+.tn-box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 16px 20px 2px; margin-bottom: 18px; }
+.tn-box-title { display: block; color: #0369a1; margin-bottom: 6px; }
+.tn-article blockquote { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 18px; color: #57534e; }
+.tn-article code { font: 0.9em var(--tn-mono); background: #f1f5f9; border-radius: 4px; padding: 1px 5px; }
+.tn-article figure :is(svg, img) { display: block; width: 100%; height: auto; border-radius: 10px; }
+.tn-article figcaption { margin-top: 6px; font-size: 13px; color: #64748b; text-align: center; }
+.tn-tool { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; margin-top: 20px; padding: 16px 22px; border-radius: 12px; background: #0f1b2d; color: #f8fafc; text-decoration: none; line-height: 1.5; }
+.tn-tool small { display: block; font: 600 11.5px/1.6 var(--tn-mono); color: #7dd3fc; }
+.tn-tool-go { font-size: 13.5px; font-weight: 700; color: #fbbf24; }
+.tn-tool:hover { background: #16263d; }
+.tn-tool:focus-visible, .tn-back:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+.tn-page .tn-note { margin: 18px 2px 14px; font-size: 12.5px; line-height: 1.6; color: #64748b; }
+.tn-back { font-size: 13.5px; font-weight: 700; color: #0369a1; text-decoration: none; }
+
+@media (max-width: 960px) {
+  .tn-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .tn-toc { position: static; background: #fff; border: 1px solid #d8e1ec; border-radius: 12px; padding: 14px 18px; }
+}
+@media (max-width: 600px) {
+  .tn-wrap { padding-left: 16px; padding-right: 16px; }
+  .tn-main { margin: 0 -16px; }
+  .tn-main > :is(.tn-tool, .tn-note, .tn-back) { margin-left: 16px; margin-right: 16px; }
+  .tn-article { border-radius: 0; border-left: 0; border-right: 0; padding: 24px 16px; }
+}
+@media print {
+  .tn-toc, .tn-tool, .tn-back, .tn-crumbs { display: none !important; }
+  .tn-page { background: #fff; }
+  .tn-layout { display: block; padding-top: 12px; }
+  .tn-article { border: 0; padding: 0; font-size: 11pt; }
+  .tn-head, .tn-article :is(pre, th), .tn-box, .tn-article blockquote, .vsim, .vsim * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .tn-article :is(figure, pre, .tn-box, tr), .vsim { break-inside: avoid; }
+  .tn-article :is(h2, h3) { break-after: avoid; }
+}

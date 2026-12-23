@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Valve Cavitation · Technical Notes · 2. Instrumentation &amp; Control — TRAVEL P.E. | produced by Travel P.E.</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta name="description" content="What the sound of rolling gravel means, and what an instrument engineer can do about it — TRAVEL P.E. Technical Notes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared-theme.css">
+<link rel="stylesheet" href="../../assets/instrument.css">
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+<script src="../../assets/i18n/en-portal.js"></script>
+<script src="../../assets/i18n.js"></script>
+</head>
+<body class="tn-page">
+<nav class="sj-portal-bar" aria-label="TRAVEL P.E. Main Navigation"><div class="sj-portal-bar-inner">
+<div class="sj-portal-left"><a href="../../index.html" class="sj-portal-brand"><span class="sj-portal-brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8"/><line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6"/><circle cx="12" cy="12" r="2.3" fill="#38bdf8"/></svg></span><span>TRAVEL P.E.</span><span class="sj-portal-brand-sub">(Travel P.E.)</span></a><span class="sj-portal-sep" aria-hidden="true"></span><span class="sj-portal-cat">02 · Instrumentation</span></div>
+<div class="sj-portal-nav"><a href="../../index.html" class="sj-nav-link"><span class="sj-nav-tag">MAIN</span><span>Home</span></a><a href="../../travel.html" class="sj-nav-link"><span class="sj-nav-tag">01</span><span>Travel</span></a><a href="../../instrumentation.html" class="sj-nav-link"><span class="sj-nav-tag">02</span><span>Instrumentation</span></a><span class="sj-nav-divider" aria-hidden="true"></span><a href="../../instrument/tools/index.html" class="sj-nav-link"><span class="sj-nav-tag">TOOL</span><span>Instrument Tool</span></a><a href="../../instrument/notes/index.html" class="sj-nav-link active"><span class="sj-nav-tag">NOTE</span><span>Technical Notes</span></a></div>
+<div class="sj-portal-credit"><span class="sj-portal-credit-dot" aria-hidden="true"></span><span>produced by Travel P.E.</span></div>
+</div></nav>
+<header class="tn-head"><div class="tn-wrap">
+<nav class="tn-crumbs" aria-label="You are here"><a href="../../index.html">Home</a><span>›</span><a href="../../instrumentation.html">02 Instrumentation</a><span>›</span><a href="../../instrument/notes/index.html">Technical Notes</a><span>›</span><span aria-current="page" data-i18n-skip>Control Valve Cavitation</span></nav>
+<div class="tn-kicker">Control Valve</div>
+<h1 data-i18n-skip>Control Valve Cavitation</h1>
+<p class="tn-sub" data-i18n-skip>What the sound of rolling gravel means, and what an instrument engineer can do about it</p>
+<div class="tn-info"><span>2026-12-23</span><span>About 7 min read</span><span class="tn-tag">Cavitation</span><span class="tn-tag">Flashing</span><span class="tn-tag">IEC 60534</span></div>
+</div></header>
+<main class="tn-wrap tn-layout">
+<nav class="tn-toc" aria-label="Contents"><b>Contents</b><ol data-i18n-skip><li><a href="#s1">1. Why it happens</a></li><li><a href="#s2">2. How to predict it</a></li><li><a href="#s3">3. Worked example</a></li><li><a href="#s4">4. Countermeasures</a></li><li><a href="#s5">5. What to look for in the field</a></li><li><a href="#s6">6. Datasheet checklist</a></li><li><a href="#s7">Closing</a></li></ol></nav>
+<div class="tn-main">
+<article class="tn-article" lang="en" data-i18n-skip>
+<p>If a control valve in the field sounds <strong>as if gravel were passing through it</strong>, suspect cavitation first. It does not stop at noise. In severe cases the plug and seat are pitted within weeks or months, which leads to leakage, poor control and piping vibration.</p>
+<div class="tn-box"><b class="tn-box-title">Three-line summary</b><ul><li>If the pressure inside the valve falls below the vapor pressure and then <strong>recovers above it</strong>, that is cavitation. If it <strong>stays at or below the vapor pressure at the outlet</strong>, that is flashing.</li><li>Under the same process conditions, the result depends heavily on the <strong>valve style (F_L)</strong>.</li><li>Work in this order: change the conditions → select the valve and trim → upgrade the material. Harder material only buys time.</li></ul></div>
+<h2 id="s1">1. Why it happens</h2>
+<p>As liquid passes through the narrow opening of a valve, its velocity rises and its pressure falls. The lowest pressure occurs just downstream of the orifice, at the <strong>vena contracta</strong>. As the flow path widens again, the velocity drops and part of the pressure comes back. This is <strong>pressure recovery</strong>.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="Pressure of a liquid passing through a valve" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14">
+  <rect width="760" height="360" rx="10" fill="#f8fafc"/>
+  <line x1="60" y1="300" x2="730" y2="300" stroke="#64748b"/>
+  <line x1="60" y1="30" x2="60" y2="300" stroke="#64748b"/>
+  <text x="68" y="40" fill="#475569">Pressure</text>
+  <text x="730" y="322" text-anchor="end" fill="#475569">Flow direction →</text>
+  <line x1="300" y1="40" x2="300" y2="300" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text x="300" y="322" text-anchor="middle" fill="#475569">Restriction</text>
+  <line x1="360" y1="40" x2="360" y2="300" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text x="366" y="340" text-anchor="middle" fill="#475569">Vena contracta</text>
+  <line x1="60" y1="220" x2="730" y2="220" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="724" y="213" text-anchor="end" fill="#b45309">Vapor pressure Pv</text>
+  <path d="M60 80 H240 C300 82 320 270 360 270 C420 270 450 165 560 160 H730" fill="none" stroke="#0284c7" stroke-width="3.5"/>
+  <path d="M360 270 C400 270 430 256 560 254 H730" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="3 4"/>
+  <text x="90" y="70" fill="#0f172a">P1 (inlet)</text>
+  <text x="600" y="150" fill="#0369a1">Cavitation: P2 &gt; Pv</text>
+  <text x="600" y="276" fill="#b91c1c">Flashing: P2 ≤ Pv</text>
+  <text x="374" y="290" fill="#0f172a">Pvc</text>
+  <g fill="none" stroke="#0369a1" stroke-width="1.5"><circle cx="345" cy="245" r="5"/><circle cx="366" cy="252" r="7"/><circle cx="388" cy="240" r="5"/></g>
+  <text x="396" y="196" fill="#475569">Bubbles collapse ✱</text>
+</svg></figure>
+<p>When the vena contracta pressure (P_vc) falls below the vapor pressure of the liquid (P_v), bubbles form in earnest. However, the local pressure inside turbulent eddies is lower than the average, so cavitation can begin <strong>even while the average P_vc is still above P_v</strong>. What happens next depends on the outlet pressure (P2).</p>
+<div class="tn-table"><table><tr><th>Type</th><th>Condition (average pressure)</th><th>What happens to the bubbles</th><th>Damage</th></tr><tr><td>Cavitation</td><td>P_vc &lt; P_v &lt; P2</td><td>They collapse downstream</td><td>Rough, sponge-like pitting</td></tr><tr><td>Flashing</td><td>P_vc &lt; P_v, P2 ≤ P_v</td><td>They remain as vapor</td><td>Smooth, polished erosion grooves</td></tr></table></div>
+<p>When bubbles collapse close to a metal surface, they produce <strong>microjets and shock waves</strong>. Repeated impacts fatigue the metal until pieces break away, and as the protective oxide film is stripped off, corrosion adds to the damage.</p>
+<h3>Try it yourself</h3>
+<p>Press <strong>[Normal]</strong> first, then slowly lower the outlet pressure P2. The state changes from normal → incipient cavitation → cavitation → flashing. The moment P2 drops to the vapor pressure P_v or below, the bubbles that were collapsing downstream no longer collapse and remain as vapor. Changing the plug opening changes both the flow and F_L.</p>
+<div class="vsim" id="vsim">
+<style>
+.vsim{border:1px solid #d8e1ec;border-radius:12px;background:#f8fafc;padding:16px;margin-bottom:16px;line-height:1.5}
+.vsim .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.vsim .state{font-weight:700;color:#fff;border-radius:999px;padding:4px 14px;background:#15803d}
+.vsim .why{flex:1 1 260px;font-size:.88rem;color:#334155;min-height:2.7em;display:flex;align-items:center}
+.vsim canvas{display:block;width:100%;height:auto;aspect-ratio:900/740;background:#fff;border-radius:8px}
+.vsim .ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:14px}
+.vsim label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.vsim output{font-family:'JetBrains Mono',Consolas,monospace;color:#0369a1}
+.vsim input[type=range]{width:100%;height:28px;margin:0;accent-color:#0284c7;cursor:pointer}
+.vsim .zone{height:6px;border-radius:3px;margin:0 8px}
+.vsim .key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.76rem;color:#475569;margin:5px 8px 0}
+.vsim .key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.vsim .btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:.85rem}
+.vsim .btns span{color:#475569;margin-right:2px}
+.vsim button{font:inherit;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:7px;padding:5px 11px;cursor:pointer}
+.vsim button[aria-pressed=true]{background:#0f1b2d;border-color:#0f1b2d;color:#fff}
+.vsim button:focus-visible,.vsim input:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+.vsim dl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.vsim dl div{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px}
+.vsim dt{font-size:.74rem;color:#64748b}
+.vsim dd{font:600 .95rem 'JetBrains Mono',Consolas,monospace}
+.vsim .note{font-size:.78rem;color:#64748b;margin:12px 0 0}
+@media(max-width:600px){.vsim{padding:12px}.vsim .ctl{grid-template-columns:1fr}.vsim dl{grid-template-columns:1fr 1fr}}
+</style>
+<div class="top"><span class="state" data-k="state" role="status"></span><span class="why" data-k="why"></span></div>
+<canvas role="img" aria-label="Cross-section of a globe valve. Depending on the opening and the outlet pressure it switches between cavitation, where bubbles collapse, and flashing, where vapor remains. Below it is a graph of pressure along the flow path."></canvas>
+<div class="ctl">
+ <div><label for="vs-h">Plug opening <output data-k="h"></output></label>
+  <input type="range" id="vs-h" min="5" max="100" step="1" value="50"></div>
+ <div><label for="vs-p">Outlet pressure P2 <output data-k="p"></output></label>
+  <input type="range" id="vs-p" min="20" max="950" step="5" value="540">
+  <div class="zone"></div>
+  <div class="key"><span><i style="background:#dc2626"></i>Flashing</span><span><i style="background:#f59e0b"></i>Cavitation</span><span><i style="background:#22c55e"></i>Normal</span></div></div>
+</div>
+<div class="btns"><span>Jump to</span><button type="button" data-go="n">Normal</button><button type="button" data-go="c">Cavitation</button><button type="button" data-go="f">Flashing</button>
+<button type="button" data-k="pause">Pause</button></div>
+<div class="btns"><span>Water temperature</span><button type="button" data-t="80">80 °C</button><button type="button" data-t="120">120 °C</button><button type="button" data-t="150">150 °C</button></div>
+<dl>
+ <div><dt>Pressure drop ΔP</dt><dd data-k="dp"></dd></div><div><dt>Choked ΔP</dt><dd data-k="ch"></dd></div>
+ <div><dt>Index σ</dt><dd data-k="sg"></dd></div><div><dt>F_L (assumed)</dt><dd data-k="fl"></dd></div>
+ <div><dt>Relative flow</dt><dd data-k="q"></dd></div>
+</dl>
+<p class="note">P1 is fixed at 1,000 kPa(a). This is a conceptual model to aid understanding, not a design tool. F_L is assumed to change from 0.94 to 0.86 with opening, and cavitation is assumed to begin at 70 % of F_L²(P1 − P_v). In a real valve it can begin earlier. The 85 % line between incipient cavitation and cavitation is for display only. Once the flow is choked, the vena contracta pressure is held at F_F × P_v. The flow characteristic is equal percentage (R = 50), and relative flow takes choked flow at 100 % opening and the same temperature as 100 %. In real piping, changing the opening also changes P1 and P2.</p>
+</div>
+<script>
+(function(){
+const root=document.getElementById('vsim'),cv=root.querySelector('canvas'),g=cv.getContext('2d');
+const $=k=>root.querySelector('[data-k="'+k+'"]'),inH=root.querySelector('#vs-h'),inP=root.querySelector('#vs-p');
+const P1=1000,PC=22064,PV={80:47.4,120:198.7,150:476.2},W=900,H=740,SEAT=268,TRAVEL=42;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a);
+let temp=150,M,paused=false,visible=true,raf=0,last=0,scale=1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- process model: same equations as the article ---- */
+function model(){
+  const h=inH.value/100,P2=+inP.value,Pv=PV[temp],FL=.94-.08*h,FF=.96-.28*Math.sqrt(Pv/PC);
+  const dP=P1-P2,ch=FL*FL*(P1-FF*Pv),choked=dP>=ch,Pvc=choked?FF*Pv:P1-dP/(FL*FL);
+  const r=dP/(FL*FL*(P1-Pv)),flash=P2<=Pv,inten=flash?1:clamp((r-.7)/.3,0,1);
+  const chFull=.86*.86*(P1-FF*Pv);
+  return {h,P2,Pv,FL,dP,ch,choked,Pvc,r,flash,inten,sigma:(P1-Pv)/dP,
+    q:Math.pow(50,h-1)*Math.sqrt(Math.min(dP,ch)/chFull),
+    onset:P1-.7*FL*FL*(P1-Pv),
+    reach:Math.pow(clamp(1-(P2-Pv)/(.4*(P1-Pv)),0,1),2)};
+}
+/* smoothed values used for drawing */
+const V={h:.5,f:0,i:0,reach:0,q:.2,P2:540,Pvc:438,Pv:476.2};
+
+/* ---- geometry ---- */
+const CAV=new Path2D('M-5 245H250C310 245 330 286 392 292H400V268H385C356 266 350 236 350 205V165H548C592 165 602 245 660 245H905V335H660C602 335 562 300 516 268H500V292H510C545 312 540 392 450 392C350 392 330 335 250 335H-5Z');
+const BODY=new Path2D('M225 192H250V222C296 222 308 192 318 168V140H582V152C622 168 624 222 652 222V192H677V388H652V358C596 358 584 418 450 420C322 418 312 358 250 358V388H225Z');
+function plugEdge(h){return mix(47,16,Math.pow(h,.8));}      /* plug half-width at seat level */
+function build(side){
+  const lift=V.h*TRAVEL,e=plugEdge(V.h),gx=450+side*(50+e)/2,gw=Math.max(2.5,(50-e)/2);
+  const pre=[[-20,290,41],[120,290,41],[250,290,41],[345,324,38],[450+side*8-10,345,34],[450+side*26,308,20],[gx,SEAT-1,gw]];
+  const post=side>0?[[528,240-lift*.2,17],[572,232,34],[618,272,46],[680,290,42],[800,290,42],[930,290,42]]
+                   :[[378,238,15],[400,205,24],[480,200,28],[560,212,34],[618,266,46],[690,290,42],[800,290,42],[930,290,42]];
+  const P=pre.concat(post),out=[];let s=0,gate=0;
+  for(let i=0;i<P.length-1;i++){
+    const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];
+    if(i===6)gate=s;
+    for(let k=0;k<14;k++){
+      const t=k/14,cr=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);
+      const p={x:cr(0),y:cr(1),w:mix(b[2],c[2],t)};
+      if(out.length){const o=out[out.length-1];s+=Math.hypot(p.x-o.x,p.y-o.y);}
+      p.s=s;out.push(p);
+    }
+  }
+  out.forEach((p,i)=>{const a=out[Math.max(0,i-1)],b=out[Math.min(out.length-1,i+1)],l=Math.hypot(b.x-a.x,b.y-a.y)||1;p.nx=-(b.y-a.y)/l;p.ny=(b.x-a.x)/l;});
+  return {pts:out,len:s,gate};
+}
+let paths,builtH=-1;
+function at(path,s){
+  const a=path.pts;let lo=0,hi=a.length-1;
+  while(hi-lo>1){const m=(lo+hi)>>1;if(a[m].s<=s)lo=m;else hi=m;}
+  const p=a[lo],n=a[hi],t=clamp((s-p.s)/((n.s-p.s)||1),0,1);
+  return {x:mix(p.x,n.x,t),y:mix(p.y,n.y,t),w:mix(p.w,n.w,t),nx:mix(p.nx,n.nx,t),ny:mix(p.ny,n.ny,t)};
+}
+/* ---- particles ---- */
+let flow=[],bub=[],mist=[],spark=[];
+const pick=()=>Math.random()<.62?1:0;
+for(let i=0;i<150;i++)flow.push({k:pick(),s:Math.random(),o:rnd(-.9,.9)});
+function speed(p,s,path){const base=45+190*Math.sqrt(V.q),v=base*Math.pow(41/Math.max(p.w,6),.75);return Math.min(v,620)*(s>path.gate?1+1.1*V.f:1);}
+let acc=0,accM=0;
+function step(dt){
+  const e=1-Math.exp(-dt*5);
+  V.h=mix(V.h,M.h,1-Math.exp(-dt*12));V.q=mix(V.q,M.q,e);V.i=mix(V.i,M.inten,e);V.reach=mix(V.reach,M.reach,e);
+  V.f=mix(V.f,M.flash?mix(.55,1,clamp((M.Pv-M.P2)/(M.Pv*.6),0,1)):0,e);
+  V.P2=mix(V.P2,M.P2,e*1.6>1?1:e*1.6);V.Pvc=mix(V.Pvc,M.Pvc,e);V.Pv=mix(V.Pv,M.Pv,e);
+  if(!paths||Math.abs(builtH-V.h)>.002){paths=[build(-1),build(1)];builtH=V.h;}
+  for(const f of flow){
+    const pa=paths[f.k];if(f.s<1)f.s*=pa.len;
+    f.s+=speed(at(pa,f.s),f.s,pa)*dt;
+    if(f.s>=pa.len){f.s=1;f.k=pick();f.o=rnd(-.9,.9);}
+  }
+  const qs=.45+.55*Math.sqrt(V.q);
+  acc+=dt*V.i*qs*(150+90*V.f);
+  while(acc>1){acc--;const k=pick(),pa=paths[k];
+    bub.push({k,s:pa.gate+rnd(-4,10),o:rnd(-1,1),r:rnd(1,2),R:rnd(3,8)*(.75+.35*V.i),
+      end:M.flash?1e9:pa.gate+(k?0:115)+rnd(55,120)+V.reach*rnd(120,280),j:rnd(0,6.3)});}
+  bub=bub.filter(b=>{
+    const pa=paths[b.k],p=at(pa,b.s);b.s+=speed(p,b.s,pa)*dt*.8;b.j+=dt*7;
+    b.o+=Math.sin(b.j)*dt*.5;
+    if(M.flash&&b.end<1e9&&b.s<b.end)b.end=1e9;
+    if(M.inten===0&&b.end>b.s+40)b.end=b.s+rnd(17,40);
+    if(!M.flash&&b.end===1e9)b.end=b.s+rnd(10,70);
+    b.r=b.s>b.end-16&&b.end<1e9?Math.max(.5,b.r-dt*70):Math.min(b.R*(1+.5*V.f),b.r+dt*22);
+    if(b.s>=b.end){const q=at(pa,b.s),o=clamp(b.o*1.35,-1,1);
+      if(Math.random()<.55*V.i+.1)spark.push({x:q.x+q.nx*o*q.w,y:q.y+q.ny*o*q.w,t:0,z:rnd(.6,1.25)*(.55+.5*V.i),a:rnd(0,3)});
+      return false;}
+    return b.s<pa.len;});
+  accM+=dt*V.f*85;
+  while(accM>1){accM--;const k=pick();mist.push({k,s:paths[k].gate+rnd(0,14),o:rnd(-.85,.85),r:rnd(5,9),R:rnd(13,30),t:0});}
+  mist=mist.filter(m=>{const pa=paths[m.k];m.s+=speed(at(pa,m.s),m.s,pa)*dt;m.t+=dt;m.r=Math.min(m.R,m.r+dt*30);if(M.flash)m.l=1;else m.l=(m.l??1)-dt*2.5;return m.s<pa.len&&m.l>0;});
+  spark=spark.filter(s=>(s.t+=dt)<.32);
+}
+/* ---- drawing ---- */
+const rgb=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],t))).join(',')+')';
+function txt(s,x,y,c,al,b){const z=Math.max(15,11/scale);g.font=(b?'700 ':'500 ')+z+"px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign=al||'left';
+  g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.9)';g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);}
+function metal(y0,y1){const m=g.createLinearGradient(0,y0,0,y1);m.addColorStop(0,'#cbd2da');m.addColorStop(.5,'#a3adb8');m.addColorStop(1,'#808c99');return m;}
+function steel(x0,x1){const m=g.createLinearGradient(x0,0,x1,0);m.addColorStop(0,'#5b6672');m.addColorStop(.35,'#e2e7ec');m.addColorStop(.6,'#a5afba');m.addColorStop(1,'#4b5560');return m;}
+function box(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h);}
+function draw(){
+  g.setTransform(cv.width/W,0,0,cv.width/W,0,0);g.clearRect(0,0,W,H);
+  /* metal body */
+  g.lineWidth=1.5;g.strokeStyle='#4b5563';
+  g.fillStyle=metal(140,420);g.fill(BODY);g.stroke(BODY);
+  g.save();g.clip(BODY);g.strokeStyle='rgba(51,65,85,.16)';g.lineWidth=1;g.beginPath();for(let x=-60;x<760;x+=11){g.moveTo(x,430);g.lineTo(x+250,180);}g.stroke();g.restore();
+  g.lineWidth=1.5;g.strokeStyle='#4b5563';
+  /* bonnet, yoke, packing */
+  box(312,106,276,34,metal(100,140));box(404,42,92,64,metal(40,106));
+  box(424,48,14,58,'#c69a4b');box(462,48,14,58,'#c69a4b');
+  box(384,26,132,16,metal(26,42));box(372,0,14,42,metal(0,42));box(514,0,14,42,metal(0,42));
+  for(const x of [326,548]){box(x+4,84,6,22,'#8b95a1');box(x,92,14,14,'#c0c8d1');}
+  /* fluid */
+  g.save();g.clip(CAV);
+  const inC=[11,92,160],mid=[28,150,205],outC=[20,108,178],foam=[176,222,232];
+  const L=g.createLinearGradient(0,0,W,0);
+  L.addColorStop(0,rgb(inC,inC,0));L.addColorStop(.36,rgb(inC,mid,.35));L.addColorStop(.52,rgb(mid,[80,190,220],V.i));
+  L.addColorStop(.64,rgb(outC,foam,V.f*.8));L.addColorStop(1,rgb(outC,foam,V.f));
+  g.fillStyle=L;g.fillRect(0,150,W,260);
+  /* lower gallery always stays liquid */
+  g.save();g.beginPath();g.moveTo(324,250);g.lineTo(376,292);g.lineTo(512,292);g.bezierCurveTo(548,312,543,394,450,394);g.lineTo(324,394);g.closePath();g.clip();
+  const lo=g.createLinearGradient(324,0,540,0);lo.addColorStop(0,rgb(inC,mid,.35));lo.addColorStop(1,rgb(mid,mid,0));g.fillStyle=lo;g.fillRect(320,245,230,152);g.restore();
+  /* streaks */
+  g.lineCap='round';
+  for(const f of flow){const pa=paths[f.k],p=at(pa,f.s),v=speed(p,f.s,pa),q=at(pa,Math.max(0,f.s-clamp(v*.075,5,34)));
+    g.strokeStyle='rgba(224,244,255,'+(f.s>pa.gate?.5-.25*V.f:.5)+')';g.lineWidth=1.7;g.beginPath();
+    g.moveTo(q.x+q.nx*f.o*q.w,q.y+q.ny*f.o*q.w);g.lineTo(p.x+p.nx*f.o*p.w,p.y+p.ny*f.o*p.w);g.stroke();}
+  /* vapour */
+  for(const m of mist){const p=at(paths[m.k],m.s);g.fillStyle='rgba(255,255,255,'+(.2*Math.min(1,m.t*6)*(m.l??1))+')';g.beginPath();g.arc(p.x+p.nx*m.o*p.w,p.y+p.ny*m.o*p.w,m.r,0,7);g.fill();}
+  /* implosion glow */
+  const glow=V.i*(1-V.f);
+  if(glow>.02){const cx=590+V.reach*150,R=g.createRadialGradient(cx,278,5,cx,278,95);R.addColorStop(0,'rgba(249,115,22,'+.4*glow+')');R.addColorStop(1,'rgba(249,115,22,0)');g.fillStyle=R;g.fillRect(cx-100,160,200,200);}
+  for(const b of bub){const p=at(paths[b.k],b.s),o=clamp(b.o,-1,1),x=p.x+p.nx*o*p.w,y=p.y+p.ny*o*p.w;
+    g.beginPath();g.arc(x,y,b.r,0,7);g.fillStyle='rgba(235,250,255,.5)';g.fill();g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();}
+  for(const s of spark){const t=s.t/.32,R=(5+15*t)*s.z;g.globalAlpha=1-t;
+    g.strokeStyle='#fdba74';g.lineWidth=1.6;g.beginPath();
+    for(let k=0;k<8;k++){const a=s.a+k*Math.PI/4;g.moveTo(s.x+Math.cos(a)*R*.35,s.y+Math.sin(a)*R*.35);g.lineTo(s.x+Math.cos(a)*R,s.y+Math.sin(a)*R);}g.stroke();
+    g.fillStyle='#fff7ed';g.beginPath();g.arc(s.x,s.y,4.5*s.z*(1-t),0,7);g.fill();g.globalAlpha=1;}
+  g.restore();
+  g.lineWidth=1.5;g.strokeStyle='#4b5563';g.stroke(CAV);
+  /* transparent pipe walls */
+  for(const x of [0,677])for(const y of [235,335]){g.fillStyle='rgba(186,206,224,.65)';g.fillRect(x,y,x?W-x:225,10);g.strokeStyle='#94a3b8';g.lineWidth=1;g.strokeRect(x,y,x?W-x:225,10);}
+  /* seat ring */
+  g.strokeStyle='#334155';g.lineWidth=1.5;box(376,264,24,30,steel(370,404));box(500,264,24,30,steel(496,530));
+  /* plug and stem */
+  const y=SEAT-V.h*TRAVEL,e=plugEdge(V.h);
+  g.fillStyle=steel(438,462);g.fillRect(439,0,22,y-44);g.strokeRect(439,-3,22,y-41);
+  g.beginPath();g.moveTo(439,y-50);g.lineTo(461,y-50);g.lineTo(500,y-40);g.lineTo(507,y-34);g.lineTo(507,y-8);g.lineTo(498,y);
+  g.bezierCurveTo(490,y+16,474,y+34,462,y+40);g.lineTo(438,y+40);g.bezierCurveTo(426,y+34,410,y+16,402,y);g.lineTo(393,y-8);g.lineTo(393,y-34);g.lineTo(400,y-40);g.closePath();
+  g.fillStyle=steel(393,507);g.fill();g.stroke();
+  /* labels */
+  txt('Inlet P1',20,222,'#0f172a','left',1);txt('1,000 kPa',20,362+Math.max(0,11/scale-15),'#475569');
+  txt('Outlet P2',880,222,'#0f172a','right',1);txt(Math.round(M.P2)+' kPa',880,362+Math.max(0,11/scale-15),'#475569','right');
+  txt('Plug',300,72,'#334155','right');g.strokeStyle='#64748b';g.lineWidth=1.2;g.beginPath();g.moveTo(304,70);g.lineTo(410,y-24);g.stroke();g.fillStyle='#334155';g.beginPath();g.arc(410,y-24,3,0,7);g.fill();
+  if(V.i*(1-V.f)>.35){txt('Bubbles collapse',890,182,'#c2410c','right',1);g.strokeStyle='#ea580c';g.beginPath();g.moveTo(720,190);g.lineTo(625+V.reach*60,262);g.stroke();}
+  else if(V.f>.35)txt('Remains as vapor',890,182,'#b91c1c','right',1);
+  chart();
+}
+function chart(){
+  const T=450,B=706,Y=p=>B-(B-T)*p/1050,vx=512,z=Math.max(15,11/scale);
+  g.fillStyle='#f8fafc';g.fillRect(0,432,W,H-432);
+  g.fillStyle='rgba(245,158,11,.13)';g.fillRect(20,Y(V.Pv),W-40,B-Y(V.Pv));
+  g.strokeStyle='#64748b';g.lineWidth=1.2;g.beginPath();g.moveTo(20,T-6);g.lineTo(20,B);g.lineTo(880,B);g.stroke();
+  g.setLineDash([4,4]);g.strokeStyle='#cbd5e1';g.beginPath();g.moveTo(vx,425);g.lineTo(vx,B);g.stroke();
+  g.setLineDash([8,5]);g.strokeStyle='#d97706';g.lineWidth=2;g.beginPath();g.moveTo(20,Y(V.Pv));g.lineTo(880,Y(V.Pv));g.stroke();g.setLineDash([]);
+  const c=M.flash?'#dc2626':'#0284c7',a=Y(P1),v=Y(V.Pvc),o=Y(V.P2);
+  const L=new Path2D('M20 '+a+'H380C450 '+a+' 470 '+v+' '+vx+' '+v+'C575 '+v+' 590 '+o+' 700 '+o+'H880'),yv=Y(V.Pv);
+  /* part of the curve below the vapour pressure */
+  const under=new Path2D(L);under.lineTo(880,yv);under.lineTo(20,yv);under.closePath();
+  g.save();g.beginPath();g.rect(20,yv,W-40,B-yv);g.clip();g.fillStyle=M.flash?'rgba(220,38,38,.38)':'rgba(234,88,12,.6)';g.fill(under);g.restore();
+  g.strokeStyle=c;g.lineWidth=3.5;g.stroke(L);
+  g.save();g.beginPath();g.rect(20,yv,W-40,B-yv);g.clip();g.strokeStyle=M.flash?'#dc2626':'#ea580c';g.lineWidth=5;g.stroke(L);g.restore();
+  g.fillStyle=c;g.beginPath();g.arc(vx,v,6,0,7);g.fill();
+  txt('P1',30,a+22,'#0f172a','left',1);
+  txt('P2',872,o-9,c,'right',1);
+  txt('Vapor pressure Pv '+Math.round(M.Pv),30,Y(V.Pv)-8,'#b45309');
+  const hit=v<yv-3&&v+z+12>yv;  /* label below the dip would sit on the vapour-pressure line */
+  txt((hit&&z>20?'':'Vena contracta ')+'Pvc '+Math.round(M.Pvc),hit?448:vx+12,M.flash?yv-9:hit?Math.min(v+5,yv-9):Math.min(B-4,v+z+5),'#0f172a',hit?'right':'left');
+  txt('Average pressure along the flow path (kPa abs)',450,Math.min(H-4,B+z+6),'#475569','center');
+}
+/* ---- UI ---- */
+const n0=v=>Math.round(v).toLocaleString('en-US');
+function ui(){
+  M=model();
+  let s,c,w;
+  if(M.flash){s='Flashing';c='#b91c1c';w='P2 is at or below the vapor pressure. The bubbles cannot collapse; they remain as vapor and flow on at high velocity.';}
+  else if(M.r>=.85){s='Cavitation';c='#c2410c';w=M.Pvc>=M.Pv?'The average vena contracta pressure is still above the vapor pressure, but the local pressure inside eddies falls below it, so bubbles form actively and collapse downstream.':(M.choked?'The flow is choked. ':'')+'The vena contracta pressure falls below the vapor pressure and bubbles form. As the pressure recovers above the vapor pressure, they collapse downstream.';}
+  else if(M.r>=.7){s='Incipient cavitation';c='#b45309';w='The average pressure is above the vapor pressure, but the local pressure inside eddies drops first and bubbles begin to form.';}
+  else{s='Normal (liquid)';c='#15803d';w='The pressure drop is below the starting point of this model, so no cavitation is assumed. The real starting point differs from valve to valve.';}
+  if($('state').textContent!==s)$('state').textContent=s;$('state').style.background=c;$('why').textContent=w;
+  $('h').textContent=inH.value+' %';$('p').textContent=n0(M.P2)+' kPa(a)';
+  $('dp').textContent=n0(M.dP)+' kPa';$('ch').textContent=n0(M.ch)+' kPa';$('sg').textContent=M.sigma.toFixed(2);$('fl').textContent=M.FL.toFixed(2);
+  $('q').textContent=(M.q*100).toFixed(M.q<.1?1:0)+' %';
+  const pc=p=>clamp((p-20)/930*100,0,100)+'%',a=pc(M.Pv),b=pc(M.onset);
+  root.querySelector('.zone').style.background='linear-gradient(90deg,#dc2626 '+a+',#f59e0b '+a+' '+b+',#22c55e '+b+')';
+  root.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.t===temp));
+  if(still||paused)settle();
+}
+function settle(){for(let i=0;i<150;i++)step(.03);draw();}
+function size(){const w=cv.clientWidth||W;scale=w/W;cv.width=Math.round(w*Math.min(2,devicePixelRatio||1));cv.height=Math.round(cv.width*H/W);if(paths)draw();}
+function loop(t){raf=0;if(paused||still||!visible)return;const dt=clamp((t-last)/1000,0,.04);/* the first frame can be stamped before go() */last=t;step(dt);draw();raf=requestAnimationFrame(loop);}
+function go(){if(!raf&&!paused&&!still&&visible){last=performance.now();raf=requestAnimationFrame(loop);}}
+inH.addEventListener('input',ui);inP.addEventListener('input',ui);
+root.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{temp=+b.dataset.t;ui();}));
+root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.go;inP.value=k==='n'?M.onset+80:k==='c'?Math.max(M.Pv+20,P1-M.ch-5):M.Pv*.5;ui();}));
+const pb=$('pause');if(still)pb.hidden=true;
+pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'Play':'Pause';go();});
+ui();size();settle();
+if('ResizeObserver' in window)new ResizeObserver(size).observe(cv);else addEventListener('resize',size);
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;go();}).observe(cv);
+go();
+})();
+</script>
+<blockquote>Flashing is set by the downstream pressure, so no trim can eliminate it. Cavitation can be prevented by design.</blockquote>
+<h2 id="s2">2. How to predict it</h2>
+<h3>Pressure recovery factor F_L</h3>
+<p>F_L describes how much pressure the valve recovers. <strong>The closer it is to 1, the smaller the recovery</strong>: cavitation starts later and the choked pressure drop is larger. At rated opening, globe valves are typically around 0.8–0.9 and butterfly valves around 0.5–0.7, and the value usually rises as the opening gets smaller. Valves with a low F_L, such as butterfly and ball valves, recover more pressure, so for the same pressure drop their vena contracta pressure falls further. Rotary valves differ from one design to another, so judge by the F_L value. For real calculations, use <strong>the manufacturer's value for that valve at that opening</strong>.</p>
+<h3>Choked flow (IEC 60534-2-1 / ISA-75.01.01)</h3>
+<p>With fixed inlet conditions, there is a limit beyond which lowering the outlet pressure and increasing the pressure drop no longer increases the flow.</p>
+<pre>ΔP_choked = F_L² × (P1 − F_F × P_v)
+F_F       = 0.96 − 0.28 × √(P_v / P_c)</pre>
+<p>P1 is the absolute inlet pressure and P_c is the critical pressure of the fluid. If the valve is installed with reducers, replace F_L with F_LP / F_P (F_P is the piping geometry factor; F_LP is the pressure recovery factor including the reducers).</p>
+<div class="tn-box"><b class="tn-box-title">Caution</b><p><strong>Not choked does not mean safe.</strong> Cavitation noise and damage begin before the pressure drop reaches the choked value. F_L is for finding the flow limit; it is not a damage limit.</p></div>
+<h3>Cavitation index σ (ISA-RP75.23)</h3>
+<pre>σ = (P1 − P_v) / (P1 − P2)</pre>
+<p><strong>The larger σ is, the safer.</strong> The manufacturer's recommended value for the valve (σ_mr) applies to the size and pressure that were tested. Correct it for the size and pressure of the actual valve, then check that the operating σ is at or above it. No single acceptance limit applies to every valve. For reference, the pressure ratio used in the IEC documents, x_F = ΔP / (P1 − P_v), is the reciprocal of σ.</p>
+<h2 id="s3">3. Worked example</h2>
+<p>Water at 80 °C, P1 = 1,000 kPa(a), P2 = 300 kPa(a). Here P_v ≈ 47.4 kPa(a) and P_c = 22,064 kPa(a).</p>
+<ul><li>F_F = 0.96 − 0.28 × √(47.4 / 22,064) ≈ 0.947</li><li>σ = (1,000 − 47.4) / 700 ≈ 1.36</li></ul>
+<div class="tn-table"><table><tr><th>Valve</th><th>F_L (assumed for this example)</th><th>ΔP_choked</th><th>At the actual ΔP of 700 kPa</th></tr><tr><td>Globe</td><td>0.90</td><td>about 774 kPa</td><td>Just short of choked (about 90 % of ΔP_choked); cavitation is a concern (check σ_mr)</td></tr><tr><td>Butterfly</td><td>0.68</td><td>about 442 kPa</td><td>Choked (about 158 % of ΔP_choked); very severe cavitation is a concern</td></tr></table></div>
+<p>The conditions are identical, but the results are not. Nor can we say that the globe valve is fine because it is not choked. Its average P_vc is 1,000 − 700 / 0.90² ≈ 136 kPa(a), which is above P_v, but σ is as low as 1.36, so local cavitation must be suspected.</p>
+<h3>Changing the conditions</h3>
+<div class="tn-table"><table><tr><th>Option</th><th>σ</th><th>Remarks</th></tr><tr><td>As is</td><td>1.36</td><td></td></tr><tr><td>Move the valve 10 m lower (P1 and P2 both rise by about 95 kPa; ΔP stays at 700 kPa)</td><td>about 1.50</td><td>Ignores the change in pipe friction loss</td></tr><tr><td>Two-stage letdown (1,000 → 550 → 300 kPa)</td><td>stage 1 about 2.12, stage 2 about 2.01</td><td>σ rises at each stage (check the allowable values separately)</td></tr></table></div>
+<p>Be careful when a <strong>fixed orifice</strong> serves as one of the two stages. The pressure drop across an orifice is proportional to the square of the flow, so at low flow almost all of the drop falls back on the valve. The orifice itself can also cavitate, so check the valve and the orifice each against its own limit.</p>
+<h2 id="s4">4. Countermeasures</h2>
+<h3>① Start with the process and the layout</h3>
+<ul><li>Move the valve to a point of <strong>higher static pressure</strong>, such as a lower elevation. P1 and P2 rise together and σ increases.</li><li>Check that the pump head does not carry excessive margin. The valve has to burn off all of the surplus head.</li><li>Where possible, reduce the pressure where the liquid is cooler (upstream of a heater, downstream of a cooler) to lower P_v.</li></ul>
+<h3>② Valve and trim</h3>
+<div class="tn-table"><table><tr><th>Severity</th><th>Options</th></tr><tr><td>Incipient or mild</td><td>Globe valve with a high F_L, hardened trim</td></tr><tr><td>Moderate</td><td>Drilled-hole cage (jets collide at the center); follow the manufacturer's specified flow direction</td></tr><tr><td>Severe</td><td>Multistage trim (splits the pressure drop into several steps), stacked-disk trim</td></tr><tr><td>Flashing</td><td>Angle valve, hardened material, enlarged outlet, control of downstream velocity</td></tr></table></div>
+<p>With <strong>slurry or fluids that carry solids</strong>, small holes and narrow passages can plug. In that case, consider trim designed for dirty service or an angle valve.</p>
+<h3>③ Material</h3>
+<p>Typical choices are Stellite hardfacing, hardened stainless steel such as 440C, and tungsten carbide. They extend the service life, but <strong>the cause remains</strong>.</p>
+<h2 id="s5">5. What to look for in the field</h2>
+<ul><li><strong>Sound:</strong> irregular noise, like flowing gravel or sand</li><li><strong>Vibration:</strong> check the piping downstream of the valve, and look for loosened positioner connections</li><li><strong>Inspection:</strong> photograph where the pitting is on the plug, seat, cage and downstream body</li><li><strong>Operating data:</strong> find the opening and flow at which the problem occurs, and P1, P2 and temperature at that moment</li></ul>
+<div class="tn-box"><b class="tn-box-title">Not the same as pump cavitation</b><p>Pump cavitation is mainly a matter of insufficient NPSH on the suction side. Valve cavitation is a matter of pressure drop and recovery inside the valve. The phenomenon is the same, but the remedies are different.</p></div>
+<h2 id="s6">6. Datasheet checklist</h2>
+<ul><li class="tn-check">☐ Are P1, P2 and temperature given for each of the minimum, normal and maximum flows? (The pressure drop is often largest at low flow.)</li><li class="tn-check">☐ Have off-design conditions such as commissioning and startup been reviewed?</li><li class="tn-check">☐ Are P_v and P_c of the fluid correct? (For mixtures, confirm with the process engineer.)</li><li class="tn-check">☐ Have F_L, σ_mr and the predicted noise been obtained from the manufacturer?</li><li class="tn-check">☐ Have solids and the risk of trim plugging been checked?</li><li class="tn-check">☐ Have piping geometry effects such as reducers been included?</li></ul>
+<h2 id="s7">Closing</h2>
+<p>Cavitation is not a problem of the valve alone. It is <strong>the combined result of pump head, piping layout and operating range</strong>. One question from the instrument engineer to the process and piping engineers at the datasheet stage can save several trim replacements later.</p>
+</article>
+<a class="tn-tool" href="../../control_valve_sizing.html"><span><small>Related tool · FV-101</small><b>Control Valve Sizing Studio</b></span><span class="tn-tool-go">Open the tool →</span></a>
+<p class="tn-note">This article summarizes general engineering knowledge. For actual design, follow the applicable codes, project specifications and manufacturer data.</p>
+<a class="tn-back" href="../../instrument/notes/index.html">← All technical notes</a>
+</div>
+</main>
+<footer class="sj-suite-footer"><div class="sj-suite-footer-inner"><span>TRAVEL P.E. (Travel P.E.) · Category 02: Instrumentation · Technical Notes</span><span class="sj-suite-footer-credit">produced by Travel P.E.</span></div></footer>
+</body>
+</html>

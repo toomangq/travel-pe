@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기술 노트 · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <meta name="description" content="TRAVEL P.E. (트래블기술사) 기술 노트 — 현장에서 만나는 계측제어 문제를 원리, 계산, 대책 순서로 정리한 글 | produced by Travel P.E." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared-theme.css" />
+  <link rel="stylesheet" href="../../assets/travel.css" />
+  <link rel="stylesheet" href="../../assets/instrument.css" />
+  <script src="../../assets/i18n/en-portal.js"></script>
+  <script src="../../assets/i18n.js"></script>
+</head>
+<body>
+  <nav class="sj-portal-bar" aria-label="TRAVEL P.E. Main Navigation">
+    <div class="sj-portal-bar-inner">
+      <div class="sj-portal-left">
+        <a href="../../index.html" class="sj-portal-brand">
+          <span class="sj-portal-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8" />
+              <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.3" fill="#38bdf8" />
+            </svg>
+          </span>
+          <span>TRAVEL P.E.</span>
+          <span class="sj-portal-brand-sub">(트래블기술사)</span>
+        </a>
+        <span class="sj-portal-sep" aria-hidden="true"></span>
+        <span class="sj-portal-cat">02 · 계측제어</span>
+      </div>
+
+      <div class="sj-portal-nav" role="menubar">
+        <a href="../../index.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">MAIN</span>
+          <span>Home</span>
+        </a>
+        <a href="../../travel.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">01</span>
+          <span>여행</span>
+        </a>
+        <a href="../../instrumentation.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">02</span>
+          <span>계측제어</span>
+        </a>
+        <span class="sj-nav-divider" aria-hidden="true"></span>
+        <a href="../tools/index.html" class="sj-nav-link" role="menuitem">
+          <span class="sj-nav-tag">TOOL</span>
+          <span>Instrument Tool</span>
+        </a>
+        <a href="index.html" class="sj-nav-link active" role="menuitem" aria-current="page">
+          <span class="sj-nav-tag">NOTE</span>
+          <span>기술 노트</span>
+        </a>
+      </div>
+
+      <div class="sj-portal-credit" aria-label="Author attribution">
+        <span class="sj-portal-credit-dot" aria-hidden="true"></span>
+        <span>produced by Travel P.E.</span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-travel" aria-label="기술 노트">
+    <div class="hero-inner is-compact">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="현재 위치">
+          <a href="../../index.html">Home</a><span class="sep">›</span>
+          <a href="../../instrumentation.html">02 계측제어</a><span class="sep">›</span>
+          <span aria-current="page">기술 노트</span>
+        </nav>
+        <h1 class="hero-title">
+          기술 노트
+          <span class="hero-title-sub">현장에서 만나는 계측제어 문제를 풀어 쓴 글</span>
+        </h1>
+        <p class="hero-desc">현장에서 자주 만나는 계측제어 문제를 원리, 계산, 대책 순서로 정리한 글입니다. 움직이는 그림으로 현상을 직접 확인할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="tools-section">
+    <div class="category-header">
+      <div>
+        <div class="category-kicker">02-B · TECHNICAL NOTES</div>
+        <h2 class="category-title" id="notes-title"><span>기술 노트</span><span class="category-count" id="tech-notes-count">0</span></h2>
+        <p class="category-subtitle">카드를 누르면 글이 열립니다. 모든 글은 한국어와 영어로 읽을 수 있습니다.</p>
+      </div>
+      <nav class="category-tabs" aria-label="계측제어 갈래">
+        <a class="cat-tab" href="../tools/index.html">Instrument Tool</a>
+        <a class="cat-tab active" href="index.html" aria-current="page">기술 노트</a>
+      </nav>
+    </div>
+
+    <!-- cards come from ../posts.js (scripts/publish_tech.py <slug>) -->
+    <div class="tn-grid" id="tech-notes-grid" data-root="../../"></div>
+    <p class="tn-empty" id="tech-notes-empty" hidden>아직 올린 글이 없습니다.</p>
+    <noscript><p class="tn-empty">글 목록은 JavaScript를 켜야 보입니다. / Turn on JavaScript to see the list of notes.</p></noscript>
+
+    <div class="architecture-strip">
+      <div class="arch-left">
+        <span class="arch-badge">02-B · NOTE</span>
+        <span>모든 글은 일반 엔지니어링 지식을 정리한 것입니다. 실제 설계에는 적용 규격, 프로젝트 사양, 제조사 자료를 확인하십시오.</span>
+      </div>
+      <div class="arch-right"><a href="../../instrumentation.html" style="color:inherit;">← 02 계측제어로</a></div>
+    </div>
+  </main>
+
+  <footer class="sj-suite-footer">
+    <div class="sj-suite-footer-inner">
+      <span>TRAVEL P.E. (트래블기술사) · Category 02: 계측제어 · 기술 노트</span>
+      <span class="sj-suite-footer-credit">produced by Travel P.E.</span>
+    </div>
+  </footer>
+
+  <script src="../posts.js"></script>
+  <script src="../../assets/instrument-notes.js"></script>
+  <script src="../../assets/admin.js"></script>
+</body>
+</html>

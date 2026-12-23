@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컨트롤 밸브 캐비테이션 · 기술 노트 · 2. 계측제어 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta name="description" content="자갈 굴러가는 소리의 정체, 그리고 계장 엔지니어가 할 수 있는 일 — TRAVEL P.E. 기술 노트">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared-theme.css">
+<link rel="stylesheet" href="../../assets/instrument.css">
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+<script src="../../assets/i18n/en-portal.js"></script>
+<script src="../../assets/i18n.js"></script>
+</head>
+<body class="tn-page">
+<nav class="sj-portal-bar" aria-label="TRAVEL P.E. Main Navigation"><div class="sj-portal-bar-inner">
+<div class="sj-portal-left"><a href="../../index.html" class="sj-portal-brand"><span class="sj-portal-brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8"/><line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6"/><circle cx="12" cy="12" r="2.3" fill="#38bdf8"/></svg></span><span>TRAVEL P.E.</span><span class="sj-portal-brand-sub">(트래블기술사)</span></a><span class="sj-portal-sep" aria-hidden="true"></span><span class="sj-portal-cat">02 · 계측제어</span></div>
+<div class="sj-portal-nav"><a href="../../index.html" class="sj-nav-link"><span class="sj-nav-tag">MAIN</span><span>Home</span></a><a href="../../travel.html" class="sj-nav-link"><span class="sj-nav-tag">01</span><span>여행</span></a><a href="../../instrumentation.html" class="sj-nav-link"><span class="sj-nav-tag">02</span><span>계측제어</span></a><span class="sj-nav-divider" aria-hidden="true"></span><a href="../../instrument/tools/index.html" class="sj-nav-link"><span class="sj-nav-tag">TOOL</span><span>Instrument Tool</span></a><a href="../../instrument/notes/index.html" class="sj-nav-link active"><span class="sj-nav-tag">NOTE</span><span>기술 노트</span></a></div>
+<div class="sj-portal-credit"><span class="sj-portal-credit-dot" aria-hidden="true"></span><span>produced by Travel P.E.</span></div>
+</div></nav>
+<header class="tn-head"><div class="tn-wrap">
+<nav class="tn-crumbs" aria-label="현재 위치"><a href="../../index.html">Home</a><span>›</span><a href="../../instrumentation.html">02 계측제어</a><span>›</span><a href="../../instrument/notes/index.html">기술 노트</a><span>›</span><span aria-current="page" data-i18n-skip>컨트롤 밸브 캐비테이션</span></nav>
+<div class="tn-kicker">Control Valve</div>
+<h1 data-i18n-skip>컨트롤 밸브 캐비테이션</h1>
+<p class="tn-sub" data-i18n-skip>자갈 굴러가는 소리의 정체, 그리고 계장 엔지니어가 할 수 있는 일</p>
+<div class="tn-info"><span>2026-12-23</span><span>읽는 시간 약 7분</span><span class="tn-tag">Cavitation</span><span class="tn-tag">Flashing</span><span class="tn-tag">IEC 60534</span></div>
+</div></header>
+<main class="tn-wrap tn-layout">
+<nav class="tn-toc" aria-label="목차"><b>목차</b><ol data-i18n-skip><li><a href="#s1">1. 왜 생기는가</a></li><li><a href="#s2">2. 어떻게 예측하는가</a></li><li><a href="#s3">3. 계산 예제</a></li><li><a href="#s4">4. 대책</a></li><li><a href="#s5">5. 현장에서 보는 법</a></li><li><a href="#s6">6. 데이터시트 체크리스트</a></li><li><a href="#s7">마무리</a></li></ol></nav>
+<div class="tn-main">
+<article class="tn-article" lang="ko" data-i18n-skip>
+<p>현장에서 컨트롤 밸브가 <strong>자갈이 지나가는 듯한 소리</strong>를 낸다면 캐비테이션(cavitation, 공동현상)을 먼저 의심합니다. 소음으로 끝나지 않습니다. 심하면 몇 주에서 몇 달 만에 플러그와 시트가 곰보처럼 파이고, 누설과 제어 불량, 배관 진동으로 번집니다.</p>
+<div class="tn-box"><b class="tn-box-title">세 줄 요약</b><ul><li>밸브 안에서 압력이 증기압 아래로 떨어졌다가 <strong>증기압 위로 다시 회복되면</strong> 캐비테이션, <strong>출구에서도 증기압 이하에 머물면</strong> 플래싱입니다.</li><li>같은 공정 조건이라도 <strong>밸브 형식(F_L)</strong>에 따라 결과가 크게 달라집니다.</li><li>대책의 순서는 조건 바꾸기 → 밸브·트림 선정 → 재질 보강입니다. 단단한 재질은 시간을 벌어줄 뿐입니다.</li></ul></div>
+<h2 id="s1">1. 왜 생기는가</h2>
+<p>액체가 밸브의 좁은 틈을 지날 때 속도는 빨라지고 압력은 떨어집니다. 압력이 가장 낮은 지점은 오리피스 바로 뒤의 <strong>축류부(vena contracta)</strong>입니다. 이후 유로가 넓어지면 속도가 줄면서 압력이 일부 되돌아옵니다. 이것이 <strong>압력 회복</strong>입니다.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="밸브를 지나는 액체의 압력 변화" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14">
+  <rect width="760" height="360" rx="10" fill="#f8fafc"/>
+  <line x1="60" y1="300" x2="730" y2="300" stroke="#64748b"/>
+  <line x1="60" y1="30" x2="60" y2="300" stroke="#64748b"/>
+  <text x="68" y="40" fill="#475569">압력</text>
+  <text x="730" y="322" text-anchor="end" fill="#475569">유동 방향 →</text>
+  <line x1="300" y1="40" x2="300" y2="300" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text x="300" y="322" text-anchor="middle" fill="#475569">교축부</text>
+  <line x1="360" y1="40" x2="360" y2="300" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text x="366" y="340" text-anchor="middle" fill="#475569">축류부</text>
+  <line x1="60" y1="220" x2="730" y2="220" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="724" y="213" text-anchor="end" fill="#b45309">증기압 Pv</text>
+  <path d="M60 80 H240 C300 82 320 270 360 270 C420 270 450 165 560 160 H730" fill="none" stroke="#0284c7" stroke-width="3.5"/>
+  <path d="M360 270 C400 270 430 256 560 254 H730" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="3 4"/>
+  <text x="90" y="70" fill="#0f172a">P1 (입구)</text>
+  <text x="600" y="150" fill="#0369a1">캐비테이션: P2 &gt; Pv</text>
+  <text x="600" y="276" fill="#b91c1c">플래싱: P2 ≤ Pv</text>
+  <text x="374" y="290" fill="#0f172a">Pvc</text>
+  <g fill="none" stroke="#0369a1" stroke-width="1.5"><circle cx="345" cy="245" r="5"/><circle cx="366" cy="252" r="7"/><circle cx="388" cy="240" r="5"/></g>
+  <text x="396" y="196" fill="#475569">기포 붕괴 ✱</text>
+</svg></figure>
+<p>축류부 압력(P_vc)이 액체의 증기압(P_v)보다 낮아지면 기포가 본격적으로 생깁니다. 다만 소용돌이 속 국부 압력은 평균보다 더 낮아서, <strong>평균 P_vc가 P_v보다 높을 때도</strong> 캐비테이션이 시작될 수 있습니다. 그다음은 출구 압력(P2)이 결정합니다.</p>
+<div class="tn-table"><table><tr><th>구분</th><th>조건 (평균 압력 기준)</th><th>기포의 운명</th><th>손상 모습</th></tr><tr><td>캐비테이션</td><td>P_vc &lt; P_v &lt; P2</td><td>하류에서 붕괴</td><td>거칠고 스펀지 같은 피팅</td></tr><tr><td>플래싱</td><td>P_vc &lt; P_v, P2 ≤ P_v</td><td>증기로 남음</td><td>매끈하게 깎인 침식 홈</td></tr></table></div>
+<p>기포가 금속 표면 가까이에서 붕괴하면 <strong>마이크로제트와 충격파</strong>가 생깁니다. 이 충격이 반복되면 금속이 피로해져 떨어져 나가고, 보호 산화막이 벗겨지면서 부식까지 겹칩니다.</p>
+<h3>직접 움직여 보기</h3>
+<p>먼저 <strong>[정상]</strong> 버튼을 누른 뒤 출구 압력 P2를 천천히 낮춰 보세요. 정상 → 캐비테이션 시작 → 캐비테이션 → 플래싱으로 바뀝니다. P2가 증기압 P_v 아래로 내려가는 순간, 하류에서 터지던 기포가 터지지 않고 증기로 남습니다. 개도율을 바꾸면 유량과 F_L이 함께 변합니다.</p>
+<div class="vsim" id="vsim">
+<style>
+.vsim{border:1px solid #d8e1ec;border-radius:12px;background:#f8fafc;padding:16px;margin-bottom:16px;line-height:1.5}
+.vsim .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.vsim .state{font-weight:700;color:#fff;border-radius:999px;padding:4px 14px;background:#15803d}
+.vsim .why{flex:1 1 260px;font-size:.88rem;color:#334155;min-height:2.7em;display:flex;align-items:center}
+.vsim canvas{display:block;width:100%;height:auto;aspect-ratio:900/740;background:#fff;border-radius:8px}
+.vsim .ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:14px}
+.vsim label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.vsim output{font-family:'JetBrains Mono',Consolas,monospace;color:#0369a1}
+.vsim input[type=range]{width:100%;height:28px;margin:0;accent-color:#0284c7;cursor:pointer}
+.vsim .zone{height:6px;border-radius:3px;margin:0 8px}
+.vsim .key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.76rem;color:#475569;margin:5px 8px 0}
+.vsim .key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.vsim .btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:.85rem}
+.vsim .btns span{color:#475569;margin-right:2px}
+.vsim button{font:inherit;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:7px;padding:5px 11px;cursor:pointer}
+.vsim button[aria-pressed=true]{background:#0f1b2d;border-color:#0f1b2d;color:#fff}
+.vsim button:focus-visible,.vsim input:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+.vsim dl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.vsim dl div{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px}
+.vsim dt{font-size:.74rem;color:#64748b}
+.vsim dd{font:600 .95rem 'JetBrains Mono',Consolas,monospace}
+.vsim .note{font-size:.78rem;color:#64748b;margin:12px 0 0}
+@media(max-width:600px){.vsim{padding:12px}.vsim .ctl{grid-template-columns:1fr}.vsim dl{grid-template-columns:1fr 1fr}}
+</style>
+<div class="top"><span class="state" data-k="state" role="status"></span><span class="why" data-k="why"></span></div>
+<canvas role="img" aria-label="글로브 밸브 단면. 개도와 출구 압력에 따라 기포가 붕괴하는 캐비테이션과 증기가 남는 플래싱이 바뀝니다. 아래는 위치별 압력 그래프입니다."></canvas>
+<div class="ctl">
+ <div><label for="vs-h">플러그 개도율 <output data-k="h"></output></label>
+  <input type="range" id="vs-h" min="5" max="100" step="1" value="50"></div>
+ <div><label for="vs-p">출구 압력 P2 <output data-k="p"></output></label>
+  <input type="range" id="vs-p" min="20" max="950" step="5" value="540">
+  <div class="zone"></div>
+  <div class="key"><span><i style="background:#dc2626"></i>플래싱</span><span><i style="background:#f59e0b"></i>캐비테이션</span><span><i style="background:#22c55e"></i>정상</span></div></div>
+</div>
+<div class="btns"><span>바로 보기</span><button type="button" data-go="n">정상</button><button type="button" data-go="c">캐비테이션</button><button type="button" data-go="f">플래싱</button>
+<button type="button" data-k="pause">일시정지</button></div>
+<div class="btns"><span>물 온도</span><button type="button" data-t="80">80 °C</button><button type="button" data-t="120">120 °C</button><button type="button" data-t="150">150 °C</button></div>
+<dl>
+ <div><dt>차압 ΔP</dt><dd data-k="dp"></dd></div><div><dt>초크 차압</dt><dd data-k="ch"></dd></div>
+ <div><dt>지수 σ</dt><dd data-k="sg"></dd></div><div><dt>F_L (가정)</dt><dd data-k="fl"></dd></div>
+ <div><dt>상대 유량</dt><dd data-k="q"></dd></div>
+</dl>
+<p class="note">P1 = 1,000 kPa(a) 고정. 이해를 돕는 개념 모형이며 설계용이 아닙니다. F_L은 개도에 따라 0.94 → 0.86으로 변한다고 가정했고, 캐비테이션 시작점은 F_L²(P1 − P_v)의 70 %로 잡았습니다. 실제 밸브에서는 이보다 일찍 시작될 수 있습니다. '캐비테이션 시작'과 '캐비테이션'을 나누는 85 %는 표시용 경계입니다. 초크 이후 축류부 압력은 F_F × P_v로 고정했습니다. 유량 특성은 등비율(R = 50)이고, 상대 유량은 같은 온도에서 개도 100 %·초크일 때를 100 %로 본 값입니다. 실제 배관에서는 개도를 바꾸면 P1·P2도 함께 변합니다.</p>
+</div>
+<script>
+(function(){
+const root=document.getElementById('vsim'),cv=root.querySelector('canvas'),g=cv.getContext('2d');
+const $=k=>root.querySelector('[data-k="'+k+'"]'),inH=root.querySelector('#vs-h'),inP=root.querySelector('#vs-p');
+const P1=1000,PC=22064,PV={80:47.4,120:198.7,150:476.2},W=900,H=740,SEAT=268,TRAVEL=42;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a);
+let temp=150,M,paused=false,visible=true,raf=0,last=0,scale=1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- process model: same equations as the article ---- */
+function model(){
+  const h=inH.value/100,P2=+inP.value,Pv=PV[temp],FL=.94-.08*h,FF=.96-.28*Math.sqrt(Pv/PC);
+  const dP=P1-P2,ch=FL*FL*(P1-FF*Pv),choked=dP>=ch,Pvc=choked?FF*Pv:P1-dP/(FL*FL);
+  const r=dP/(FL*FL*(P1-Pv)),flash=P2<=Pv,inten=flash?1:clamp((r-.7)/.3,0,1);
+  const chFull=.86*.86*(P1-FF*Pv);
+  return {h,P2,Pv,FL,dP,ch,choked,Pvc,r,flash,inten,sigma:(P1-Pv)/dP,
+    q:Math.pow(50,h-1)*Math.sqrt(Math.min(dP,ch)/chFull),
+    onset:P1-.7*FL*FL*(P1-Pv),
+    reach:Math.pow(clamp(1-(P2-Pv)/(.4*(P1-Pv)),0,1),2)};
+}
+/* smoothed values used for drawing */
+const V={h:.5,f:0,i:0,reach:0,q:.2,P2:540,Pvc:438,Pv:476.2};
+
+/* ---- geometry ---- */
+const CAV=new Path2D('M-5 245H250C310 245 330 286 392 292H400V268H385C356 266 350 236 350 205V165H548C592 165 602 245 660 245H905V335H660C602 335 562 300 516 268H500V292H510C545 312 540 392 450 392C350 392 330 335 250 335H-5Z');
+const BODY=new Path2D('M225 192H250V222C296 222 308 192 318 168V140H582V152C622 168 624 222 652 222V192H677V388H652V358C596 358 584 418 450 420C322 418 312 358 250 358V388H225Z');
+function plugEdge(h){return mix(47,16,Math.pow(h,.8));}      /* plug half-width at seat level */
+function build(side){
+  const lift=V.h*TRAVEL,e=plugEdge(V.h),gx=450+side*(50+e)/2,gw=Math.max(2.5,(50-e)/2);
+  const pre=[[-20,290,41],[120,290,41],[250,290,41],[345,324,38],[450+side*8-10,345,34],[450+side*26,308,20],[gx,SEAT-1,gw]];
+  const post=side>0?[[528,240-lift*.2,17],[572,232,34],[618,272,46],[680,290,42],[800,290,42],[930,290,42]]
+                   :[[378,238,15],[400,205,24],[480,200,28],[560,212,34],[618,266,46],[690,290,42],[800,290,42],[930,290,42]];
+  const P=pre.concat(post),out=[];let s=0,gate=0;
+  for(let i=0;i<P.length-1;i++){
+    const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];
+    if(i===6)gate=s;
+    for(let k=0;k<14;k++){
+      const t=k/14,cr=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);
+      const p={x:cr(0),y:cr(1),w:mix(b[2],c[2],t)};
+      if(out.length){const o=out[out.length-1];s+=Math.hypot(p.x-o.x,p.y-o.y);}
+      p.s=s;out.push(p);
+    }
+  }
+  out.forEach((p,i)=>{const a=out[Math.max(0,i-1)],b=out[Math.min(out.length-1,i+1)],l=Math.hypot(b.x-a.x,b.y-a.y)||1;p.nx=-(b.y-a.y)/l;p.ny=(b.x-a.x)/l;});
+  return {pts:out,len:s,gate};
+}
+let paths,builtH=-1;
+function at(path,s){
+  const a=path.pts;let lo=0,hi=a.length-1;
+  while(hi-lo>1){const m=(lo+hi)>>1;if(a[m].s<=s)lo=m;else hi=m;}
+  const p=a[lo],n=a[hi],t=clamp((s-p.s)/((n.s-p.s)||1),0,1);
+  return {x:mix(p.x,n.x,t),y:mix(p.y,n.y,t),w:mix(p.w,n.w,t),nx:mix(p.nx,n.nx,t),ny:mix(p.ny,n.ny,t)};
+}
+/* ---- particles ---- */
+let flow=[],bub=[],mist=[],spark=[];
+const pick=()=>Math.random()<.62?1:0;
+for(let i=0;i<150;i++)flow.push({k:pick(),s:Math.random(),o:rnd(-.9,.9)});
+function speed(p,s,path){const base=45+190*Math.sqrt(V.q),v=base*Math.pow(41/Math.max(p.w,6),.75);return Math.min(v,620)*(s>path.gate?1+1.1*V.f:1);}
+let acc=0,accM=0;
+function step(dt){
+  const e=1-Math.exp(-dt*5);
+  V.h=mix(V.h,M.h,1-Math.exp(-dt*12));V.q=mix(V.q,M.q,e);V.i=mix(V.i,M.inten,e);V.reach=mix(V.reach,M.reach,e);
+  V.f=mix(V.f,M.flash?mix(.55,1,clamp((M.Pv-M.P2)/(M.Pv*.6),0,1)):0,e);
+  V.P2=mix(V.P2,M.P2,e*1.6>1?1:e*1.6);V.Pvc=mix(V.Pvc,M.Pvc,e);V.Pv=mix(V.Pv,M.Pv,e);
+  if(!paths||Math.abs(builtH-V.h)>.002){paths=[build(-1),build(1)];builtH=V.h;}
+  for(const f of flow){
+    const pa=paths[f.k];if(f.s<1)f.s*=pa.len;
+    f.s+=speed(at(pa,f.s),f.s,pa)*dt;
+    if(f.s>=pa.len){f.s=1;f.k=pick();f.o=rnd(-.9,.9);}
+  }
+  const qs=.45+.55*Math.sqrt(V.q);
+  acc+=dt*V.i*qs*(150+90*V.f);
+  while(acc>1){acc--;const k=pick(),pa=paths[k];
+    bub.push({k,s:pa.gate+rnd(-4,10),o:rnd(-1,1),r:rnd(1,2),R:rnd(3,8)*(.75+.35*V.i),
+      end:M.flash?1e9:pa.gate+(k?0:115)+rnd(55,120)+V.reach*rnd(120,280),j:rnd(0,6.3)});}
+  bub=bub.filter(b=>{
+    const pa=paths[b.k],p=at(pa,b.s);b.s+=speed(p,b.s,pa)*dt*.8;b.j+=dt*7;
+    b.o+=Math.sin(b.j)*dt*.5;
+    if(M.flash&&b.end<1e9&&b.s<b.end)b.end=1e9;
+    if(M.inten===0&&b.end>b.s+40)b.end=b.s+rnd(17,40);
+    if(!M.flash&&b.end===1e9)b.end=b.s+rnd(10,70);
+    b.r=b.s>b.end-16&&b.end<1e9?Math.max(.5,b.r-dt*70):Math.min(b.R*(1+.5*V.f),b.r+dt*22);
+    if(b.s>=b.end){const q=at(pa,b.s),o=clamp(b.o*1.35,-1,1);
+      if(Math.random()<.55*V.i+.1)spark.push({x:q.x+q.nx*o*q.w,y:q.y+q.ny*o*q.w,t:0,z:rnd(.6,1.25)*(.55+.5*V.i),a:rnd(0,3)});
+      return false;}
+    return b.s<pa.len;});
+  accM+=dt*V.f*85;
+  while(accM>1){accM--;const k=pick();mist.push({k,s:paths[k].gate+rnd(0,14),o:rnd(-.85,.85),r:rnd(5,9),R:rnd(13,30),t:0});}
+  mist=mist.filter(m=>{const pa=paths[m.k];m.s+=speed(at(pa,m.s),m.s,pa)*dt;m.t+=dt;m.r=Math.min(m.R,m.r+dt*30);if(M.flash)m.l=1;else m.l=(m.l??1)-dt*2.5;return m.s<pa.len&&m.l>0;});
+  spark=spark.filter(s=>(s.t+=dt)<.32);
+}
+/* ---- drawing ---- */
+const rgb=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],t))).join(',')+')';
+function txt(s,x,y,c,al,b){const z=Math.max(15,11/scale);g.font=(b?'700 ':'500 ')+z+"px 'Noto Sans KR','Malgun Gothic',sans-serif";g.textAlign=al||'left';
+  g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.9)';g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);}
+function metal(y0,y1){const m=g.createLinearGradient(0,y0,0,y1);m.addColorStop(0,'#cbd2da');m.addColorStop(.5,'#a3adb8');m.addColorStop(1,'#808c99');return m;}
+function steel(x0,x1){const m=g.createLinearGradient(x0,0,x1,0);m.addColorStop(0,'#5b6672');m.addColorStop(.35,'#e2e7ec');m.addColorStop(.6,'#a5afba');m.addColorStop(1,'#4b5560');return m;}
+function box(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h);}
+function draw(){
+  g.setTransform(cv.width/W,0,0,cv.width/W,0,0);g.clearRect(0,0,W,H);
+  /* metal body */
+  g.lineWidth=1.5;g.strokeStyle='#4b5563';
+  g.fillStyle=metal(140,420);g.fill(BODY);g.stroke(BODY);
+  g.save();g.clip(BODY);g.strokeStyle='rgba(51,65,85,.16)';g.lineWidth=1;g.beginPath();for(let x=-60;x<760;x+=11){g.moveTo(x,430);g.lineTo(x+250,180);}g.stroke();g.restore();
+  g.lineWidth=1.5;g.strokeStyle='#4b5563';
+  /* bonnet, yoke, packing */
+  box(312,106,276,34,metal(100,140));box(404,42,92,64,metal(40,106));
+  box(424,48,14,58,'#c69a4b');box(462,48,14,58,'#c69a4b');
+  box(384,26,132,16,metal(26,42));box(372,0,14,42,metal(0,42));box(514,0,14,42,metal(0,42));
+  for(const x of [326,548]){box(x+4,84,6,22,'#8b95a1');box(x,92,14,14,'#c0c8d1');}
+  /* fluid */
+  g.save();g.clip(CAV);
+  const inC=[11,92,160],mid=[28,150,205],outC=[20,108,178],foam=[176,222,232];
+  const L=g.createLinearGradient(0,0,W,0);
+  L.addColorStop(0,rgb(inC,inC,0));L.addColorStop(.36,rgb(inC,mid,.35));L.addColorStop(.52,rgb(mid,[80,190,220],V.i));
+  L.addColorStop(.64,rgb(outC,foam,V.f*.8));L.addColorStop(1,rgb(outC,foam,V.f));
+  g.fillStyle=L;g.fillRect(0,150,W,260);
+  /* lower gallery always stays liquid */
+  g.save();g.beginPath();g.moveTo(324,250);g.lineTo(376,292);g.lineTo(512,292);g.bezierCurveTo(548,312,543,394,450,394);g.lineTo(324,394);g.closePath();g.clip();
+  const lo=g.createLinearGradient(324,0,540,0);lo.addColorStop(0,rgb(inC,mid,.35));lo.addColorStop(1,rgb(mid,mid,0));g.fillStyle=lo;g.fillRect(320,245,230,152);g.restore();
+  /* streaks */
+  g.lineCap='round';
+  for(const f of flow){const pa=paths[f.k],p=at(pa,f.s),v=speed(p,f.s,pa),q=at(pa,Math.max(0,f.s-clamp(v*.075,5,34)));
+    g.strokeStyle='rgba(224,244,255,'+(f.s>pa.gate?.5-.25*V.f:.5)+')';g.lineWidth=1.7;g.beginPath();
+    g.moveTo(q.x+q.nx*f.o*q.w,q.y+q.ny*f.o*q.w);g.lineTo(p.x+p.nx*f.o*p.w,p.y+p.ny*f.o*p.w);g.stroke();}
+  /* vapour */
+  for(const m of mist){const p=at(paths[m.k],m.s);g.fillStyle='rgba(255,255,255,'+(.2*Math.min(1,m.t*6)*(m.l??1))+')';g.beginPath();g.arc(p.x+p.nx*m.o*p.w,p.y+p.ny*m.o*p.w,m.r,0,7);g.fill();}
+  /* implosion glow */
+  const glow=V.i*(1-V.f);
+  if(glow>.02){const cx=590+V.reach*150,R=g.createRadialGradient(cx,278,5,cx,278,95);R.addColorStop(0,'rgba(249,115,22,'+.4*glow+')');R.addColorStop(1,'rgba(249,115,22,0)');g.fillStyle=R;g.fillRect(cx-100,160,200,200);}
+  for(const b of bub){const p=at(paths[b.k],b.s),o=clamp(b.o,-1,1),x=p.x+p.nx*o*p.w,y=p.y+p.ny*o*p.w;
+    g.beginPath();g.arc(x,y,b.r,0,7);g.fillStyle='rgba(235,250,255,.5)';g.fill();g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();}
+  for(const s of spark){const t=s.t/.32,R=(5+15*t)*s.z;g.globalAlpha=1-t;
+    g.strokeStyle='#fdba74';g.lineWidth=1.6;g.beginPath();
+    for(let k=0;k<8;k++){const a=s.a+k*Math.PI/4;g.moveTo(s.x+Math.cos(a)*R*.35,s.y+Math.sin(a)*R*.35);g.lineTo(s.x+Math.cos(a)*R,s.y+Math.sin(a)*R);}g.stroke();
+    g.fillStyle='#fff7ed';g.beginPath();g.arc(s.x,s.y,4.5*s.z*(1-t),0,7);g.fill();g.globalAlpha=1;}
+  g.restore();
+  g.lineWidth=1.5;g.strokeStyle='#4b5563';g.stroke(CAV);
+  /* transparent pipe walls */
+  for(const x of [0,677])for(const y of [235,335]){g.fillStyle='rgba(186,206,224,.65)';g.fillRect(x,y,x?W-x:225,10);g.strokeStyle='#94a3b8';g.lineWidth=1;g.strokeRect(x,y,x?W-x:225,10);}
+  /* seat ring */
+  g.strokeStyle='#334155';g.lineWidth=1.5;box(376,264,24,30,steel(370,404));box(500,264,24,30,steel(496,530));
+  /* plug and stem */
+  const y=SEAT-V.h*TRAVEL,e=plugEdge(V.h);
+  g.fillStyle=steel(438,462);g.fillRect(439,0,22,y-44);g.strokeRect(439,-3,22,y-41);
+  g.beginPath();g.moveTo(439,y-50);g.lineTo(461,y-50);g.lineTo(500,y-40);g.lineTo(507,y-34);g.lineTo(507,y-8);g.lineTo(498,y);
+  g.bezierCurveTo(490,y+16,474,y+34,462,y+40);g.lineTo(438,y+40);g.bezierCurveTo(426,y+34,410,y+16,402,y);g.lineTo(393,y-8);g.lineTo(393,y-34);g.lineTo(400,y-40);g.closePath();
+  g.fillStyle=steel(393,507);g.fill();g.stroke();
+  /* labels */
+  txt('입구 P1',20,222,'#0f172a','left',1);txt('1,000 kPa',20,362+Math.max(0,11/scale-15),'#475569');
+  txt('출구 P2',880,222,'#0f172a','right',1);txt(Math.round(M.P2)+' kPa',880,362+Math.max(0,11/scale-15),'#475569','right');
+  txt('플러그',300,72,'#334155','right');g.strokeStyle='#64748b';g.lineWidth=1.2;g.beginPath();g.moveTo(304,70);g.lineTo(410,y-24);g.stroke();g.fillStyle='#334155';g.beginPath();g.arc(410,y-24,3,0,7);g.fill();
+  if(V.i*(1-V.f)>.35){txt('기포 붕괴 → 충격파',890,182,'#c2410c','right',1);g.strokeStyle='#ea580c';g.beginPath();g.moveTo(720,190);g.lineTo(625+V.reach*60,262);g.stroke();}
+  else if(V.f>.35)txt('증기로 남아 흐름',890,182,'#b91c1c','right',1);
+  chart();
+}
+function chart(){
+  const T=450,B=706,Y=p=>B-(B-T)*p/1050,vx=512,z=Math.max(15,11/scale);
+  g.fillStyle='#f8fafc';g.fillRect(0,432,W,H-432);
+  g.fillStyle='rgba(245,158,11,.13)';g.fillRect(20,Y(V.Pv),W-40,B-Y(V.Pv));
+  g.strokeStyle='#64748b';g.lineWidth=1.2;g.beginPath();g.moveTo(20,T-6);g.lineTo(20,B);g.lineTo(880,B);g.stroke();
+  g.setLineDash([4,4]);g.strokeStyle='#cbd5e1';g.beginPath();g.moveTo(vx,425);g.lineTo(vx,B);g.stroke();
+  g.setLineDash([8,5]);g.strokeStyle='#d97706';g.lineWidth=2;g.beginPath();g.moveTo(20,Y(V.Pv));g.lineTo(880,Y(V.Pv));g.stroke();g.setLineDash([]);
+  const c=M.flash?'#dc2626':'#0284c7',a=Y(P1),v=Y(V.Pvc),o=Y(V.P2);
+  const L=new Path2D('M20 '+a+'H380C450 '+a+' 470 '+v+' '+vx+' '+v+'C575 '+v+' 590 '+o+' 700 '+o+'H880'),yv=Y(V.Pv);
+  /* part of the curve below the vapour pressure */
+  const under=new Path2D(L);under.lineTo(880,yv);under.lineTo(20,yv);under.closePath();
+  g.save();g.beginPath();g.rect(20,yv,W-40,B-yv);g.clip();g.fillStyle=M.flash?'rgba(220,38,38,.38)':'rgba(234,88,12,.6)';g.fill(under);g.restore();
+  g.strokeStyle=c;g.lineWidth=3.5;g.stroke(L);
+  g.save();g.beginPath();g.rect(20,yv,W-40,B-yv);g.clip();g.strokeStyle=M.flash?'#dc2626':'#ea580c';g.lineWidth=5;g.stroke(L);g.restore();
+  g.fillStyle=c;g.beginPath();g.arc(vx,v,6,0,7);g.fill();
+  txt('P1',30,a+22,'#0f172a','left',1);
+  txt('P2',872,o-9,c,'right',1);
+  txt('증기압 Pv '+Math.round(M.Pv),30,Y(V.Pv)-8,'#b45309');
+  const hit=v<yv-3&&v+z+12>yv;  /* label below the dip would sit on the vapour-pressure line */
+  txt((hit&&z>20?'':'축류부 ')+'Pvc '+Math.round(M.Pvc),hit?448:vx+12,M.flash?yv-9:hit?Math.min(v+5,yv-9):Math.min(B-4,v+z+5),'#0f172a',hit?'right':'left');
+  txt('위치별 평균 압력 (kPa abs)',450,Math.min(H-4,B+z+6),'#475569','center');
+}
+/* ---- UI ---- */
+const n0=v=>Math.round(v).toLocaleString('en-US');
+function ui(){
+  M=model();
+  let s,c,w;
+  if(M.flash){s='플래싱';c='#b91c1c';w='P2가 증기압보다 낮거나 같습니다. 기포가 붕괴하지 못하고 증기로 남아 빠르게 흘러갑니다.';}
+  else if(M.r>=.85){s='캐비테이션';c='#c2410c';w=M.Pvc>=M.Pv?'평균 축류부 압력은 아직 증기압보다 높지만, 소용돌이 속 국부 압력이 증기압 아래로 떨어져 기포가 활발히 생기고 하류에서 붕괴합니다.':(M.choked?'초크 상태입니다. ':'')+'축류부 압력이 증기압 아래로 떨어져 기포가 생기고, 압력이 다시 증기압 위로 회복되면서 하류에서 붕괴합니다.';}
+  else if(M.r>=.7){s='캐비테이션 시작';c='#b45309';w='평균 압력은 증기압보다 높아도, 소용돌이 속 국부 압력이 먼저 떨어져 기포가 생기기 시작합니다.';}
+  else{s='정상 (액체)';c='#15803d';w='차압이 이 모형의 시작점보다 작아 캐비테이션이 없는 것으로 봅니다. 실제 시작점은 밸브마다 다릅니다.';}
+  if($('state').textContent!==s)$('state').textContent=s;$('state').style.background=c;$('why').textContent=w;
+  $('h').textContent=inH.value+' %';$('p').textContent=n0(M.P2)+' kPa(a)';
+  $('dp').textContent=n0(M.dP)+' kPa';$('ch').textContent=n0(M.ch)+' kPa';$('sg').textContent=M.sigma.toFixed(2);$('fl').textContent=M.FL.toFixed(2);
+  $('q').textContent=(M.q*100).toFixed(M.q<.1?1:0)+' %';
+  const pc=p=>clamp((p-20)/930*100,0,100)+'%',a=pc(M.Pv),b=pc(M.onset);
+  root.querySelector('.zone').style.background='linear-gradient(90deg,#dc2626 '+a+',#f59e0b '+a+' '+b+',#22c55e '+b+')';
+  root.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.t===temp));
+  if(still||paused)settle();
+}
+function settle(){for(let i=0;i<150;i++)step(.03);draw();}
+function size(){const w=cv.clientWidth||W;scale=w/W;cv.width=Math.round(w*Math.min(2,devicePixelRatio||1));cv.height=Math.round(cv.width*H/W);if(paths)draw();}
+function loop(t){raf=0;if(paused||still||!visible)return;const dt=clamp((t-last)/1000,0,.04);/* the first frame can be stamped before go() */last=t;step(dt);draw();raf=requestAnimationFrame(loop);}
+function go(){if(!raf&&!paused&&!still&&visible){last=performance.now();raf=requestAnimationFrame(loop);}}
+inH.addEventListener('input',ui);inP.addEventListener('input',ui);
+root.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{temp=+b.dataset.t;ui();}));
+root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.go;inP.value=k==='n'?M.onset+80:k==='c'?Math.max(M.Pv+20,P1-M.ch-5):M.Pv*.5;ui();}));
+const pb=$('pause');if(still)pb.hidden=true;
+pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'재생':'일시정지';go();});
+ui();size();settle();
+if('ResizeObserver' in window)new ResizeObserver(size).observe(cv);else addEventListener('resize',size);
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;go();}).observe(cv);
+go();
+})();
+</script>
+<blockquote>플래싱은 하류 압력이 정하는 현상이라 트림으로 없앨 수 없습니다. 캐비테이션은 설계로 막을 수 있습니다.</blockquote>
+<h2 id="s2">2. 어떻게 예측하는가</h2>
+<h3>압력 회복 계수 F_L</h3>
+<p>F_L은 밸브가 압력을 얼마나 되돌리는지를 나타냅니다. <strong>1에 가까울수록 압력 회복이 적어</strong> 캐비테이션이 늦게 시작되고 초크 차압도 커집니다. 정격 개도에서 글로브 밸브는 대체로 0.8~0.9, 버터플라이 밸브는 0.5~0.7 수준이며, 보통 개도가 작을수록 커집니다. 버터플라이나 볼 밸브처럼 F_L이 낮은 밸브는 압력 회복이 커서, 같은 차압에서도 축류부 압력이 더 깊게 떨어집니다. 회전형이라도 형식마다 다르므로 F_L 값으로 판단합니다. 실제 계산에는 <strong>해당 밸브와 개도의 제조사 값</strong>을 써야 합니다.</p>
+<h3>초크 유량 (IEC 60534-2-1 / ISA-75.01.01)</h3>
+<p>입구 조건이 같을 때, 출구 압력을 낮춰 차압을 키워도 유량이 더 늘지 않는 한계가 있습니다.</p>
+<pre>ΔP_choked = F_L² × (P1 − F_F × P_v)
+F_F       = 0.96 − 0.28 × √(P_v / P_c)</pre>
+<p>P1은 입구 절대압, P_c는 유체의 임계압력입니다. 밸브에 리듀서가 붙으면 F_L 자리에 F_LP / F_P를 넣습니다(F_P는 배관 형상 계수, F_LP는 리듀서를 포함한 압력 회복 계수).</p>
+<div class="tn-box"><b class="tn-box-title">주의</b><p><strong>초크가 아니라고 안전한 것은 아닙니다.</strong> 캐비테이션 소음과 손상은 초크 차압에 이르기 전부터 시작됩니다. F_L은 유량 한계를 보는 값이지, 손상 허용 기준이 아닙니다.</p></div>
+<h3>캐비테이션 지수 σ (ISA-RP75.23)</h3>
+<pre>σ = (P1 − P_v) / (P1 − P2)</pre>
+<p><strong>σ가 클수록 안전합니다.</strong> 제조사가 제시하는 그 밸브의 권장값(σ_mr)은 시험한 크기와 압력 기준입니다. 실제 밸브의 크기와 압력에 맞게 보정한 뒤, 운전 조건의 σ가 그 값 이상인지 확인합니다. 모든 밸브에 통하는 합격선은 없습니다. 참고로 IEC 계열에서 쓰는 압력비 x_F = ΔP / (P1 − P_v)는 σ의 역수입니다.</p>
+<h2 id="s3">3. 계산 예제</h2>
+<p>80 °C의 물, P1 = 1,000 kPa(a), P2 = 300 kPa(a). 이때 P_v ≈ 47.4 kPa(a), P_c = 22,064 kPa(a)입니다.</p>
+<ul><li>F_F = 0.96 − 0.28 × √(47.4 / 22,064) ≈ 0.947</li><li>σ = (1,000 − 47.4) / 700 ≈ 1.36</li></ul>
+<div class="tn-table"><table><tr><th>밸브</th><th>F_L (예제 가정값)</th><th>ΔP_choked</th><th>실제 ΔP 700 kPa</th></tr><tr><td>글로브</td><td>0.90</td><td>약 774 kPa</td><td>초크 직전(ΔP_choked의 약 90 %), 캐비테이션 우려(σ_mr 확인 필요)</td></tr><tr><td>버터플라이</td><td>0.68</td><td>약 442 kPa</td><td>초크 상태(ΔP_choked의 약 158 %), 매우 심한 캐비테이션 우려</td></tr></table></div>
+<p>같은 조건인데 결과가 다릅니다. 그리고 글로브 밸브도 "초크가 아니니 괜찮다"고 말할 수 없습니다. 평균 P_vc는 1,000 − 700 / 0.90² ≈ 136 kPa(a)로 P_v보다 높지만, σ가 1.36으로 낮아 국부 캐비테이션을 의심해야 합니다.</p>
+<h3>조건을 바꾸면</h3>
+<div class="tn-table"><table><tr><th>방안</th><th>σ</th><th>비고</th></tr><tr><td>현재</td><td>1.36</td><td></td></tr><tr><td>밸브를 10 m 낮은 곳으로 이동 (P1·P2 모두 약 +95 kPa, ΔP는 700 kPa 그대로)</td><td>약 1.50</td><td>배관 마찰손실 변화는 무시</td></tr><tr><td>2단 감압 (1,000 → 550 → 300 kPa)</td><td>1단 약 2.12, 2단 약 2.01</td><td>단마다 σ 상승 (허용값은 따로 확인)</td></tr></table></div>
+<p>2단 감압에 <strong>고정 오리피스</strong>를 쓸 때는 조심해야 합니다. 오리피스 차압은 유량의 제곱에 비례하므로, 저유량에서는 거의 모든 차압이 다시 밸브에 걸립니다. 오리피스 자체도 캐비테이션을 일으킬 수 있으므로, 밸브와 오리피스를 각각의 허용값으로 확인합니다.</p>
+<h2 id="s4">4. 대책</h2>
+<h3>① 공정·배치부터</h3>
+<ul><li>밸브를 <strong>정압이 높은 위치</strong>(낮은 곳 등)로 옮깁니다. P1과 P2가 함께 올라 σ가 커집니다.</li><li>펌프 토출 양정에 과한 여유가 없는지 확인합니다. 남는 양정은 모두 밸브가 태웁니다.</li><li>가능하면 온도가 낮은 지점(가열기 상류, 냉각기 하류 등)에서 감압해 P_v를 낮춥니다.</li></ul>
+<h3>② 밸브와 트림</h3>
+<div class="tn-table"><table><tr><th>수준</th><th>선택지</th></tr><tr><td>초기·경미</td><td>F_L이 높은 글로브 밸브, 경화 트림</td></tr><tr><td>중간</td><td>다공 케이지(분류가 중앙에서 충돌), 제조사 지정 유향 준수</td></tr><tr><td>심함</td><td>다단 트림(차압을 여러 번에 나눔), 디스크 스택형</td></tr><tr><td>플래싱</td><td>앵글 밸브, 경화 재질, 넓은 출구, 하류 유속 관리</td></tr></table></div>
+<p><strong>슬러리나 이물질이 있는 유체</strong>라면 작은 구멍과 좁은 유로가 막힐 수 있습니다. 이때는 이물질용 트림이나 앵글 밸브를 검토합니다.</p>
+<h3>③ 재질</h3>
+<p>Stellite 하드페이싱, 440C 같은 경화 스테인리스, 텅스텐 카바이드 등을 씁니다. 수명은 늘지만 <strong>원인은 그대로</strong>입니다.</p>
+<h2 id="s5">5. 현장에서 보는 법</h2>
+<ul><li><strong>소리:</strong> 자갈·모래가 흐르는 듯한 불규칙한 소음</li><li><strong>진동:</strong> 밸브 하류 배관, 포지셔너 연결부의 풀림</li><li><strong>분해 점검:</strong> 플러그·시트·케이지·하류 몸체의 피팅 위치를 사진으로 남깁니다</li><li><strong>운전 데이터:</strong> 문제가 나는 개도와 유량, 그때의 P1·P2·온도를 확인합니다</li></ul>
+<div class="tn-box"><b class="tn-box-title">펌프 캐비테이션과 구분</b><p>펌프 캐비테이션은 주로 흡입측의 NPSH 부족 문제이고, 밸브 캐비테이션은 밸브 안의 압력 강하와 회복 문제입니다. 현상은 같아도 대책이 다릅니다.</p></div>
+<h2 id="s6">6. 데이터시트 체크리스트</h2>
+<ul><li class="tn-check">☐ 최소·정상·최대 유량 각각의 P1, P2, 온도를 적었는가 (저유량에서 차압이 가장 큰 경우가 많음)</li><li class="tn-check">☐ 시운전·기동 같은 비정상 조건을 검토했는가</li><li class="tn-check">☐ 유체의 P_v와 P_c를 정확히 넣었는가 (혼합물은 공정 담당자 확인)</li><li class="tn-check">☐ 제조사의 F_L, σ_mr, 예측 소음을 받았는가</li><li class="tn-check">☐ 이물질 여부와 트림 막힘 대책을 확인했는가</li><li class="tn-check">☐ 리듀서 등 배관 형상 영향을 반영했는가</li></ul>
+<h2 id="s7">마무리</h2>
+<p>캐비테이션은 밸브만의 문제가 아니라 <strong>펌프 양정, 배관 배치, 운전 범위가 함께 만든 결과</strong>입니다. 계장 엔지니어가 데이터시트 단계에서 공정·배관 담당자에게 던지는 질문 하나가, 나중의 트림 교체 몇 번을 줄여줍니다.</p>
+</article>
+<a class="tn-tool" href="../../control_valve_sizing.html"><span><small>함께 쓰는 도구 · FV-101</small><b>Control Valve Sizing Studio</b></span><span class="tn-tool-go">도구 열기 →</span></a>
+<p class="tn-note">일반 엔지니어링 지식을 정리한 글입니다. 실제 설계에는 적용 규격, 프로젝트 사양, 제조사 자료를 확인하십시오.</p>
+<a class="tn-back" href="../../instrument/notes/index.html">← 기술 노트 목록</a>
+</div>
+</main>
+<footer class="sj-suite-footer"><div class="sj-suite-footer-inner"><span>TRAVEL P.E. (트래블기술사) · Category 02: 계측제어 · 기술 노트</span><span class="sj-suite-footer-credit">produced by Travel P.E.</span></div></footer>
+</body>
+</html>
