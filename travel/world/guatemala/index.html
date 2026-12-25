@@ -1088,6 +1088,117 @@
 !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e=e||self).topojson=e.topojson||{})}(this,function(e){"use strict";function t(e){return e}function r(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f);for(s[0]=(r+=e[0])*o+i,s[1]=(n+=e[1])*a+c;u<f;)s[u]=e[u],++u;return s}}function n(e){var t,n=r(e.transform),o=1/0,a=o,i=-o,c=-o;function u(e){(e=n(e))[0]<o&&(o=e[0]),e[0]>i&&(i=e[0]),e[1]<a&&(a=e[1]),e[1]>c&&(c=e[1])}function f(e){switch(e.type){case"GeometryCollection":e.geometries.forEach(f);break;case"Point":u(e.coordinates);break;case"MultiPoint":e.coordinates.forEach(u)}}for(t in e.arcs.forEach(function(e){for(var t,r=-1,u=e.length;++r<u;)(t=n(e[r],r))[0]<o&&(o=t[0]),t[0]>i&&(i=t[0]),t[1]<a&&(a=t[1]),t[1]>c&&(c=t[1])}),e.objects)f(e.objects[t]);return[o,a,i,c]}function o(e,t){var r=t.id,n=t.bbox,o=null==t.properties?{}:t.properties,i=a(e,t);return null==r&&null==n?{type:"Feature",properties:o,geometry:i}:null==n?{type:"Feature",id:r,properties:o,geometry:i}:{type:"Feature",id:r,bbox:n,properties:o,geometry:i}}function a(e,t){var n=r(e.transform),o=e.arcs;function a(e,t){t.length&&t.pop();for(var r=o[e<0?~e:e],a=0,i=r.length;a<i;++a)t.push(n(r[a],a));e<0&&function(e,t){for(var r,n=e.length,o=n-t;o<--n;)r=e[o],e[o++]=e[n],e[n]=r}(t,i)}function i(e){return n(e)}function c(e){for(var t=[],r=0,n=e.length;r<n;++r)a(e[r],t);return t.length<2&&t.push(t[0]),t}function u(e){for(var t=c(e);t.length<4;)t.push(t[0]);return t}function f(e){return e.map(u)}return function e(t){var r,n=t.type;switch(n){case"GeometryCollection":return{type:n,geometries:t.geometries.map(e)};case"Point":r=i(t.coordinates);break;case"MultiPoint":r=t.coordinates.map(i);break;case"LineString":r=c(t.arcs);break;case"MultiLineString":r=t.arcs.map(c);break;case"Polygon":r=f(t.arcs);break;case"MultiPolygon":r=t.arcs.map(f);break;default:return null}return{type:n,coordinates:r}}(t)}function i(e,t){var r={},n={},o={},a=[],i=-1;function c(e,t){for(var n in e){var o=e[n];delete t[o.start],delete o.start,delete o.end,o.forEach(function(e){r[e<0?~e:e]=1}),a.push(o)}}return t.forEach(function(r,n){var o,a=e.arcs[r<0?~r:r];a.length<3&&!a[1][0]&&!a[1][1]&&(o=t[++i],t[i]=r,t[n]=o)}),t.forEach(function(t){var r,a,i=function(t){var r,n=e.arcs[t<0?~t:t],o=n[0];e.transform?(r=[0,0],n.forEach(function(e){r[0]+=e[0],r[1]+=e[1]})):r=n[n.length-1];return t<0?[r,o]:[o,r]}(t),c=i[0],u=i[1];if(r=o[c])if(delete o[r.end],r.push(t),r.end=u,a=n[u]){delete n[a.start];var f=a===r?r:r.concat(a);n[f.start=r.start]=o[f.end=a.end]=f}else n[r.start]=o[r.end]=r;else if(r=n[u])if(delete n[r.start],r.unshift(t),r.start=c,a=o[c]){delete o[a.end];var s=a===r?r:a.concat(r);n[s.start=a.start]=o[s.end=r.end]=s}else n[r.start]=o[r.end]=r;else n[(r=[t]).start=c]=o[r.end=u]=r}),c(o,n),c(n,o),t.forEach(function(e){r[e<0?~e:e]||a.push([e])}),a}function c(e,t,r){var n,o,a;if(arguments.length>1)n=function(e,t,r){var n,o=[],a=[];function i(e){var t=e<0?~e:e;(a[t]||(a[t]=[])).push({i:e,g:n})}function c(e){e.forEach(i)}function u(e){e.forEach(c)}return function e(t){switch(n=t,t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"LineString":c(t.arcs);break;case"MultiLineString":case"Polygon":u(t.arcs);break;case"MultiPolygon":!function(e){e.forEach(u)}(t.arcs)}}(t),a.forEach(null==r?function(e){o.push(e[0].i)}:function(e){r(e[0].g,e[e.length-1].g)&&o.push(e[0].i)}),o}(0,t,r);else for(o=0,n=new Array(a=e.arcs.length);o<a;++o)n[o]=o;return{type:"MultiLineString",arcs:i(e,n)}}function u(e,t){var r={},n=[],o=[];function c(e){e.forEach(function(t){t.forEach(function(t){(r[t=t<0?~t:t]||(r[t]=[])).push(e)})}),n.push(e)}function u(t){return function(e){for(var t,r=-1,n=e.length,o=e[n-1],a=0;++r<n;)t=o,o=e[r],a+=t[0]*o[1]-t[1]*o[0];return Math.abs(a)}(a(e,{type:"Polygon",arcs:[t]}).coordinates[0])}return t.forEach(function e(t){switch(t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"Polygon":c(t.arcs);break;case"MultiPolygon":t.arcs.forEach(c)}}),n.forEach(function(e){if(!e._){var t=[],n=[e];for(e._=1,o.push(t);e=n.pop();)t.push(e),e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].forEach(function(e){e._||(e._=1,n.push(e))})})})}}),n.forEach(function(e){delete e._}),{type:"MultiPolygon",arcs:o.map(function(t){var n,o=[];if(t.forEach(function(e){e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].length<2&&o.push(e)})})}),(n=(o=i(e,o)).length)>1)for(var a,c,f=1,s=u(o[0]);f<n;++f)(a=u(o[f]))>s&&(c=o[0],o[0]=o[f],o[f]=c,s=a);return o}).filter(function(e){return e.length>0})}}function f(e,t){for(var r=0,n=e.length;r<n;){var o=r+n>>>1;e[o]<t?r=o+1:n=o}return r}function s(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f),l=Math.round((e[0]-i)/o),h=Math.round((e[1]-c)/a);for(s[0]=l-r,r=l,s[1]=h-n,n=h;u<f;)s[u]=e[u],++u;return s}}e.bbox=n,e.feature=function(e,t){return"string"==typeof t&&(t=e.objects[t]),"GeometryCollection"===t.type?{type:"FeatureCollection",features:t.geometries.map(function(t){return o(e,t)})}:o(e,t)},e.merge=function(e){return a(e,u.apply(this,arguments))},e.mergeArcs=u,e.mesh=function(e){return a(e,c.apply(this,arguments))},e.meshArcs=c,e.neighbors=function(e){var t={},r=e.map(function(){return[]});function n(e,r){e.forEach(function(e){e<0&&(e=~e);var n=t[e];n?n.push(r):t[e]=[r]})}function o(e,t){e.forEach(function(e){n(e,t)})}var a={LineString:n,MultiLineString:o,Polygon:o,MultiPolygon:function(e,t){e.forEach(function(e){o(e,t)})}};for(var i in e.forEach(function e(t,r){"GeometryCollection"===t.type?t.geometries.forEach(function(t){e(t,r)}):t.type in a&&a[t.type](t.arcs,r)}),t)for(var c=t[i],u=c.length,s=0;s<u;++s)for(var l=s+1;l<u;++l){var h,p=c[s],g=c[l];(h=r[p])[i=f(h,g)]!==g&&h.splice(i,0,g),(h=r[g])[i=f(h,p)]!==p&&h.splice(i,0,p)}return r},e.quantize=function(e,t){if(e.transform)throw new Error("already quantized");if(t&&t.scale)u=e.bbox;else{if(!((r=Math.floor(t))>=2))throw new Error("n must be ≥2");var r,o=(u=e.bbox||n(e))[0],a=u[1],i=u[2],c=u[3];t={scale:[i-o?(i-o)/(r-1):1,c-a?(c-a)/(r-1):1],translate:[o,a]}}var u,f,l=s(t),h=e.objects,p={};function g(e){return l(e)}function y(e){var t;switch(e.type){case"GeometryCollection":t={type:"GeometryCollection",geometries:e.geometries.map(y)};break;case"Point":t={type:"Point",coordinates:g(e.coordinates)};break;case"MultiPoint":t={type:"MultiPoint",coordinates:e.coordinates.map(g)};break;default:return e}return null!=e.id&&(t.id=e.id),null!=e.bbox&&(t.bbox=e.bbox),null!=e.properties&&(t.properties=e.properties),t}for(f in h)p[f]=y(h[f]);return{type:"Topology",bbox:u,transform:t,objects:p,arcs:e.arcs.map(function(e){var t,r=0,n=1,o=e.length,a=new Array(o);for(a[0]=l(e[0],0);++r<o;)((t=l(e[r],r))[0]||t[1])&&(a[n++]=t);return 1===n&&(a[n++]=[0,0]),a.length=n,a})}},e.transform=r,e.untransform=s,Object.defineProperty(e,"__esModule",{value:!0})});
 </script>
 <script>
+// TRAVEL P.E. — realistic earth for the globes (blog route locator + site story globe). No external image:
+// land/sea come from the same world map, colours and clouds are painted by code (not satellite data).
+// Master copy: templates/earth.js -> inlined in every blog page (render_blog.py), copied to site/assets/travel-earth.js.
+//   const earth = TravelEarth(land, onReady);   // paints the texture in small slices, so the page never freezes
+//   earth.ready                                 // false until painted (draw the plain globe meanwhile)
+//   earth.render(rot, px) -> canvas px*px       // rot = d3 rotation [lambda, phi, gamma]
+window.TravelEarth = (land, onReady) => {
+    const TW = 1024, TH = 512, D = Math.PI / 180;
+    const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+    // land mask + blurred mask (blur = distance from the coast -> shallow water)
+    const eq = d3.geoEquirectangular().translate([TW / 2, TH / 2]).scale(TW / (2 * Math.PI)).precision(.2);
+    const m = mk(TW, TH), mc = m.getContext('2d', { willReadFrequently: true });
+    mc.fillStyle = '#fff'; mc.beginPath(); d3.geoPath(eq, mc)(land); mc.fill();
+    const mask = mc.getImageData(0, 0, TW, TH).data;
+    const s = mk(TW / 32, TH / 32), sc = s.getContext('2d'); sc.imageSmoothingQuality = 'high'; sc.drawImage(m, 0, 0, s.width, s.height);
+    const b = mk(TW, TH), bc = b.getContext('2d', { willReadFrequently: true }); bc.imageSmoothingQuality = 'high'; bc.drawImage(s, 0, 0, TW, TH);
+    const near = bc.getImageData(0, 0, TW, TH).data;
+    // value noise on the sphere (3D, so there is no seam at 180 degrees)
+    const P = new Uint8Array(512); { let q = 11; for (let i = 0; i < 256; i++) { q = (q * 16807) % 2147483647; P[i] = P[i + 256] = q & 255; } }
+    const f = t => t * t * (3 - 2 * t), mix = (a, c, t) => a + (c - a) * t;
+    const vn = (x, y, z) => {
+      const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), u = f(x - X), v = f(y - Y), w = f(z - Z);
+      const h = (i, j, k) => P[P[P[(X + i) & 255] + ((Y + j) & 255)] + ((Z + k) & 255)] / 255;
+      return mix(mix(mix(h(0,0,0), h(1,0,0), u), mix(h(0,1,0), h(1,1,0), u), v), mix(mix(h(0,0,1), h(1,0,1), u), mix(h(0,1,1), h(1,1,1), u), v), w);
+    };
+    const fbm = (x, y, z, o) => { let a = .5, r = 0, n = 0; for (let i = 0; i < o; i++) { r += a * vn(x, y, z); n += a; a *= .5; x *= 2.03; y *= 2.03; z *= 2.03; } return r / n; };
+    // [lon, lat, half-width, half-height, strength]
+    const DRY = [[0,23,20,8,1],[22,23,16,8,1],[46,23,11,9,1],[57,32,10,6,.8],[63,42,12,6,.7],[84,39,9,4,.9],[105,43,12,5,.8],[71,27,5,5,.7],[133,-25,15,8,.95],[20,-24,7,7,.7],[-111,32,8,8,.7],[-69,-23,3,8,.9],[-69,-44,4,8,.6],[45,7,6,6,.6]];
+    const HIGH = [[88,32,13,5,1],[74,37,6,4,.9],[-71,-20,3,13,.8],[-77,-6,3,9,.6],[-72,-40,2,10,.7],[-113,46,6,10,.6],[-125,56,8,7,.6],[10,46.5,5,1.4,.9],[44,42.5,5,1.3,.8],[36,31,1.5,3,.15],[40,39,6,2.5,.5],[38,9,4,5,.5],[100,50,14,4,.4]];
+    const blob = (L, lon, lat) => { let r = 0; for (const [x, y, w, h, k] of L) { const v = k * Math.exp(-(((lon - x) / w) ** 2 + ((lat - y) / h) ** 2)); if (v > r) r = v; } return r; };
+    const ss = (a, c, x) => { x = Math.max(0, Math.min(1, (x - a) / (c - a))); return x * x * (3 - 2 * x); };
+    const tex = new Uint8Array(TW * TH * 4), cloud = new Uint8Array(TW * TH);
+    const row = j => {
+      let i = j * TW;
+      const lat = 90 - (j + .5) / TH * 180, cl = Math.cos(lat * D), y = Math.sin(lat * D), al = Math.abs(lat);
+      for (let k = 0; k < TW; k++, i++) {
+        const lon = (k + .5) / TW * 360 - 180, x = cl * Math.cos(lon * D), z = cl * Math.sin(lon * D);
+        const n = fbm(x * 7 + 9, y * 7 + 9, z * 7 + 9, 4), fine = fbm(x * 30 + 40, y * 30 + 40, z * 30 + 40, 3);
+        const l = mask[i * 4 + 3] / 255, sh = near[i * 4 + 3] / 255;
+        // ocean
+        const shallow = ss(.15, 1, sh) * .6;
+        let r = mix(8, 34, shallow) + n * 6, g = mix(34, 96, shallow) + n * 10, u = mix(78, 128, shallow) + n * 14;
+        { const sea = ss(76, 86, lat + n * 8); r = mix(r, 214, sea); g = mix(g, 226, sea); u = mix(u, 236, sea); }
+        if (l > 0) {
+          const dry = ss(.22, .7, blob(DRY, lon, lat) + (n - .5) * .5), high = blob(HIGH, lon, lat), wet = Math.exp(-((lat / 13) ** 2));
+          let R1 = mix(98, 42, wet), G1 = mix(112, 82, wet), B1 = mix(62, 38, wet);                                   // grassland -> rainforest
+          const bor = ss(44, 58, lat); R1 = mix(R1, 62, bor); G1 = mix(G1, 80, bor); B1 = mix(B1, 50, bor);            // boreal forest
+          const tun = ss(62, 72, al); R1 = mix(R1, 138, tun); G1 = mix(G1, 134, tun); B1 = mix(B1, 116, tun);          // tundra
+          R1 = mix(R1, 206, dry); G1 = mix(G1, 172, dry); B1 = mix(B1, 118, dry);
+          const hi2 = ss(.25, .8, high + (fine - .5) * .5) * .8; R1 = mix(R1, 142, hi2); G1 = mix(G1, 122, hi2); B1 = mix(B1, 98, hi2);
+          const green = lon > -58 && lon < -18 && lat > 60 ? 1 : 0;
+          const ice = Math.max(ss(74, 80, lat + n * 6), ss(62, 68, -lat), green * ss(60, 66, lat + n * 4), ss(.55, .95, high * ss(.45, .7, fine) * 1.4));
+          R1 = mix(R1, 236, ice); G1 = mix(G1, 241, ice); B1 = mix(B1, 246, ice);
+          const e = fbm(x * 30 + 40.05, y * 30 + 40.05, z * 30 + 40, 3), relief = 1 + (fine - e) * (3 + high * 9) + (n - .5) * .35;
+          r = mix(r, R1 * relief, l); g = mix(g, G1 * relief, l); u = mix(u, B1 * relief, l);
+        }
+        const q = i * 4; tex[q] = Math.max(0, Math.min(255, r)); tex[q + 1] = Math.max(0, Math.min(255, g)); tex[q + 2] = Math.max(0, Math.min(255, u)); tex[q + 3] = l * 255;
+        // clouds: warped noise, thinner over the dry belts, thicker at the equator and in the westerlies
+        const wp = fbm(x * 3 + 5, y * 3 + 5, z * 3 + 5, 3) * 1.6, c = fbm(x * 4 + wp, y * 9 + wp, z * 4 + 20, 5);
+        const belt = .06 * Math.exp(-(((lat - 4) / 8) ** 2)) + .09 * Math.exp(-(((al - 55) / 14) ** 2)) - .08 * Math.exp(-(((al - 24) / 9) ** 2));
+        cloud[i] = 255 * ss(.56, .78, c + belt);
+      }
+    };
+    // per-frame projection (inverse orthographic, sun fixed relative to the viewer)
+    let S = 0, cv, cc, img, geo;
+    function prepare(px) {
+      S = px; cv = mk(px, px); cc = cv.getContext('2d'); img = cc.createImageData(px, px); geo = [];
+      const L = [-.62, .42, .66], r = px / 2;
+      const H = [L[0], L[1], L[2] + 1], hl = Math.hypot(...H);
+      for (let j = 0; j < px; j++) for (let i = 0; i < px; i++) {
+        const x = (i + .5 - r) / r, y = (r - j - .5) / r, d = x * x + y * y; if (d >= 1) continue;
+        const z = Math.sqrt(1 - d), lam = x * L[0] + y * L[1] + z * L[2];
+        const day = ss(-.12, .75, lam), rim = Math.pow(1 - z, 3), spec = Math.pow(Math.max(0, (x * H[0] + y * H[1] + z * H[2]) / hl), 46);
+        geo.push(j * px + i, x, y, z, day, rim, spec, Math.min(1, (1 - Math.sqrt(d)) * r));
+      }
+      geo = new Float32Array(geo);
+    }
+    function render(rot, px) {
+      if (px !== S) prepare(px);
+      const o = img.data, lam0 = -rot[0] * D, ph = -rot[1] * D, sp = Math.sin(ph), cp = Math.cos(ph), ga = (rot[2] || 0) * D, sg = Math.sin(ga), cg = Math.cos(ga), kx = TW / (2 * Math.PI), ky = TH / Math.PI;
+      const amb = .10, cloudK = .55, drift = lam0 * .04;
+      for (let a = 0; a < geo.length; a += 8) {
+        const vx = geo[a + 1], vy = geo[a + 2], z = geo[a + 3], x = vx * cg + vy * sg, y = vy * cg - vx * sg;
+        const la = Math.asin(Math.max(-1, Math.min(1, y * cp + z * sp))), lo = lam0 + Math.atan2(x, z * cp - y * sp);
+        let u = (lo + Math.PI) * kx - .5, v = Math.max(0, Math.min(TH - 1.001, (Math.PI / 2 - la) * ky - .5));
+        u = ((u % TW) + TW) % TW; const u0 = u | 0, v0 = v | 0, fu = u - u0, fv = v - v0, u1 = (u0 + 1) % TW;
+        const p = v0 * TW + u0, q = v0 * TW + u1, p2 = p + TW, q2 = q + TW, A = (1 - fu) * (1 - fv), B = fu * (1 - fv), C = (1 - fu) * fv, E = fu * fv;
+        const s4 = c => tex[p * 4 + c] * A + tex[q * 4 + c] * B + tex[p2 * 4 + c] * C + tex[q2 * 4 + c] * E;
+        const ld = s4(3) / 255, cu = ((u0 + ((drift * kx) | 0)) % TW + TW) % TW, cu1 = (cu + 1) % TW;
+        const cd = (cloud[v0 * TW + cu] * A + cloud[v0 * TW + cu1] * B + cloud[(v0 + 1) * TW + cu] * C + cloud[(v0 + 1) * TW + cu1] * E) / 255 * cloudK;
+        const day = geo[a + 4], lit = amb + (1.12 - amb) * day, rim = geo[a + 5], sp1 = geo[a + 6] * (1 - ld) * (1 - cd) * 120 * day;
+        let r = s4(0), g = s4(1), b = s4(2);
+        const gr = r * .3 + g * .59 + b * .11; r = (r * .8 + gr * .2) * .84; g = (g * .8 + gr * .2) * .86; b = (b * .8 + gr * .2) * .98 + 6;   // toned down to sit on the navy panel
+        r += (244 - r) * cd; g += (247 - g) * cd; b += (250 - b) * cd;
+        const hz = rim * (.25 + .75 * day);
+        const t = geo[a] * 4;
+        o[t] = r * lit + sp1 + 70 * hz; o[t + 1] = g * lit + sp1 * .95 + 150 * hz + 3; o[t + 2] = b * lit + sp1 * .85 + 235 * hz + 9; o[t + 3] = 255 * geo[a + 7];
+      }
+      cc.putImageData(img, 0, 0); return cv;
+    }
+    const api = { ready: false, render };
+    let j = 0;
+    (function slice() {
+      const t = performance.now();
+      while (j < TH && performance.now() - t < 14) row(j++);
+      if (j < TH) setTimeout(slice, 0);
+      else { api.ready = true; if (onReady) onReady(); }
+    })();
+    return api;
+};
+
 // ---------- route locator: the globe spins from Seoul and stops on the country ----------
 (() => {
   const section = document.getElementById('locator');
@@ -1101,6 +1212,7 @@
   const land = topojson.merge(topo, obj.geometries);
   const borders = topojson.mesh(topo, obj, (a, b) => a !== b);
   const grat = d3.geoGraticule10();
+  const earth = window.TravelEarth ? TravelEarth(land, () => { if (!raf) redraw(); if (wantPlay) { wantPlay = false; play(); } }) : { ready: false };
   const SEOUL = [126.98, 37.57];
   const interp = d3.geoInterpolate(SEOUL, center);
   const ROUTE = d3.range(0, 1.0001, 1 / 96).map(interp);
@@ -1139,28 +1251,36 @@
     proj.rotate(rot).translate([W / 2, W / 2]).scale(R);
     // atmosphere
     let g = ctx.createRadialGradient(W / 2, W / 2, R * .96, W / 2, W / 2, R * 1.12);
-    g.addColorStop(0, 'rgba(56,189,248,.28)'); g.addColorStop(1, 'rgba(56,189,248,0)');
+    g.addColorStop(0, 'rgba(96,170,255,.42)'); g.addColorStop(1, 'rgba(56,189,248,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, W / 2, R * 1.12, 0, 7); ctx.fill();
-    // ocean
-    g = ctx.createRadialGradient(W / 2 - R * .35, W / 2 - R * .4, R * .1, W / 2, W / 2, R);
-    g.addColorStop(0, '#1b3352'); g.addColorStop(.6, '#0e1c30'); g.addColorStop(1, '#070d17');
-    ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
-    ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(56,189,248,.13)'; ctx.lineWidth = .6; ctx.stroke();
-    // land
-    ctx.beginPath(); path(land); ctx.fillStyle = 'rgba(30,52,80,.96)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(125,211,252,.62)'; ctx.lineWidth = .8; ctx.stroke();
-    ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(125,211,252,.18)'; ctx.lineWidth = .5; ctx.stroke();
+    if (earth.ready) {
+      // realistic sphere: lower resolution while spinning, full when stopped
+      const px = Math.round(R * 2 * (hi > 0 ? dpr : Math.min(dpr, 1.25)));
+      ctx.imageSmoothingQuality = 'high'; ctx.drawImage(earth.render(rot, px), W / 2 - R, W / 2 - R, R * 2, R * 2);
+      ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(255,255,255,.20)'; ctx.lineWidth = .5; ctx.stroke();
+    } else {   // plain globe until the texture is painted
+      // ocean
+      g = ctx.createRadialGradient(W / 2 - R * .35, W / 2 - R * .4, R * .1, W / 2, W / 2, R);
+      g.addColorStop(0, '#1b3352'); g.addColorStop(.6, '#0e1c30'); g.addColorStop(1, '#070d17');
+      ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(56,189,248,.13)'; ctx.lineWidth = .6; ctx.stroke();
+      // land
+      ctx.beginPath(); path(land); ctx.fillStyle = 'rgba(30,52,80,.96)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(125,211,252,.62)'; ctx.lineWidth = .8; ctx.stroke();
+      ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(125,211,252,.18)'; ctx.lineWidth = .5; ctx.stroke();
+    }
     // destination
     if (target && hi > 0) {
       ctx.beginPath(); path(target);
-      ctx.fillStyle = `rgba(245,158,11,${.85 * hi})`; ctx.fill();
+      ctx.fillStyle = `rgba(245,158,11,${.62 * hi})`; ctx.fill();
       ctx.strokeStyle = `rgba(252,211,77,${hi})`; ctx.lineWidth = 1.2; ctx.stroke();
     }
     // flight route Seoul -> destination (dashed, drawn progressively; hidden side is clipped)
     if (routeT > 0) {
       const n = Math.max(2, Math.round(ROUTE.length * routeT));
       ctx.beginPath(); path({ type: 'LineString', coordinates: ROUTE.slice(0, n) });
-      ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(226,232,240,.85)'; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(7,13,23,.45)'; ctx.lineWidth = 3.6; ctx.stroke();
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke(); ctx.setLineDash([]);
       const head = ROUTE[n - 1];
       if (routeT < 1 && visible(head, rot)) {
         const [x, y] = proj(head);
@@ -1184,7 +1304,7 @@
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill();
     }
     // rim
-    ctx.beginPath(); path({ type: 'Sphere' }); ctx.strokeStyle = 'rgba(125,211,252,.35)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); path({ type: 'Sphere' }); ctx.strokeStyle = 'rgba(150,205,255,.22)'; ctx.lineWidth = 1; ctx.stroke();
   }
 
   const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1194,6 +1314,7 @@
   // always spin eastward at least one full turn before stopping
   let dLon = END[0] - START[0]; while (dLon > -360) dLon -= 360;
   const SPIN = 3800, ROUTE_MS = 1800, scramble = '0123456789';
+  let wantPlay = false, started = false;
   let t0 = null, raf = 0, rot = START.slice(), visibleNow = true, done = false;
 
   function info(p) {
@@ -1235,6 +1356,8 @@
     draw(rot, 1, 1, .35);
   }
 
+  function redraw() { const on = started && !wantPlay ? 1 : 0; draw(rot, on, on, .35); }
+
   function play() {
     cancelAnimationFrame(raf);
     if (reduce) { finalFrame(); return; }
@@ -1243,15 +1366,18 @@
   }
 
   size(); draw(START, 0, 0, 0); info(0);
-  $('loc-replay').onclick = play;
-  let started = false;
+  $('loc-replay').onclick = () => { wantPlay = false; started = true; play(); };
   new IntersectionObserver(es => {
     const e = es[es.length - 1];
     visibleNow = e.isIntersecting;
-    if (e.intersectionRatio >= .6 && !started) { started = true; play(); }
-    else if (visibleNow && started && !raf && !reduce && !done) raf = requestAnimationFrame(frame);  // resume
+    if (e.intersectionRatio >= .6 && !started) {
+      started = true;
+      if (earth.ready || !window.TravelEarth) play();
+      else { wantPlay = true; setTimeout(() => { if (wantPlay) { wantPlay = false; play(); } }, 1500); }   // slow phone: spin anyway
+    }
+    else if (visibleNow && started && !wantPlay && !raf && !reduce && !done) raf = requestAnimationFrame(frame);  // resume
   }, { threshold: [0, .6] }).observe(section);
-  addEventListener('resize', () => { size(); if (!raf) draw(rot, started ? 1 : 0, started ? 1 : 0, .35); });
+  addEventListener('resize', () => { size(); if (!raf) redraw(); });
 })();
 
 </script>

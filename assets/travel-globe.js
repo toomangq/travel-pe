@@ -34,6 +34,7 @@
     const land = topojson.merge(topo, obj.geometries);
     const borders = topojson.mesh(topo, obj, (a, b) => a !== b);
     const grat = d3.geoGraticule10();
+    const earth = window.TravelEarth ? TravelEarth(land, () => { if (!raf && !gone) draw(); }) : null;   // plain globe if missing
     const byIso = new Map(features.map(f => [iso3(f.id), f]));
     const pins = (Array.isArray(window.TRAVEL_STORIES) ? window.TRAVEL_STORIES : []).map(s => {
       if (!s || s.hidden || !HREF_OK.test(s.href || '')) return null;
@@ -53,7 +54,7 @@
     const aim = c => [-c[0], -clampLat(c[1]) * 0.85, TILT];
     const visible = pt => d3.geoDistance(pt, [-rot[0], -rot[1]]) < Math.PI / 2 - 0.02;
 
-    let W = 0, R = 0, dpr = 1;
+    let W = 0, R = 0, dpr = 1, gone = false;
     let rot = hub ? [-50, -22, TILT] : aim(SEOUL);   // hub starts over Europe/West Asia, drifting west to the Americas
     let spinning = !reduce;          // hub: always (after a pause); world: until the first interaction
     let onScreen = true, pageVisible = !document.hidden, tween = null, raf = 0, last = 0, resumeT = 0;
@@ -74,21 +75,27 @@
       ctx.clearRect(0, 0, W, W);
       proj.rotate(rot).translate([W / 2, W / 2]).scale(R);
       let g = ctx.createRadialGradient(W / 2, W / 2, R * .96, W / 2, W / 2, R * 1.1);
-      g.addColorStop(0, 'rgba(56,189,248,.26)'); g.addColorStop(1, 'rgba(56,189,248,0)');
+      g.addColorStop(0, 'rgba(96,170,255,.40)'); g.addColorStop(1, 'rgba(56,189,248,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, W / 2, R * 1.1, 0, 7); ctx.fill();
-      g = ctx.createRadialGradient(W / 2 - R * .35, W / 2 - R * .4, R * .1, W / 2, W / 2, R);
-      g.addColorStop(0, '#1b3352'); g.addColorStop(.6, '#0e1c30'); g.addColorStop(1, '#070d17');
-      ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
-      ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(56,189,248,.13)'; ctx.lineWidth = .6; ctx.stroke();
-      ctx.beginPath(); path(land); ctx.fillStyle = 'rgba(30,52,80,.96)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(125,211,252,.55)'; ctx.lineWidth = .8; ctx.stroke();
-      ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(125,211,252,.18)'; ctx.lineWidth = .5; ctx.stroke();
+      if (earth && earth.ready) {   // realistic earth (assets/travel-earth.js); size capped so the endless spin stays light
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(earth.render(rot, Math.min(640, Math.round(R * 2 * Math.min(dpr, 1.5)))), W / 2 - R, W / 2 - R, R * 2, R * 2);
+        ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = .5; ctx.stroke();
+      } else {
+        g = ctx.createRadialGradient(W / 2 - R * .35, W / 2 - R * .4, R * .1, W / 2, W / 2, R);
+        g.addColorStop(0, '#1b3352'); g.addColorStop(.6, '#0e1c30'); g.addColorStop(1, '#070d17');
+        ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
+        ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(56,189,248,.13)'; ctx.lineWidth = .6; ctx.stroke();
+        ctx.beginPath(); path(land); ctx.fillStyle = 'rgba(30,52,80,.96)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(125,211,252,.55)'; ctx.lineWidth = .8; ctx.stroke();
+        ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(125,211,252,.18)'; ctx.lineWidth = .5; ctx.stroke();
+      }
 
       for (const p of pins) {
         const lit = p === active || p === hover;
         if (p.f) {
           ctx.beginPath(); path(p.f);
-          ctx.fillStyle = lit ? 'rgba(56,189,248,.92)' : emph ? 'rgba(251,191,36,.98)' : 'rgba(245,158,11,.88)'; ctx.fill();
+          ctx.fillStyle = lit ? 'rgba(56,189,248,.80)' : emph ? 'rgba(251,191,36,.92)' : 'rgba(245,158,11,.72)'; ctx.fill();
           ctx.strokeStyle = lit ? '#e0f2fe' : 'rgba(252,211,77,.95)'; ctx.lineWidth = emph && !lit ? 1.8 : 1.1; ctx.stroke();
         }
         if (!visible(p.c)) continue;
@@ -134,6 +141,7 @@
     const running = () => tween || (spinning && onScreen && pageVisible);
     function frame(now) {
       raf = 0;
+      if (hub && !tween && last && now - last < 30) { raf = requestAnimationFrame(frame); return; }
       const dt = last ? Math.min(64, now - last) : 16; last = now;
       if (tween) {
         const k = Math.min(1, (now - tween.t0) / tween.ms), e = easeInOut(k);
@@ -274,6 +282,7 @@
       release() { active = null; spot = null; setLabel(null); linkCard(hover); if (hub) pauseSpin(); if (!raf) draw(); },
       emphasize(on) { emph = !!on; if (!raf) draw(); },
       destroy() {
+        gone = true;
         if (raf) cancelAnimationFrame(raf);
         raf = 0; spinning = false; clearTimeout(resumeT);
         if (io) io.disconnect();
