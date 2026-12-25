@@ -34,7 +34,9 @@
     const land = topojson.merge(topo, obj.geometries);
     const borders = topojson.mesh(topo, obj, (a, b) => a !== b);
     const grat = d3.geoGraticule10();
-    const earth = window.TravelEarth ? TravelEarth(land, () => { if (!raf && !gone) draw(); }) : null;   // plain globe if missing
+    const earth = window.TravelEarth ? TravelEarth(land, () => fadeIn()) : null;   // plain globe if missing or failed
+    const alpha = () => earth.alpha ? earth.alpha() : earth.ready ? 1 : 0;
+    function fadeIn() { if (gone) return; if (!raf) draw(); if (earth.ready && alpha() < 1) requestAnimationFrame(fadeIn); }
     const byIso = new Map(features.map(f => [iso3(f.id), f]));
     const pins = (Array.isArray(window.TRAVEL_STORIES) ? window.TRAVEL_STORIES : []).map(s => {
       if (!s || s.hidden || !HREF_OK.test(s.href || '')) return null;
@@ -77,11 +79,18 @@
       let g = ctx.createRadialGradient(W / 2, W / 2, R * .96, W / 2, W / 2, R * 1.1);
       g.addColorStop(0, 'rgba(96,170,255,.40)'); g.addColorStop(1, 'rgba(56,189,248,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, W / 2, R * 1.1, 0, 7); ctx.fill();
+      const plain = !earth || earth.failed;
+      if (!plain) {   // dark disc; the earth and the pins fade in over it
+        g = ctx.createRadialGradient(W / 2 - R * .35, W / 2 - R * .4, R * .1, W / 2, W / 2, R);
+        g.addColorStop(0, '#13243b'); g.addColorStop(.6, '#0b1626'); g.addColorStop(1, '#070d17');
+        ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
+        ctx.globalAlpha = alpha();
+      }
       if (earth && earth.ready) {   // realistic earth (assets/travel-earth.js); size capped so the endless spin stays light
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(earth.render(rot, Math.min(640, Math.round(R * 2 * Math.min(dpr, 1.5)))), W / 2 - R, W / 2 - R, R * 2, R * 2);
         ctx.beginPath(); path(borders); ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = .5; ctx.stroke();
-      } else {
+      } else if (plain) {
         g = ctx.createRadialGradient(W / 2 - R * .35, W / 2 - R * .4, R * .1, W / 2, W / 2, R);
         g.addColorStop(0, '#1b3352'); g.addColorStop(.6, '#0e1c30'); g.addColorStop(1, '#070d17');
         ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
@@ -135,6 +144,7 @@
           ctx.fillStyle = '#ffffff'; ctx.fillText(spot.name, x + 8, y - 8);
         }
       }
+      ctx.globalAlpha = 1;
       ctx.beginPath(); path({ type: 'Sphere' }); ctx.strokeStyle = 'rgba(125,211,252,.35)'; ctx.lineWidth = 1; ctx.stroke();
     }
 
