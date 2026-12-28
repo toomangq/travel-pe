@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갈대의 순천, 바다의 여수 · 국내 도시별 이야기 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Song+Myung&family=Nanum+Myeongjo:wght@800&family=Gowun+Batang:wght@700&family=Hahmlet:wght@600&family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css" rel="stylesheet">
+<style>
+  /* Design language follows the TRAVEL P.E. portal (shared-theme.css): deep navy, cyan line-art,
+     amber accent, mono labels, light slate canvas with white cards. */
+  :root {
+    --void: #070d17; --steel: #0f1b2d; --steel-mid: #16263d; --steel-line: #1e314a;
+    --bg: #f3f6fa; --surface: #ffffff; --ink: #0f172a; --muted: #64748b; --body-ink: #1e293b; --line: #d8e1ec;
+    --accent: #0284c7; --accent-soft: #e0f2fe; --cyan: #38bdf8; --amber: #f59e0b; --box: #ffffff;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+    --title-font: "Song Myung", var(--serif);
+    --sans: "Inter", "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--body-ink); font-family: var(--sans);
+         font-size: 17px; line-height: 1.9; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+
+  /* ---------- portal bar (same as the TRAVEL P.E. site) ---------- */
+  .portal { background: var(--void); color: #cbd5e1; border-bottom: 1px solid var(--steel-line);
+            font: 12px/1.2 var(--sans); position: relative; z-index: 40; }
+  .portal::before { content: ""; display: block; height: 2px;
+                    background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 38%, #f59e0b 72%, #0284c7 100%); opacity: .85; }
+  .portal-inner { max-width: 1440px; margin: 0 auto; padding: 0 16px; min-height: 40px; display: flex;
+                  align-items: center; gap: 12px; flex-wrap: wrap; }
+  .portal-brand { display: inline-flex; align-items: center; gap: 8px; color: #f8fafc; text-decoration: none;
+                  font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+  .portal-brand small { font-weight: 500; font-size: 11px; color: #94a3b8; letter-spacing: 0; }
+  .portal-sep { width: 1px; height: 14px; background: #243752; }
+  .portal-cat { font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #7dd3fc; white-space: nowrap; }
+  .portal-nav { display: flex; gap: 2px; margin-left: auto; }
+  .portal-nav a { color: #94a3b8; text-decoration: none; font-size: 11px; font-weight: 500; padding: 12px 8px 10px;
+                  border-bottom: 2px solid transparent; white-space: nowrap; }
+  .portal-nav a b { font: 600 10px var(--mono); color: #64748b; margin-right: 4px; }
+  .portal-nav a:hover { color: #f1f5f9; background: rgba(56,189,248,.06); }
+  .portal-nav a.active { color: #fff; border-bottom-color: var(--cyan); background: rgba(56,189,248,.09); }
+  .portal-nav a.active b { color: var(--cyan); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: 62vh; min-height: 400px; max-height: 640px; overflow: hidden; background: var(--steel); }
+  @media (max-width: 700px) { .hero { height: 56vh; min-height: 360px; } }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+  .hero::after { content: ""; position: absolute; inset: 0;
+                 background: linear-gradient(180deg, rgba(7,13,23,.10) 30%, rgba(7,13,23,.55) 70%, rgba(7,13,23,.92) 100%); }
+  .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; color: #fff;
+               max-width: 1040px; margin: 0 auto; padding: 0 28px 44px; }
+  .kicker { font: 600 11.5px var(--mono); letter-spacing: .16em; color: #7dd3fc; display: flex; align-items: center; gap: 10px; }
+  .kicker::before { content: ""; width: 26px; height: 1.5px; background: var(--amber); }
+  .hero h1 { font-family: var(--title-font); font-weight: var(--title-weight, 400); font-size: clamp(34px, 5.2vw, 64px);
+             line-height: 1.18; margin: 12px 0 14px; letter-spacing: -.01em; }
+  .hero .subtitle { font-size: clamp(16px, 1.8vw, 20px); color: #cbd5e1; margin: 0; max-width: 700px; line-height: 1.6; }
+  .hero .meta { margin-top: 20px; font: 500 12px var(--mono); color: #94a3b8; letter-spacing: .06em; }
+  .hero-caption { position: absolute; right: 18px; bottom: 14px; z-index: 1; color: rgba(226,232,240,.75);
+                  font: 11.5px var(--mono); margin: 0; }
+
+  /* ---------- route locator (globe) ---------- */
+  .locator { position: relative; overflow: hidden; color: #f8fafc; border-bottom: 1px solid #1d314d;
+             background:
+               radial-gradient(ellipse 50% 70% at 85% 80%, rgba(245,158,11,.13) 0%, rgba(245,158,11,0) 70%),
+               radial-gradient(ellipse 50% 70% at 15% 15%, rgba(56,189,248,.12) 0%, rgba(56,189,248,0) 68%),
+               linear-gradient(180deg, #070e1a 0%, #0d1a2e 60%, #11233b 100%); }
+  .loc-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .loc-panel { position: relative; max-width: 1040px; margin: 0 auto; padding: 34px 24px 40px; }
+  .loc-card { border: 1px solid var(--steel-line); border-radius: 16px; background: rgba(7,13,23,.55);
+              box-shadow: 0 22px 50px rgba(3,8,18,.45); overflow: hidden; }
+  .loc-head, .loc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+                         font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 12px 18px; }
+  .loc-head { border-bottom: 1px solid var(--steel-line); color: #e2e8f0; }
+  .loc-head .live { display: inline-flex; align-items: center; gap: 8px; }
+  .loc-head .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+                            box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+  .loc-head .route { color: #7dd3fc; }
+  .loc-head .route em { font-style: normal; color: var(--amber); }
+  .loc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px 18px; }
+  .loc-globe { position: relative; aspect-ratio: 1; max-width: 400px; width: 100%; justify-self: center; }
+  .loc-globe canvas { width: 100%; height: 100%; display: block; }
+  .loc-info { padding: 10px 8px 10px 4px; }
+  .loc-eyebrow { font: 600 11px var(--mono); letter-spacing: .14em; color: #7dd3fc; display: flex; align-items: center; gap: 10px; }
+  .loc-eyebrow::before { content: ""; width: 26px; height: 1.5px; background: var(--amber); }
+  .loc-name { font: 800 clamp(34px, 4.6vw, 52px)/1.1 var(--sans); letter-spacing: -.03em; margin: 14px 0 4px; min-height: 1.1em; }
+  .loc-name .caret { display: inline-block; width: 3px; height: .9em; background: var(--cyan); margin-left: 6px;
+                     vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
+  .loc-en { font: 600 14px var(--mono); letter-spacing: .22em; color: #94a3b8; text-transform: uppercase; min-height: 1.4em; }
+  .loc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px;
+              border-top: 1px solid var(--steel-line); }
+  .loc-grid div { padding: 14px 10px 4px 0; }
+  .loc-grid dt { font: 600 10.5px var(--mono); letter-spacing: .12em; color: #64748b; }
+  .loc-grid dd { margin: 4px 0 0; font: 700 17px var(--mono); color: #f1f5f9; font-variant-numeric: tabular-nums; }
+  .loc-foot { border-top: 1px solid var(--steel-line); color: #64748b; }
+  .loc-foot .state { color: #7dd3fc; }
+  .loc-foot .state.locked { color: var(--amber); }
+  .loc-replay { font: 600 11px var(--mono); letter-spacing: .08em; color: #cbd5e1; background: rgba(15,27,45,.8);
+                border: 1px solid rgba(148,163,184,.28); border-radius: 7px; padding: 6px 11px; cursor: pointer; }
+  .loc-replay:hover { border-color: rgba(125,211,252,.6); color: #fff; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 760px) {
+    .loc-body { grid-template-columns: 1fr; }
+    .loc-globe { max-width: 300px; }
+    .loc-info { text-align: center; }
+    .loc-eyebrow { justify-content: center; }
+  }
+
+  /* ---------- article ---------- */
+  article { max-width: 760px; margin: 0 auto; padding: 64px 24px 40px; }
+  section { margin-bottom: 72px; }
+  h2 { font: 800 30px/1.4 var(--sans); letter-spacing: -.025em; color: var(--ink); margin: 0 0 28px;
+       padding-top: 26px; border-top: 1px solid var(--line); }
+  .sec-num { display: flex; align-items: center; gap: 10px; font: 700 11.5px var(--mono); letter-spacing: .14em;
+             color: var(--accent); margin-bottom: 8px; }
+  .sec-num::before { content: ""; width: 22px; height: 1.5px; background: var(--amber); }
+  h3 { font: 700 21px/1.5 var(--sans); letter-spacing: -.015em; color: var(--ink); margin: 46px 0 12px; }
+  p { margin: 0 0 1.25em; }
+  strong { font-weight: 700; color: var(--ink); }
+  ul { padding-left: 1.2em; margin: 0 0 1.4em; }
+  li { margin-bottom: .35em; }
+  li::marker { color: var(--accent); }
+  blockquote { font: 600 21px/1.7 var(--sans); letter-spacing: -.01em; color: var(--steel);
+               margin: 44px 0; padding: 18px 24px; border-left: 3px solid var(--cyan);
+               background: linear-gradient(90deg, rgba(56,189,248,.08), rgba(56,189,248,0)); border-radius: 0 10px 10px 0; }
+  .box { background: var(--box); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px 8px;
+         margin: 34px 0; font-size: 15.5px; box-shadow: 0 6px 18px rgba(15,27,45,.04); position: relative; overflow: hidden; }
+  .box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                 background: linear-gradient(90deg, #0284c7, #38bdf8 55%, #f59e0b); }
+  .box h4 { margin: 0 0 10px; font: 800 13px var(--sans); letter-spacing: .02em; color: var(--accent); }
+  .box ul { margin-bottom: 1em; }
+
+  .stats { margin: 34px 0; padding: 20px 22px 22px; background: var(--box); border: 1px solid var(--line);
+           border-radius: 12px; box-shadow: 0 6px 18px rgba(15,27,45,.04); }
+  .stats h4 { margin: 0 0 14px; font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: #f8fafc;
+          border: 1px solid var(--line); border-top: 2px solid #38bdf8; border-radius: 8px; line-height: 1.45; }
+  .stat-label { font: 600 12px var(--sans); color: #64748b; }
+  .stat-value { font: 800 22px/1.25 var(--sans); letter-spacing: -.01em; color: var(--ink, #0f1b2d); font-variant-numeric: tabular-nums; }
+  .stat-note { font: 11.5px/1.45 var(--sans); color: #94a3b8; }
+  .stat-grid > p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: #64748b; }
+
+  .memory { position: relative; margin: 34px 0; padding: 22px 26px 8px; background: #fffbeb;
+            border: 1px solid #fde7b0; border-left: 3px solid var(--amber); border-radius: 0 12px 12px 0; }
+  .memory h4 { margin: 0 0 8px; font: 800 13px var(--sans); letter-spacing: .02em; color: #b45309; }
+  .memory p { font-family: "Gowun Batang", var(--serif); font-size: 16.5px; line-height: 1.85; color: #44403c; }
+  .memory::before { content: "✈"; position: absolute; right: 16px; top: 12px; color: #f2c46d; }
+
+  figure.photo { margin: 48px -140px; }
+  figure.photo img { width: 100%; display: block; border-radius: 12px; background: var(--line);
+                     box-shadow: 0 14px 34px rgba(15,27,45,.10); }
+  figure.photo.portrait { margin: 48px auto; max-width: 520px; }
+  figcaption { font: 12px/1.5 var(--mono); color: var(--muted); margin-top: 12px; padding-left: 2px; letter-spacing: .02em; }
+  figure.photo[hidden] { display: none; }
+  @media (max-width: 1060px) { figure.photo { margin: 40px -24px; } figure.photo img { border-radius: 0; } figure.photo figcaption { padding: 0 24px; } }
+
+  .sources { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .sources h2 { font-size: 18px; }
+  .sources li { word-break: break-all; }
+  footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+  footer div { max-width: 1440px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  footer b { font: 600 11.5px var(--mono); color: #334155; }
+
+  /* ---------- floating toolbar ---------- */
+  .toolbar { position: fixed; top: 54px; right: 16px; z-index: 50; display: flex; gap: 6px; flex-wrap: wrap;
+             justify-content: flex-end; max-width: calc(100vw - 32px); font-family: var(--sans); }
+  .toolbar button { font: 600 12.5px var(--sans); padding: 8px 13px; border-radius: 8px; cursor: pointer;
+                    border: 1px solid rgba(148,163,184,.35); background: rgba(15,27,45,.86); color: #e2e8f0;
+                    backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(3,8,18,.25); }
+  .toolbar button:hover { border-color: rgba(125,211,252,.6); color: #fff; }
+  .toolbar button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .toolbar .fmt, .toolbar .owner { display: none; }
+  body.unlocked .toolbar .owner { display: inline-block; }
+  body.unlocked #btn-unlock { display: none; }
+  #btn-unlock { opacity: .72; }
+  #btn-unlock:hover { opacity: 1; }
+  .auth { position: fixed; inset: 0; z-index: 120; background: rgba(7,13,23,.72); display: none;
+          align-items: center; justify-content: center; padding: 24px; }
+  .auth.open { display: flex; }
+  .auth form { width: min(360px, 100%); background: var(--steel); color: #f8fafc; border: 1px solid var(--steel-line);
+               border-radius: 14px; padding: 22px 22px 18px; box-shadow: 0 22px 50px rgba(3,8,18,.5); }
+  .auth h3 { margin: 0 0 4px; font: 800 18px var(--sans); }
+  .auth p { margin: 0 0 14px; font-size: 12.5px; color: #94a3b8; line-height: 1.5; }
+  .auth input { width: 100%; font: 600 16px var(--mono); padding: 10px 12px; border-radius: 8px; color: #fff;
+                background: var(--void); border: 1px solid var(--steel-line); outline: none; letter-spacing: .2em; }
+  .auth input:focus { border-color: var(--cyan); }
+  .auth .err { color: #fca5a5; font-size: 12.5px; min-height: 1.4em; margin: 8px 0 0; }
+  .auth .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .auth button { font: 600 13px var(--sans); padding: 8px 14px; border-radius: 8px; cursor: pointer;
+                 border: 1px solid rgba(148,163,184,.35); background: rgba(255,255,255,.04); color: #e2e8f0; }
+  .auth button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  body.editing .toolbar .fmt { display: inline-block; }
+  .status { position: fixed; top: 96px; right: 22px; z-index: 50; font: 12px var(--mono); color: var(--muted); }
+  body.editing article [contenteditable="true"], body.editing .hero-text [contenteditable="true"] { outline: none; }
+  body.editing article { box-shadow: 0 0 0 2px var(--accent-soft); border-radius: 12px; background: #fff; }
+  body.editing figcaption { outline: 1px dashed #94a3b8; padding: 2px 6px; }
+  body.editing .hero-caption { outline: 1px dashed rgba(255,255,255,.6); padding: 2px 6px; z-index: 2; }
+  body.editing figure.photo img, body.editing .hero img { cursor: pointer; }
+  body.editing .hero-text { outline: 2px dashed rgba(125,211,252,.55); outline-offset: 8px; }
+
+  /* ---------- photo picker ---------- */
+  .picker { position: fixed; inset: 0; z-index: 100; background: rgba(7,13,23,.78); display: none;
+            align-items: center; justify-content: center; padding: 24px; }
+  .picker.open { display: flex; }
+  .picker-panel { background: var(--bg); width: min(1180px, 100%); max-height: 100%; display: flex; flex-direction: column;
+                  border-radius: 14px; overflow: hidden; border: 1px solid var(--steel-line); }
+  .picker-head { padding: 16px 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+                 background: var(--steel); color: #f8fafc; border-bottom: 1px solid var(--steel-line); }
+  .picker-head h3 { margin: 0; font: 800 18px var(--sans); }
+  .picker-head h3 span { font: 600 13px var(--mono); color: var(--amber); }
+  .picker-head .hint { font-size: 12.5px; color: #94a3b8; flex: 1; min-width: 240px; line-height: 1.55; }
+  .picker-head .hint b { color: #e2e8f0; font-weight: 600; }
+  .picker-head button { font: 600 12.5px var(--sans); padding: 8px 13px; border-radius: 8px; cursor: pointer;
+                        border: 1px solid rgba(148,163,184,.35); background: rgba(255,255,255,.04); color: #e2e8f0; }
+  .picker-head button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .picker-grid { overflow-y: auto; padding: 18px 22px 26px; display: grid; gap: 14px;
+                 grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); grid-auto-rows: max-content;
+                 flex: 1; min-height: 0; }
+  .card { position: relative; cursor: pointer; border-radius: 10px; overflow: hidden; background: #fff;
+          border: 3px solid transparent; transition: border-color .12s; box-shadow: 0 2px 8px rgba(15,27,45,.06); }
+  .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .card .cap { font: 11px/1.4 var(--mono); padding: 6px 8px; color: var(--muted); }
+  .card .no { position: absolute; top: 6px; left: 6px; background: rgba(7,13,23,.7); color: #fff; font: 600 11px var(--mono);
+              padding: 1px 7px; border-radius: 6px; }
+  .card .order { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%;
+                 background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+                 display: none; align-items: center; justify-content: center; }
+  .card.sel { border-color: var(--accent); }
+  .card.sel .order { display: flex; }
+  .card.sel.hero-pick .order { width: auto; padding: 0 10px; border-radius: 15px; background: var(--amber); }
+  .card:not(.sel).full { opacity: .72; }
+  .card .blog { position: absolute; left: 6px; bottom: 34px; background: #03C75A; color: #fff; font-size: 10.5px;
+                padding: 1px 6px; border-radius: 6px; }
+  .tray { display: flex; gap: 10px; overflow-x: auto; padding: 12px 22px 14px; border-bottom: 1px solid var(--line);
+          background: #e8eef5; min-height: 150px; align-items: flex-start; flex-shrink: 0; }
+  .tray:empty::before { content: "아래에서 사진을 클릭하면 여기에 순서대로 놓입니다"; color: var(--muted); font-size: 13px; margin: auto; }
+  .tile { flex: 0 0 132px; background: #fff; border-radius: 8px; overflow: hidden; cursor: grab;
+          border: 2px solid transparent; position: relative; user-select: none; }
+  .tile.dragging { opacity: .4; }
+  .tile.over { border-color: var(--accent); }
+  .tile.ins-before { box-shadow: -7px 0 0 -2px var(--accent); }
+  .tile.ins-after { box-shadow: 7px 0 0 -2px var(--accent); }
+  .tray.drop-end { background: rgba(2,132,199,.08); }
+  .card[draggable="true"] { cursor: grab; }
+  .card.swap-target { outline: 3px dashed var(--accent); outline-offset: -3px; }
+  .card.dragging { opacity: .4; }
+  .tile img { width: 100%; height: 78px; object-fit: cover; display: block; pointer-events: none; }
+  .tile .slot { font: 700 10.5px var(--mono); padding: 4px 6px 0; color: var(--accent); white-space: nowrap;
+                overflow: hidden; text-overflow: ellipsis; }
+  .tile .ctl { display: flex; justify-content: space-between; padding: 2px 4px 4px; }
+  .tile .ctl button { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 2px 6px; color: var(--ink); }
+  .tile .ctl button:hover { color: var(--accent); }
+  .tile .num { position: absolute; top: 4px; left: 4px; background: var(--accent); color: #fff; font: 700 11px var(--mono);
+               padding: 1px 7px; border-radius: 6px; }
+  .toolbar select { font: 600 12.5px var(--sans); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,.35);
+                    background: rgba(15,27,45,.86); color: #e2e8f0; display: none; }
+  body.editing .toolbar select { display: inline-block; }
+
+  @media (prefers-reduced-motion: reduce) { .loc-name .caret { animation: none; } }
+  @media print { .toolbar, .status, .picker, .auth, .portal, .locator { display: none !important; } }
+</style>
+<style id="portal-extra">.portal-div{width:1px;height:14px;background:rgba(148,163,184,.22);margin:0 4px;align-self:center}.portal-credit{font:600 11px var(--mono);color:#e2e8f0;padding:4px 10px;border-radius:6px;white-space:nowrap;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.18)}.crumbs{background:var(--steel);border-bottom:1px solid var(--steel-line);font:600 11.5px/1.4 var(--mono);color:#8fa3bc}.crumbs>div{max-width:1440px;margin:0 auto;padding:9px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.crumbs a{color:#7dd3fc;text-decoration:none}.crumbs a:hover{color:#fff;text-decoration:underline}.crumbs [aria-current]{color:#fbbf24}.crumbs .sep{color:#475569}@media (max-width:1100px){.portal-credit{display:none}}@media (max-width:1000px){.portal-nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.portal-nav a{flex:0 0 auto}}@media print{.crumbs{display:none!important}}</style>
+<script id="portal-extra-js">addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.toolbar');if(!t)return;var h=[].slice.call(document.querySelectorAll('nav.portal,.crumbs'));function f(){var b=0;h.forEach(function(e){b=Math.max(b,e.getBoundingClientRect().bottom)});t.style.top=Math.max(8,b+8)+'px'}f();addEventListener('resize',f);addEventListener('scroll',f,{passive:true})});</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E">
+<meta name="description" content="순천만의 갯벌에서 여수의 밤바다까지 — 그리고 만드는 여수, 잇는 순천의 에너지 이야기 — TRAVEL P.E. (트래블기술사) 국내 도시별 이야기">
+<style>#btn-saveas,#btn-unlock,#btn-lock{display:none!important}</style>
+<link rel="alternate" hreflang="ko" href="index.html">
+<link rel="alternate" hreflang="en" href="index.en.html">
+<script id="i18n-js" src="../../../assets/i18n.js"></script>
+</head>
+<body>
+
+<nav class="portal" aria-label="사이트 메뉴"><div class="portal-inner"><a class="portal-brand" href="../../../index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.8"/><line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#f59e0b" stroke-width="1.6"/><circle cx="12" cy="12" r="2.3" fill="#38bdf8"/></svg><span>TRAVEL P.E.</span><small>(트래블기술사)</small></a><span class="portal-sep"></span><span class="portal-cat">01 · Travel</span><div class="portal-nav"><a href="../../../index.html"><b>MAIN</b>Home</a><a href="../../../travel.html"><b>01</b>여행</a><a href="../../../instrumentation.html"><b>02</b>계측제어</a><span class="portal-div" aria-hidden="true"></span><a href="../../../travel/world/index.html"><b>WORLD</b>해외 나라별</a><a href="../../../travel/korea/index.html" class="active"><b>KOREA</b>국내 도시별</a></div><span class="portal-credit">produced by Travel P.E.</span></div></nav>
+<nav class="crumbs" aria-label="현재 위치"><div><a href="../../../index.html">Home</a><span class="sep">›</span><a href="../../../travel.html">01 여행</a><span class="sep">›</span><a href="../index.html">국내 도시별 이야기</a><span class="sep">›</span><span aria-current="page">여수·순천</span></div></nav>
+
+<div class="toolbar" id="toolbar">
+  <button class="fmt" data-cmd="bold" title="굵게 (Ctrl+B)"><b>B</b></button>
+  <button class="fmt" data-cmd="h3" title="선택한 문단을 소제목으로">소제목</button>
+  <button class="fmt" data-cmd="blockquote" title="선택한 문단을 인용구로">인용구</button>
+  <button class="fmt" data-cmd="p" title="일반 문단으로 되돌리기">본문</button>
+  <button class="fmt" id="btn-photos" title="후보 사진 중 블로그에 넣을 사진 고르기">사진 고르기</button>
+  <select id="font-pick" title="대제목 글씨체"></select>
+  <button class="fmt" id="btn-reset" title="이 브라우저에 자동 저장된 수정 내용을 지우고 원본으로">원본 복원</button>
+  <button id="btn-edit" class="owner primary">편집하기</button>
+  <button id="btn-save" class="owner" title="수정한 내용을 이 파일에 그대로 저장 (Ctrl+S)">저장</button>
+  <button id="btn-saveas" class="owner" title="output\Results 폴더에 다른 이름으로 저장 (Ctrl+Shift+S)">다른 이름으로 저장</button>
+  <button id="btn-lock" class="owner" title="편집 모드를 잠급니다">🔒 잠금</button>
+  <button id="btn-unlock" title="비밀번호를 넣으면 편집할 수 있습니다">🔒 편집 모드</button>
+</div>
+<div class="auth" id="auth" role="dialog" aria-modal="true" aria-label="편집 비밀번호">
+  <form id="auth-form" autocomplete="off">
+    <h3>편집 모드</h3>
+    <p>블로그 주인만 편집할 수 있습니다. 비밀번호를 입력하세요.</p>
+    <input type="password" id="auth-pw" autocomplete="current-password" aria-label="비밀번호">
+    <div class="err" id="auth-err" role="alert"></div>
+    <div class="row"><button type="button" id="auth-cancel">취소</button><button type="submit" class="primary">확인</button></div>
+  </form>
+</div>
+<div class="status" id="status"></div>
+
+<header class="hero">
+  <img data-slot="0" alt="">
+  <div class="hero-text" data-editable>
+    <div class="kicker">TRAVEL &amp; ENERGY · YEOSU &amp; SUNCHEON</div>
+    <h1>갈대의 순천, 바다의 여수</h1>
+    <p class="subtitle">순천만의 갯벌에서 여수의 밤바다까지 — 그리고 만드는 여수, 잇는 순천의 에너지 이야기</p>
+    <div class="meta">2026년 12월</div>
+  </div>
+  <p class="hero-caption" data-hero-caption></p>
+</header>
+
+<section class="locator" id="locator" aria-label="여행지 위치">
+  <canvas class="loc-stars" aria-hidden="true"></canvas>
+  <div class="loc-panel">
+    <div class="loc-card">
+      <div class="loc-head"><span class="live">TRAVEL P.E. · ROUTE LOCATOR</span><span class="route">SEOUL <em>✈</em> YEOSU &amp; SUNCHEON</span></div>
+      <div class="loc-body">
+        <div class="loc-globe"><canvas id="globe" role="img" aria-label="지구본이 돌아 여수·순천에 멈추는 애니메이션"></canvas></div>
+        <div class="loc-info">
+          <div class="loc-eyebrow">DESTINATION · KR</div>
+          <div class="loc-name"><span id="loc-name"></span><span class="caret" aria-hidden="true"></span></div>
+          <div class="loc-en" id="loc-en"></div>
+          <dl class="loc-grid">
+            <div><dt>LAT</dt><dd id="loc-lat">—</dd></div>
+            <div><dt>LON</dt><dd id="loc-lon">—</dd></div>
+            <div><dt>FROM SEOUL</dt><dd id="loc-dist">—</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="loc-foot"><span class="state" id="loc-state">STANDBY</span><button type="button" class="loc-replay" id="loc-replay">↻ REPLAY</button></div>
+    </div>
+  </div>
+</section>
+
+<article id="article" data-editable>
+<section>
+<h2><span class="sec-num">01</span>두 도시의 첫인상 — 남해안에서 맞닿은 이웃</h2>
+<p>여수와 순천은 전라남도 동부에서 어깨를 맞대고 있다. 2026년 7월 1일 광주와 전남이 합쳐 전남광주통합특별시가 출범하면서 지금은 둘 다 그 안의 도시가 되었다. 순천은 조계산에서 흘러내린 물길이 갯벌에 닿는 곳이고, 여수는 바다로 길게 뻗은 반도와 수많은 섬이다.</p>
+<p>성격은 뚜렷하게 다르다. 순천은 학교와 시장, 갈대밭이 먼저 떠오른다. 여수는 항구와 밤바다, 그리고 밤에도 불이 꺼지지 않는 석유화학 단지다. 한쪽은 '남겨 두는 것'으로, 다른 쪽은 '짓고 돌리는 것'으로 도시를 키웠다. 그래서 두 곳을 나란히 보면 한국 남해안의 지난 반세기가 읽힌다.</p>
+<figure class="photo" data-slot="1"><img alt=""><figcaption></figcaption></figure>
+<aside class="box"><h4>한눈에 보는 두 도시</h4>
+<ul>
+<li><strong>인구 (2026년 하반기):</strong> 순천 약 27만 3천 명 · 여수 약 25만 9천 명</li>
+<li><strong>대표 명소:</strong> 순천만습지·국가정원·낙안읍성·선암사·송광사 / 오동도·진남관·돌산·향일암</li>
+<li><strong>대표 음식:</strong> 국밥·짱뚱어탕·고들빼기김치 / 돌산갓김치·게장·서대회·갯장어</li>
+<li><strong>관문:</strong> 전라선 순천역과 여수엑스포역, 여수공항</li>
+</ul>
+</aside>
+</section>
+<section>
+<h2><span class="sec-num">02</span>역사 — 고을의 순천, 수영(水營)의 여수</h2>
+<h3>이름과 사람 — 팔마비가 남긴 것</h3>
+<p>순천의 옛 이름은 백제의 감평군, 통일신라의 승평군이다. 고려 때 승주를 거쳐 1310년 순천부가 되었고, 조선 태종 때인 1413년 순천도호부가 되었다. 전라도 남동쪽의 행정과 군사를 맡는 큰 고을이었다.</p>
+<p>이 도시가 자랑하는 비석 하나가 있다. <strong>팔마비(八馬碑)</strong>다. 고려 충렬왕 때 승평부사 최석이 임기를 마치고 떠나자 고을 사람들은 관례대로 말 여덟 마리를 바쳤다. 최석은 서울에 도착한 뒤, 오는 길에 태어난 망아지까지 더해 돌려보냈다. 이 일로 말을 바치는 관행이 사라졌고 사람들은 비를 세웠다. 지금의 비는 정유재란 때 부서진 것을 1617년에 승주부사 이수광이 다시 세운 것이다.</p>
+<h3>낙안 — 돌로 두른 마을</h3>
+<p>순천 서남쪽의 <strong>낙안읍성</strong>은 조선의 고을이 통째로 남은 곳이다. 조선 초 왜구를 막으려고 흙으로 성을 쌓았고, 뒤에 돌성으로 고쳐 지었다. 인조 때 군수로 온 임경업 장군이 지금의 성을 쌓았다는 이야기가 마을에 전한다. 1.4km 남짓한 성벽 안에 동헌과 객사, 장터, 그리고 초가집이 남아 있고 지금도 주민이 산다. 국가 사적으로 지정된 마을이다.</p>
+<figure class="photo" data-slot="2"><img alt=""><figcaption></figcaption></figure>
+<h3>산사 — 선암사와 송광사</h3>
+<p>조계산은 큰 절 두 곳을 품었다. <strong>선암사</strong>는 신라 말 도선국사가 지었다고 전하며, 2018년 '산사, 한국의 산지승원'의 하나로 유네스코 세계유산에 올랐다. <strong>송광사</strong>는 고려 때 보조국사 지눌이 수행 결사를 이끈 곳이다. 열여섯 명의 국사를 냈다고 해서 통도사, 해인사와 함께 삼보사찰 가운데 승보사찰로 불린다.</p>
+<h3>전라좌수영 — 이순신이 준비한 바다</h3>
+<p>여수의 역사는 수군에서 시작한다고 해도 지나치지 않다. 조선 성종 때인 1479년 지금의 여수에 <strong>전라좌수영</strong>이 놓였고, 1591년 전라좌수사로 부임한 이순신은 이곳에서 전쟁을 준비했다. 거북선과 첫 출전의 이야기가 서린 바다이기도 하다.</p>
+<p>좌수영의 중심 건물 터에는 1599년 객사인 <strong>진남관</strong>이 세워졌다. 1716년 불에 타 1718년에 다시 지었고, 지금은 국보다. 정면 15칸의 긴 지붕은 현존하는 지방 관아 건물 가운데 가장 큰 규모로 꼽힌다. 2015년부터 건물을 통째로 해체해 고치는 긴 보수를 거쳐 2025년 다시 문을 열었다.</p>
+<h3>왜성과 1948년 — 두 도시가 함께 겪은 상처</h3>
+<p>1598년, 정유재란의 마지막 국면에서 고니시 유키나가의 일본군은 순천 해룡의 <strong>왜교성(순천왜성)</strong>에 웅크렸다. 조선과 명의 연합군이 뭍과 바다에서 성을 에워쌌고, 일본군의 퇴로를 막는 싸움은 이순신 장군이 전사한 노량해전으로 이어졌다.</p>
+<p>20세기의 상처는 두 도시가 함께 졌다. 1948년 10월, 여수에 주둔하던 국군 제14연대 일부가 제주4·3 진압 출동을 거부하고 봉기하면서 <strong>여수·순천 10·19사건</strong>이 일어났다. 봉기는 여수에서 시작해 곧바로 순천으로 번졌고, 진압 과정에서 두 도시와 주변 고을의 많은 민간인이 희생되었다. 2021년 특별법이 제정되어 진상규명과 희생자 명예회복이 이어지고 있다.</p>
+<figure class="photo" data-slot="3"><img alt=""><figcaption></figcaption></figure>
+<h3>산업도시와 생태도시 — 갈라진 길</h3>
+<p>여수의 방향은 1960년대 후반에 정해졌다. 정유공장이 들어서고 그 곁에 석유화학 공장이 줄지어 서면서 <strong>여수국가산업단지</strong>가 만들어졌다. 1998년에는 여수시·여천시·여천군이 하나의 여수시로 합쳤고, 2012년에는 '살아 있는 바다, 숨 쉬는 연안'을 주제로 세계박람회를 열었다.</p>
+<p>1910년대 미국 남장로회 선교사들이 순천에 선교부를 세우면서 학교가 들어서고 의료 선교가 이어졌고, 1930년대에는 철길이 놓여 교통의 결절점이 되었다. '교육도시'라는 별명은 이 흐름에서 자랐다.</p>
+<p>방향이 크게 바뀐 것은 순천만을 지키기로 하면서다. 1990년대 하천 정비와 골재 채취 계획에 맞서 시민들이 갈대밭을 지켰다. 순천만은 2006년 람사르 습지에 등록되었고, 2013년 국제정원박람회를 거쳐 2015년 그 자리가 대한민국 국가정원 1호가 되었다. 2021년에는 '한국의 갯벌'의 하나로 유네스코 세계자연유산에 올랐고, 2026년 7월에는 여수와 고흥의 갯벌까지 유산 구역이 넓어졌다. 2023년에는 정원박람회가 다시 열렸다.</p>
+<blockquote>순천의 현대사에서 가장 큰 결정은 무엇을 짓느냐보다 무엇을 남기느냐였다.</blockquote>
+</section>
+<section>
+<h2><span class="sec-num">03</span>경제 — 흔들리는 산단, 방향을 바꾸는 생태도시</h2>
+<h3>여수 — 석유화학의 구조조정</h3>
+<p>여수 경제의 기둥은 국가산단이다. 정유와 석유화학이 원료를 주고받으며 배관으로 이어져 있고, 에틸렌을 만드는 나프타분해설비(NCC) 생산능력은 연 600만 톤대로 국내의 절반 가까이를 차지한다. 공장이 돌면 정비·건설·물류·식당까지 함께 돌아가는 구조다.</p>
+<p>그 기둥이 흔들리고 있다. 공급 과잉이 겹치면서 업계는 설비를 줄이는 사업재편에 들어갔다. 첫 번째 계획(여수 1호)은 2026년 7월 정부 승인을 받았고, 여천NCC 2·3공장을 멈춰 에틸렌 생산능력을 연 139만 톤 줄인다. 12월 10일에는 참여 회사 이사회가 통합 계약을 의결했다. 법원 인가와 공정거래위원회 심사가 남아 있어 출범 시점은 달라질 수 있다. LG화학과 GS칼텍스의 재편은 11월 말 현재 협의 중이었다.</p>
+<p>충격은 일자리에 먼저 왔다. 남도일보에 따르면 산단의 플랜트 건설 노동자는 2024년 8,742명에서 2026년 2월 1,634명으로 81% 줄었다. 2026년 1분기 산단 전체 고용도 한 해 전보다 16.4% 감소했다. 인구는 26만 명 선이 무너졌다. 1998년 통합 당시 약 33만 명이던 도시다.</p>
+<h3>순천 — 생태도시에서 경제도시로</h3>
+<p>순천은 도소매와 음식·숙박, 교육, 의료, 공공행정 같은 서비스업이 두텁고 제조업은 여수와 광양에 비해 얇다. 제조업의 거점은 해룡산업단지와 율촌산업단지다.</p>
+<p>가장 눈에 띄는 변화는 <strong>우주산업</strong>이다. 2026년 11월 율촌산단에 한화에어로스페이스 순천사업장이 문을 열었다. 508억 원을 들인 발사체 조립장에서 2027년 발사 예정인 누리호 6호기부터 1·2·3단을 조립하고, 조립한 단은 배에 실려 고흥 나로우주센터로 간다. 상시 고용은 60명 규모라, 협력업체와 인력을 얼마나 붙이느냐가 다음 과제다. 시는 2027년도 국비 8,018억 원을 확보했다.</p>
+<p>인구는 순천도 줄고 있다. 2026년 11월 말 인구는 한 해 전보다 2,829명 적고, 65세 이상은 21.8%다.</p>
+<aside class="stats"><h4>두 도시의 지표</h4>
+<div class="stat-grid">
+<div class="stat"><span class="stat-label">순천 인구</span><strong class="stat-value">약 27.3만 명</strong><span class="stat-note">2026년 하반기</span></div>
+<div class="stat"><span class="stat-label">여수 인구</span><strong class="stat-value">약 25.9만 명</strong><span class="stat-note">2026년 하반기</span></div>
+<div class="stat"><span class="stat-label">순천 65세 이상</span><strong class="stat-value">21.8%</strong><span class="stat-note">2026년 하반기</span></div>
+<div class="stat"><span class="stat-label">여수 65세 이상</span><strong class="stat-value">26.5%</strong><span class="stat-note">2026년 하반기</span></div>
+<div class="stat"><span class="stat-label">여수산단 NCC 감축(1호)</span><strong class="stat-value">연 139만 톤</strong><span class="stat-note">2026년 7월 승인</span></div>
+<div class="stat"><span class="stat-label">순천 국가정원 관람객</span><strong class="stat-value">469만 명</strong><span class="stat-note">2025년 연간</span></div>
+</div></aside>
+</section>
+<section>
+<h2><span class="sec-num">04</span>특산물과 음식 — 갯벌의 밥상, 바다의 밥상</h2>
+<h3>순천 — 장터의 국밥, 갯벌의 짱뚱어</h3>
+<p>순천의 밥상은 산과 들과 갯벌이 함께 차린다. 남도의 상답게 반찬 가짓수가 먼저 눈을 채운다. 나물과 젓갈, 생선구이와 찌개가 상 위에 빼곡하게 놓인다.</p>
+<p>장터에서는 <strong>국밥</strong>이 으뜸이다. 순천에는 북쪽의 <strong>웃장</strong>과 남쪽의 <strong>아랫장</strong>, 두 큰 오일장이 있다. 웃장의 국밥은 돼지머리를 삶은 국물을 써서 맑고 담백하다는 평을 듣는다. 두 그릇 이상 시키면 수육을 곁들여 내는 인심으로도 알려져 있다. 아랫장은 2일과 7일에 서는 큰 오일장으로, 장날이면 농수축산물이 두루 모인다.</p>
+<p>갯벌의 대표는 <strong>짱뚱어</strong>다. 펄 위를 뛰어다니는 이 물고기로 끓인 짱뚱어탕은 구수한 보양식으로 꼽힌다. 이웃 벌교의 이름이 붙은 <strong>꼬막</strong>도 순천 밥상에 자주 오른다. 땅에서는 쌉싸름한 <strong>고들빼기김치</strong>, 물 많고 단 <strong>낙안배</strong>, 여름의 <strong>월등복숭아</strong>를 꼽는다. 도심에서는 통마늘 양념을 듬뿍 올린 <strong>마늘통닭</strong>도 이름난 먹을거리다.</p>
+<figure class="photo" data-slot="4"><img alt=""><figcaption></figcaption></figure>
+<h3>여수 — 갓김치와 게장, 계절의 생선</h3>
+<p>여수의 이름이 가장 먼저 붙는 특산물은 <strong>돌산갓김치</strong>다. 돌산도의 해풍을 맞고 자란 갓은 톡 쏘는 맛으로 알려져 있다. <strong>게장백반</strong>은 간장게장과 양념게장을 부담 없이 먹을 수 있는 상차림으로 알려져 있다. <strong>서대회</strong>는 납작한 서대를 새콤하게 무쳐 내는 음식이다. 여름에는 갯장어(하모)를 살짝 데쳐 먹고, 겨울에는 새조개와 굴이 상에 오른다.</p>
+</section>
+<section>
+<h2><span class="sec-num">05</span>교통 — 철길의 끝, 다리의 시작</h2>
+<h3>철도와 하늘길</h3>
+<p>순천역은 익산에서 여수로 내려가는 <strong>전라선</strong>과, 남해안을 동서로 잇는 <strong>경전선</strong>이 만나는 역이다. 서울에서는 KTX로 두 시간 사십 분에서 세 시간 사이에 닿는다.</p>
+<p>여수는 그 전라선의 끝이다. 종착역 <strong>여수엑스포역</strong>까지 서울에서 KTX로 3시간 안팎이 걸리고, 2012년 세계박람회의 관문이었던 역이다. 전라선은 고속 전용선이 아니라서 속도를 높여 달라는 요구가 오래 이어지고 있다. 비행기를 탄다면 <strong>여수공항</strong>이 두 도시의 관문 노릇을 한다.</p>
+<p>약한 고리는 광주 방향이다. 광주송정~순천 경전선은 오랫동안 단선 비전철로 남아, 가까운 거리인데도 열차로 두 시간 넘게 걸렸다. 이 구간을 전철로 바꾸는 사업은 공식 목표가 2030년 개통이고, 끝나면 광주에서 순천까지 50분대로 줄어들 것으로 기대한다. 2027년 예산에도 999억 원이 담겼다. 다만 순천 도심 구간의 노선 논란과 사업비 증가로 착공이 늦어져 왔고, 목표를 지키기 어렵다는 전망도 나온다.</p>
+<aside class="memory"><h4>그때의 기억 · 2011년 7월</h4>
+<p>대학생 때 내일로 티켓을 들고 용산역에서 열 시 기차를 탔다. 순천까지 다섯 시간, 입석이라 열차카페 바닥에 앉아 맥주 한 잔을 곁들였다. 오후 세 시가 다 되어 내린 순천은 뜨거웠고, 순천만 가는 버스는 30분에 한 대였다. 꼭 막 놓친 것처럼 30분을 꼬박 기다렸다.</p>
+</aside>
+<h3>섬을 잇는 다리</h3>
+<p>여수의 교통은 바다를 건너는 일이다. 광양과는 <strong>이순신대교</strong>로 이어지고, 고흥 쪽으로는 섬과 섬을 건너뛰는 해상교량 길 '백리섬섬길'이 놓였다. 돌산 남쪽에서는 화태~백야를 잇는 다리 공사가 이어지고 있다. 남해와는 8km 남짓한 <strong>해저터널</strong>을 2031년 목표로 추진 중이다. 완공되면 배나 먼 우회로에 기대던 두 지역이 바로 연결된다.</p>
+<figure class="photo" data-slot="5"><img alt=""><figcaption></figcaption></figure>
+</section>
+<section>
+<h2><span class="sec-num">06</span>관광산업 — 머무는 여행을 겨루다</h2>
+<h3>순천 — 정원과 습지</h3>
+<p>2025년 국가정원 관람객은 469만 명으로 2024년의 425만 명보다 늘었고, 2026년에도 10월에 300만 명을 넘었다. 시의 고민은 '얼마나 많이 오는가'에서 '얼마나 머무는가'로 옮겨 가고 있다.</p>
+<h3>순천만습지 — 갈대와 S자 물길</h3>
+<p>순천만습지는 갯벌 위에 펼쳐진 너른 갈대밭이다. 나무 데크를 따라 걸으면 발밑으로 게가 드나들고, 물길에는 철새가 내려앉는다. 겨울에는 천연기념물 흑두루미가 찾아온다. 갈대밭 끝에서 산길을 오르면 용산전망대가 나온다. 방문 전에 개방 여부를 확인하자. S자로 휘어진 물길 위로 해가 지는 풍경이 이곳의 얼굴이다.</p>
+<aside class="memory"><h4>그때의 기억 · 2011년 7월</h4>
+<p>사람들이 모두 전망대로 향할 때 나는 갈대밭 쪽으로 방향을 잡았다. 왼쪽은 갈대, 오른쪽은 논. 아무도 없는 길을 노래를 틀어 놓고 천천히 걸었다. 전망대에 올라서는 혼자 여행 온 사람들과 금세 말을 트고 함께 해를 기다렸다. 구름이 끼어 실망하려던 순간 하늘이 보랏빛으로 물들었다. 5분도 안 되는 그 장면을 보려고 두 시간을 기다린 셈인데, 그럴 만했다.</p>
+</aside>
+<aside class="memory"><h4>그때의 기억 · 2026년 1월</h4>
+<p>낙안읍성을 나와 국가정원을 걷다가 스카이큐브를 타러 갔다. 작은 무인 열차라 천천히 갈 줄 알았는데 생각보다 정말 빨랐다. 내려서는 갈대열차로 바로 갈아타고 습지로 향했다.</p>
+<p>겨울 들판에서 흑두루미를 만났다. 우아한 모습만 떠올렸는데 생각보다 시끄러웠다. 맑은 하늘 아래 갈대밭은 온통 금빛이었고, 우리는 나무 데크를 따라 오래 걸었다.</p>
+</aside>
+<figure class="photo" data-slot="6"><img alt=""><figcaption></figcaption></figure>
+<h3>국가정원 — 도시와 습지 사이의 완충지</h3>
+<p>순천만국가정원은 꽃 구경을 하는 곳인 동시에, 습지로 몰리는 발길을 나누고 도심과 습지 사이를 완충하려고 만든 정원이다. 여러 주제의 정원이 넓게 펼쳐지고, 소형 무인궤도차 <strong>스카이큐브</strong>가 정원과 순천만 쪽을 잇는다. 스카이큐브에서 내리면 갈대열차로 갈아타고 습지 입구까지 갈 수 있다. 요금과 운영 시간, 휴장일은 방문 전에 공식 안내에서 확인하자.</p>
+<figure class="photo" data-slot="7"><img alt=""><figcaption></figcaption></figure>
+<h3>낙안읍성 — 사람이 사는 민속마을</h3>
+<p>낙안읍성은 성벽 위를 한 바퀴 걷는 것부터 시작하면 좋다. 둥근 초가지붕이 겹겹이 이어지고 그 뒤로 금전산의 바위 봉우리가 선다. 해 질 녘이면 지붕의 볏짚이 주황빛으로 바뀐다. 민박을 하는 집이 있어 관람객이 빠져나간 뒤의 고요한 마을을 만날 수도 있다. 사람이 실제로 사는 집이 많으니 담장 안을 들여다보는 일은 삼가야 한다.</p>
+<aside class="memory"><h4>그때의 기억 · 2026년 1월</h4>
+<p>여행은 꼬막 정식으로 시작했다. 상을 가득 채운 반찬 앞에서 꼬막부터 해치우고 낙안읍성으로 향했다. 돌담길을 걷는 동안 낮게 걸린 해가 초가지붕을 주황빛으로 물들였고, 성곽길에 올라서니 둥근 지붕들 너머로 산 능선이 한눈에 들어왔다. 해가 넘어간 골목은 금세 푸르스름해졌다.</p>
+<p>그날 밤은 읍성 안 민박집에서 묵었다. 꿀잠을 자고 맞은 아침, 마당으로 나와 민박집 강아지가 잘 잤는지부터 살폈다. 맑은 아침 해를 받으며 성곽길과 돌담길을 한 번 더 걸었고, 체크아웃하러 가니 강아지가 격하게 반겨 주었다.</p>
+</aside>
+<figure class="photo" data-slot="8"><img alt=""><figcaption></figcaption></figure>
+<h3>여수 — 밤바다와 섬</h3>
+<p>여수 관광의 이미지는 2012년 세계박람회와 노래 '여수 밤바다'를 거치며 굳었다. 동백이 피는 <strong>오동도</strong>, 바다 위를 건너는 <strong>해상케이블카</strong>, 돌산 끝 절벽의 <strong>향일암</strong>, 그리고 이순신광장을 중심으로 한 해안가의 저녁이 뼈대다. 시설 운영 여부는 방문 전에 확인하자.</p>
+<aside class="memory"><h4>그때의 기억 · 2021년 6월</h4>
+<p>전국을 도는 여행 중이었다. 추자도를 나와 해남, 강진, 고흥을 거쳐 여수에 닿았고, 다음 목적지는 남해였다.</p>
+</aside>
+</section>
+<section>
+<h2><span class="sec-num">07</span>에너지 현황 — 만드는 여수, 잇는 순천</h2>
+<h3>여수 — 정유와 LNG</h3>
+<p>여수산단은 국내에서 손꼽히는 에너지 생산지이자 소비지다. GS칼텍스 여수공장은 하루 80만 배럴 안팎의 원유를 정제할 수 있는 대형 정유공장이고, 여기서 나온 나프타가 석유화학 공장의 원료가 된다. 열과 전기를 만드는 발전·증기 설비도 단지 안에서 돌아간다.</p>
+<p>여수와 광양 사이의 섬 묘도에서는 <strong>LNG 터미널</strong>이 지어지고 있다. 2024년 10월 착공해 2027년 말 완공이 목표이며, 1조 4천억 원대를 들여 연 300만 톤을 산단에 공급한다는 계획이다. 수소·암모니아와 탄소 포집을 붙이겠다는 구상도 함께 나와 있다.</p>
+<h3>순천 — 물과 햇빛</h3>
+<p>순천 안의 에너지 자원은 물과 햇빛이다. 주암댐과 상사댐의 호수는 광주·전남의 물그릇이자 수력발전의 터전이다. 상사댐에는 11MW급 <strong>수상태양광</strong>이 추진되고 있다. 2029년 하반기 상업운전이 목표이며, 기존 주암 수력의 송전선로를 함께 쓰는 '교차송전'이 핵심이다. 호남은 발전 설비에 비해 송전망 여유가 부족해 새 발전소를 연결하기 어려운데, 낮의 태양광과 다른 시간대의 수력이 선로를 나눠 쓰면 이 병목을 일부 피할 수 있다.</p>
+<p>수송 부문에서는 2024년 12월 가곡동에 광주·전남 최초의 <strong>액화수소충전소</strong>가 문을 열었다. 시간당 120kg을 충전할 수 있어 수소버스 보급의 기반이 된다.</p>
+<aside class="box"><h4>엔지니어의 시선</h4>
+<ul>
+<li><strong>감산은 설비를 끄는 일로 끝나지 않는다.</strong> NCC를 멈추면 증기와 부생가스, 유틸리티의 균형이 함께 바뀐다. 남는 설비가 그 빈자리를 안정적으로 메울 수 있는지가 관건이다.</li>
+<li><strong>멈춘 설비도 관리 대상이다.</strong> 잔류물 제거, 격리, 부식 방지를 어떻게 하느냐에 따라 안전과 철거비가 달라진다.</li>
+<li><strong>LNG는 다리이고 수소는 다음 과제다.</strong> 터미널을 지을 때 암모니아·수소로의 전환 여지를 얼마나 남기느냐가 중요하다.</li>
+<li><strong>송전망이 병목이다.</strong> 순천의 수상태양광처럼 있는 선로를 나눠 쓰는 설계가 새 발전소만큼 중요해졌다.</li>
+</ul>
+</aside>
+</section>
+<section>
+<h2><span class="sec-num">08</span>도시의 느낌 (에필로그) — 낮은 갈대, 밝은 밤</h2>
+<p>순천의 풍경은 크게 소리치지 않는다. 낙안의 돌담은 낮고, 갈대는 바람이 부는 만큼만 흔들리고, 갯벌은 물때가 되어야 모습을 바꾼다. 여수는 반대편에 서 있다. 항구의 불빛과 산단의 불빛이 밤을 채우고, 다리는 섬을 하나씩 뭍으로 끌어당긴다.</p>
+<p>두 도시는 서로의 뒷면 같다. 지금은 둘 다 사람이 줄고, 다음에 무엇으로 먹고살지를 묻고 있다. 순천은 갈대 곁에 로켓 공장을 들였고, 여수는 오래 돌린 설비를 줄이기 시작했다.</p>
+<p>일정은 4박 5일을 권한다. 순천에서 이틀을 보내고 여수로 내려가 사흘째 오후부터 바다를 천천히 즐기는 흐름이다.</p>
+<ul>
+<li><strong>1일차 · 낙안읍성:</strong> 해 질 녘 성곽길과 돌담길을 걷고 읍성 안 민박에서 묵는다.</li>
+<li><strong>2일차 · 국가정원과 순천만:</strong> 국가정원을 둘러본 뒤 스카이큐브로 습지에 가서 갈대밭과 노을을 본다.</li>
+<li><strong>3일차 · 선암사에서 여수로:</strong> 오전에 조계산 선암사를 걷고 여수로 내려가 이순신광장 일대의 저녁을 즐긴다.</li>
+<li><strong>4일차 · 원도심과 오동도:</strong> 진남관에서 전라좌수영의 자취를 보고 오동도를 걸은 뒤, 가까운 자산공원에서 돌산으로 건너는 해상케이블카를 타고 밤바다를 내려다본다.</li>
+<li><strong>5일차 · 돌산과 향일암:</strong> 돌산 끝 향일암에서 남해를 바라보고 돌산갓김치를 맛본 뒤 돌아온다.</li>
+</ul>
+<figure class="photo" data-slot="9"><img alt=""><figcaption></figcaption></figure>
+<blockquote>순천은 남겨 두어서, 여수는 만들어 내서 도시가 되었다. 이제 두 곳 모두 다음을 고르는 중이다.</blockquote>
+</section>
+</article>
+<footer><div><span>TRAVEL P.E. · Travel &amp; Energy Journal</span><b>produced by Travel P.E.</b></div></footer>
+
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-label="사진 고르기">
+  <div class="picker-panel">
+    <div class="picker-head">
+      <h3>사진 고르기 <span id="pick-count"></span></h3>
+      <div class="hint">아래 사진을 클릭하면 위 줄에 순서대로 놓입니다. <b>위 줄에서 끌어서 사진 사이에 놓으면 순서가 바뀌고</b>(줄 끝으로 끌면 자동으로 스크롤), <b>위 사진을 아래 사진 위에 놓거나 아래 사진을 위 칸 가운데에 놓으면 서로 교체</b>됩니다. 각 칸에 그 사진이 들어갈 자리가 표시됩니다.</div>
+      <button id="pick-default">추천 선택</button>
+      <button id="pick-clear">모두 해제</button>
+      <button id="pick-cancel">취소</button>
+      <button id="pick-apply" class="primary">적용</button>
+    </div>
+    <div class="tray" id="pick-tray"></div>
+    <div class="picker-grid" id="pick-grid"></div>
+  </div>
+</div>
+
+<script type="application/json" id="blog-data">{"slug": "yeosu_suncheon", "build": "pub-39823b2a136b", "font": "Song Myung", "slots": 10, "items": [{"file": "da9b2415b106.webp", "caption": "순천만습지 · 2026.01", "place": "순천만습지", "date": "2026-01-25", "width": 1600, "height": 1200}, {"file": "de6bdf925fa6.webp", "caption": "여수 · 2021.06", "place": "여수", "date": "2021-06-09", "width": 1081, "height": 1081}, {"file": "9b3a73301b8e.webp", "caption": "낙안읍성 · 2026.01", "place": "낙안읍성", "date": "2026-01-25", "width": 1600, "height": 1200}, {"file": "3e8dd3aabaef.webp", "caption": "낙안읍성 · 2026.01", "place": "낙안읍성", "date": "2026-01-24", "width": 1600, "height": 1200}, {"file": "2a1a5cbdd27f.webp", "caption": "낙안읍성 · 2026.01", "place": "낙안읍성", "date": "2026-01-24", "width": 1600, "height": 1200}, {"file": "175fb7ef4dee.webp", "caption": "여수 · 2021.06", "place": "여수", "date": "2021-06-09", "width": 1081, "height": 1081}, {"file": "8483b3e7f7bd.webp", "caption": "순천만습지 · 2026.01", "place": "순천만습지", "date": "2026-01-25", "width": 1600, "height": 1200}, {"file": "c246262da023.webp", "caption": "순천만습지 · 2026.01", "place": "순천만습지", "date": "2026-01-25", "width": 1600, "height": 1200}, {"file": "f0153f1b7af5.webp", "caption": "낙안읍성 · 2026.01", "place": "낙안읍성", "date": "2026-01-25", "width": 1600, "height": 1200}, {"file": "11572458da70.webp", "caption": "낙안읍성 · 2026.01", "place": "낙안읍성", "date": "2026-01-25", "width": 1600, "height": 1200}], "selection": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "recommended": [4, 7, 9, 2, 0]}</script>
+<script src="../../../assets/admin.js"></script>
+<script>
+(() => {
+  const dataEl = document.getElementById('blog-data');
+  const DATA = JSON.parse(dataEl.textContent);
+  const ORIGINAL = JSON.parse(dataEl.textContent);   // for "추천 선택"
+  let KEY = 'travel-blog:' + DATA.slug + ':' + DATA.build;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const article = $('#article'), heroText = $('.hero-text'), status = $('#status');
+  let editing = false;
+
+  // ---------- photo slots ----------
+  function renderSlots() {
+    for (let k = 0; k < DATA.slots; k++) {
+      const idx = DATA.selection[k];
+      const it = idx === undefined ? null : DATA.items[idx];
+      if (k === 0) {
+        const img = $('.hero img');
+        img.src = it ? it.file : '';
+        img.style.display = it ? '' : 'none';
+        $('[data-hero-caption]').textContent = it ? it.caption : '';
+        continue;
+      }
+      const fig = $(`figure[data-slot="${k}"]`);
+      if (!fig) continue;
+      fig.hidden = !it;
+      if (!it) continue;
+      fig.dataset.item = idx;
+      fig.querySelector('img').src = it.file;
+      fig.querySelector('img').alt = it.caption;
+      fig.classList.toggle('portrait', it.height > it.width);
+      fig.querySelector('figcaption').textContent = it.caption;
+    }
+  }
+
+  // captions edited in place write back to the item so they follow the photo
+  article.addEventListener('input', e => {
+    const cap = e.target.closest && e.target.closest('figcaption');
+    const fig = cap && cap.closest('figure[data-item]');
+    if (fig) DATA.items[+fig.dataset.item].caption = cap.textContent.trim();
+    autosave();
+  });
+  heroText.addEventListener('input', autosave);
+  // Chrome's Ctrl+A in a nested editable selects the outer host (the whole article) — typing
+  // then wipes the article. Inside a caption, limit select-all to the caption itself.
+  document.addEventListener('keydown', e => {
+    if (!editing || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'a') return;
+    const cap = document.activeElement && document.activeElement.closest('figcaption, [data-hero-caption]');
+    if (!cap) return;
+    e.preventDefault();
+    const r = document.createRange(); r.selectNodeContents(cap);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+  $('[data-hero-caption]').addEventListener('input', e => {
+    const idx = DATA.selection[0];
+    if (idx !== undefined) DATA.items[idx].caption = e.target.textContent.trim();
+    autosave();
+  });
+
+  // ---------- edit mode ----------
+  function setEditing(on) {
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    $$('[data-editable]').forEach(el => on ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
+    // Figures are islands: the photo can't be deleted by accident, and Ctrl+A inside a caption
+    // selects only that caption (its own editing host) instead of the whole article.
+    $$('figure.photo').forEach(f => on ? f.setAttribute('contenteditable', 'false') : f.removeAttribute('contenteditable'));
+    $$('figure.photo figcaption, [data-hero-caption]').forEach(c => on ? c.setAttribute('contenteditable', 'true') : c.removeAttribute('contenteditable'));
+    $('#btn-edit').textContent = on ? '편집 완료' : '편집하기';
+    if (!on) { autosave(true); flash('편집 내용이 이 브라우저에 저장되었습니다. 파일로 남기려면 [저장]'); }
+  }
+  $('#btn-edit').onclick = () => { if (unlocked()) setEditing(!editing); };
+
+  // ---------- owner lock (shared TRAVEL P.E. password) ----------
+  const AUTH = window.TravelPEAuth;
+  const unlocked = () => !!(AUTH && AUTH.isUnlocked());
+  const authBox = $('#auth'), authPw = $('#auth-pw'), authErr = $('#auth-err');
+  function paintLock() {
+    const on = unlocked();
+    document.body.classList.toggle('unlocked', on);
+    if (!on && editing) setEditing(false);
+    if (!on) picker.classList.remove('open');
+  }
+  function openAuth() { authErr.textContent = ''; authPw.value = ''; authBox.classList.add('open'); setTimeout(() => authPw.focus(), 0); }
+  const closeAuth = () => authBox.classList.remove('open');
+  $('#btn-unlock').onclick = openAuth;
+  $('#auth-cancel').onclick = closeAuth;
+  authBox.addEventListener('click', e => { if (e.target === authBox) closeAuth(); });
+  $('#auth-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (AUTH && await AUTH.unlock(authPw.value)) { closeAuth(); flash('편집 모드가 열렸습니다'); }
+    else { authErr.textContent = '비밀번호가 맞지 않습니다'; authPw.select(); }
+  });
+  $('#btn-lock').onclick = () => { AUTH && AUTH.lock(); flash('잠갔습니다'); };
+  if (AUTH) AUTH.onChange(paintLock);
+
+  $$('.toolbar .fmt[data-cmd]').forEach(b => {
+    b.addEventListener('mousedown', e => e.preventDefault());   // keep the text selection
+    b.onclick = () => {
+      const c = b.dataset.cmd;
+      if (c === 'bold') document.execCommand('bold');
+      else document.execCommand('formatBlock', false, c);
+      autosave();
+    };
+  });
+
+  // ---------- autosave (localStorage, per build) ----------
+  let t;
+  function autosave(now) {
+    clearTimeout(t);
+    const run = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ article: cleanHTML(article), hero: cleanHTML(heroText),
+                                                   items: DATA.items.map(i => i.caption), selection: DATA.selection, font: DATA.font }));
+        flash('자동 저장됨');
+      } catch (e) { flash('자동 저장 실패: ' + e.message); }
+    };
+    now === true ? run() : (t = setTimeout(run, 800));
+  }
+  // Only the markup the page itself produces survives restore/save: pasted rich text or a tampered
+  // autosave cannot bring scripts, event handlers, styles or outside images into the saved file.
+  const OK_TAGS = new Set(['SECTION', 'H2', 'H3', 'H4', 'P', 'SPAN', 'STRONG', 'B', 'EM', 'I', 'BR', 'UL', 'OL', 'LI',
+                           'BLOCKQUOTE', 'ASIDE', 'FIGURE', 'FIGCAPTION', 'IMG', 'A', 'DIV', 'H1']);
+  const OK_ATTR = new Set(['class', 'data-slot', 'data-item', 'alt', 'hidden']);
+  function sanitize(root) {
+    [...root.querySelectorAll('*')].forEach(n => {
+      if (!root.contains(n)) return;   // already dropped with a removed parent
+      if (!OK_TAGS.has(n.tagName)) {
+        if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'svg', 'SVG', 'MATH'].includes(n.tagName)) n.remove();
+        else n.replaceWith(...n.childNodes);
+        return;
+      }
+      [...n.attributes].forEach(a => {
+        const keep = OK_ATTR.has(a.name) || (a.name === 'href' && /^https?:\/\//i.test(a.value.trim()))
+                     || (n.tagName === 'A' && (a.name === 'target' || a.name === 'rel'));
+        if (!keep) n.removeAttribute(a.name);
+      });
+      if (n.tagName === 'IMG') n.removeAttribute('src');   // photos always come from DATA
+    });
+    return root;
+  }
+  function safeHTML(html) { const t = document.createElement('template'); t.innerHTML = html; sanitize(t.content); return t.innerHTML; }
+  function cleanHTML(el) {
+    const c = el.cloneNode(true);
+    $$('[contenteditable]', c).forEach(n => n.removeAttribute('contenteditable'));
+    $$('figure.photo img', c).forEach(img => img.removeAttribute('src'));   // images come from DATA
+    return sanitize(c).innerHTML;
+  }
+  function restore() {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    try {
+      const s = JSON.parse(raw);
+      article.innerHTML = safeHTML(s.article);
+      heroText.innerHTML = safeHTML(s.hero);
+      (s.items || []).forEach((c, i) => { if (DATA.items[i] && typeof c === 'string') DATA.items[i].caption = c; });
+      if (Array.isArray(s.selection)) DATA.selection = s.selection.filter(i => Number.isInteger(i) && DATA.items[i]).slice(0, DATA.slots);
+      if (s.font) DATA.font = s.font;
+      flash('이전에 편집하던 내용을 불러왔습니다');
+    } catch (e) { /* ignore corrupt state */ }
+  }
+  $('#btn-reset').onclick = () => {
+    if (!confirm('이 브라우저에 자동 저장된 수정 내용을 지우고 처음 상태로 되돌릴까요?')) return;
+    localStorage.removeItem(KEY);
+    location.reload();
+  };
+
+  // flush pending autosave when the tab is closed or reloaded
+  window.addEventListener('pagehide', () => { if (t) autosave(true); });
+
+  let ft;
+  function flash(msg) { status.textContent = msg; clearTimeout(ft); ft = setTimeout(() => status.textContent = '', 2600); }
+
+  // ---------- photo picker ----------
+  const picker = $('#picker'), grid = $('#pick-grid');
+  let draft = [];
+  function openPicker() {
+    draft = DATA.selection.slice();
+    grid.innerHTML = '';
+    DATA.items.forEach((it, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.i = i;
+      const img = document.createElement('img'); img.src = it.file; img.loading = 'lazy'; img.alt = '';
+      const no = document.createElement('span'); no.className = 'no'; no.textContent = String(i + 1).padStart(2, '0');
+      const ord = document.createElement('span'); ord.className = 'order';
+      const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = it.caption || '';
+      img.draggable = false;
+      card.draggable = true;
+      card.append(img, no, ord, cap);
+      card.addEventListener('dragstart', e => { drag = { kind: 'card', i }; card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'card:' + i); startAutoScroll(); });
+      card.addEventListener('dragend', () => { card.classList.remove('dragging'); endDrag(); });
+      card.addEventListener('dragover', e => {
+        if (!drag || (drag.kind === 'card' && drag.i === i)) return;
+        if (drag.kind === 'card' && draft.indexOf(i) < 0 && draft.indexOf(drag.i) < 0) return;
+        e.preventDefault(); clearMarks(); card.classList.add('swap-target'); });
+      card.addEventListener('dragleave', () => card.classList.remove('swap-target'));
+      card.addEventListener('drop', e => { e.preventDefault(); card.classList.remove('swap-target'); dropOnCard(i); });
+      card.onclick = () => {
+        const pos = draft.indexOf(i);
+        if (pos >= 0) draft.splice(pos, 1);
+        else if (draft.length < DATA.slots) draft.push(i);
+        paintPicker();
+      };
+      grid.append(card);
+    });
+    paintPicker();
+    picker.classList.add('open');
+  }
+  function paintPicker() {
+    $$('.card', grid).forEach(card => {
+      const pos = draft.indexOf(+card.dataset.i);
+      card.classList.toggle('sel', pos >= 0);
+      card.classList.toggle('hero-pick', pos === 0);
+      card.classList.toggle('full', draft.length >= DATA.slots);
+      card.querySelector('.order').textContent = pos === 0 ? '대표' : pos + 1;
+    });
+    $('#pick-count').textContent = `(${draft.length} / ${DATA.slots})`;
+    paintTray();
+  }
+
+  // ---------- order tray: drag & drop / arrows ----------
+  function slotLabel(k) {
+    if (k === 0) return '대표 사진';
+    const fig = $(`figure[data-slot="${k}"]`);
+    if (!fig) return `${k}번째`;
+    let h3 = null, n = fig.previousElementSibling;
+    while (n && !h3) { if (n.tagName === 'H3') h3 = n; n = n.previousElementSibling; }
+    const h2 = fig.closest('section') && fig.closest('section').querySelector('h2');
+    const sec = h2 ? h2.textContent.replace(/^\d+/, '').split('—')[0].trim() : '';
+    return (h3 ? h3.textContent.split('—')[0].trim() : sec) || `${k}번째`;
+  }
+  const tray = $('#pick-tray');
+  let drag = null;            // {kind:'tile', pos} | {kind:'card', i}
+  function move(from, to) {   // move draft[from] so it ends up at index `to`
+    if (to < 0 || to >= draft.length || from === to) return;
+    const [x] = draft.splice(from, 1); draft.splice(to, 0, x); paintPicker();
+  }
+  function clearMarks() {
+    $$('.tile', tray).forEach(t => t.classList.remove('over', 'ins-before', 'ins-after'));
+    $$('.card.swap-target', grid).forEach(c => c.classList.remove('swap-target'));
+    tray.classList.remove('drop-end');
+  }
+  // Put photo `idx` into tray position `pos`, replacing what is there
+  // (if `idx` is already in the tray, the two swap places).
+  function placeAt(pos, idx) {
+    const cur = draft.indexOf(idx);
+    if (cur >= 0) { [draft[cur], draft[pos]] = [draft[pos], draft[cur]]; }
+    else draft[pos] = idx;
+    paintPicker();
+  }
+  // Insert the dragged photo before tray position `ins` (0..length)
+  function insertAt(ins) {
+    if (drag.kind === 'tile') { move(drag.pos, drag.pos < ins ? ins - 1 : ins); return; }
+    const cur = draft.indexOf(drag.i);
+    if (cur >= 0) { move(cur, cur < ins ? ins - 1 : ins); return; }
+    if (draft.length >= DATA.slots) return;
+    draft.splice(ins, 0, drag.i); paintPicker();
+  }
+  function dropOnCard(i) {
+    if (!drag) return;
+    if (drag.kind === 'tile') placeAt(drag.pos, i);           // tray photo <-> grid photo
+    else {
+      const a = draft.indexOf(drag.i), b = draft.indexOf(i);
+      if (b >= 0) placeAt(b, drag.i); else if (a >= 0) placeAt(a, i);
+    }
+    endDrag();
+  }
+  function endDrag() { drag = null; clearMarks(); stopAutoScroll(); }
+
+  // Auto-scroll while dragging near the edge of the tray (sideways) or the grid (up/down).
+  let pointer = null, scrollTimer = null;
+  document.addEventListener('dragover', e => { pointer = { x: e.clientX, y: e.clientY }; });
+  function edgeSpeed(v, lo, hi) {
+    const zone = 70;
+    if (v < lo + zone) return -Math.ceil((lo + zone - v) / 4);
+    if (v > hi - zone) return Math.ceil((v - (hi - zone)) / 4);
+    return 0;
+  }
+  function startAutoScroll() {
+    stopAutoScroll();
+    scrollTimer = setInterval(() => {
+      if (!pointer) return;
+      const r = tray.getBoundingClientRect();
+      if (pointer.y >= r.top - 30 && pointer.y <= r.bottom + 10) tray.scrollLeft += edgeSpeed(pointer.x, r.left, r.right);
+      const g = grid.getBoundingClientRect();
+      if (pointer.x >= g.left && pointer.x <= g.right && pointer.y > r.bottom + 10) grid.scrollTop += edgeSpeed(pointer.y, g.top, g.bottom);
+    }, 16);
+  }
+  function stopAutoScroll() { clearInterval(scrollTimer); scrollTimer = null; pointer = null; }
+
+  tray.addEventListener('dragover', e => {
+    if (!drag) return;
+    e.preventDefault();
+    if (e.target === tray) { clearMarks(); tray.classList.add('drop-end'); }
+  });
+  tray.addEventListener('dragleave', e => { if (e.target === tray) tray.classList.remove('drop-end'); });
+  tray.addEventListener('drop', e => { if (!drag || e.target !== tray) return; e.preventDefault(); insertAt(draft.length); endDrag(); });
+
+  function paintTray() {
+    const keep = tray.scrollLeft;
+    tray.innerHTML = '';
+    draft.forEach((idx, pos) => {
+      const it = DATA.items[idx];
+      const t = document.createElement('div'); t.className = 'tile'; t.draggable = true; t.dataset.pos = pos;
+      t.title = it.caption || '';
+      const img = document.createElement('img'); img.src = it.file; img.alt = '';
+      const num = document.createElement('span'); num.className = 'num'; num.textContent = pos === 0 ? '대표' : pos + 1;
+      const slot = document.createElement('div'); slot.className = 'slot'; slot.textContent = slotLabel(pos);
+      const ctl = document.createElement('div'); ctl.className = 'ctl';
+      [['◀', '앞으로', () => move(pos, pos - 1)], ['✕', '빼기', () => { draft.splice(pos, 1); paintPicker(); }],
+       ['▶', '뒤로', () => move(pos, pos + 1)]].forEach(([txt, tip, fn]) => {
+        const b = document.createElement('button'); b.textContent = txt; b.title = tip; b.onclick = fn; ctl.append(b);
+      });
+      t.append(img, num, slot, ctl);
+      t.addEventListener('dragstart', e => { drag = { kind: 'tile', pos }; t.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'tile:' + pos); startAutoScroll(); });
+      t.addEventListener('dragend', () => { t.classList.remove('dragging'); endDrag(); });
+      // tile -> tile: insert before/after by which half the pointer is on.
+      // grid photo -> tile: replace when dropped on the middle, insert when dropped on an edge.
+      const zoneOf = e => {
+        const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+        if (drag.kind === 'card') return x < .22 ? 'before' : x > .78 ? 'after' : 'swap';
+        return x < .5 ? 'before' : 'after';
+      };
+      t.addEventListener('dragover', e => {
+        if (!drag) return;
+        e.preventDefault(); e.stopPropagation(); clearMarks();
+        const z = zoneOf(e);
+        t.classList.add(z === 'swap' ? 'over' : 'ins-' + z);
+      });
+      t.addEventListener('drop', e => {
+        if (!drag) return;
+        e.preventDefault(); e.stopPropagation();
+        const z = zoneOf(e);
+        if (z === 'swap') placeAt(pos, drag.i);
+        else insertAt(z === 'before' ? pos : pos + 1);
+        endDrag();
+      });
+      tray.append(t);
+    });
+    tray.scrollLeft = keep;
+  }
+
+  // ---------- title font ----------
+  const FONTS = [['Song Myung', '송명', 400], ['Nanum Myeongjo', '나눔명조', 800], ['MaruBuri', '마루부리', 700],
+                 ['Gowun Batang', '고운바탕', 700], ['Hahmlet', '함렡', 600], ['Noto Serif KR', '본명조(Noto Serif)', 700],
+                 ['Black Han Sans', '블랙한산스', 400], ['Jua', '주아', 400], ['Nanum Pen Script', '나눔손글씨 펜', 400]];
+  const fontPick = $('#font-pick');
+  FONTS.forEach(([f, label]) => { const o = document.createElement('option'); o.value = f; o.textContent = '제목 글씨: ' + label; o.style.fontFamily = f; fontPick.append(o); });
+  function applyFont(f) {
+    const hit = FONTS.find(x => x[0] === f) || FONTS[0];
+    document.documentElement.style.setProperty('--title-font', `"${hit[0]}", var(--serif)`);
+    document.documentElement.style.setProperty('--title-weight', hit[2]);
+    fontPick.value = hit[0];
+    DATA.font = hit[0];
+  }
+  fontPick.onchange = () => { applyFont(fontPick.value); autosave(true); };
+  $('#btn-photos').onclick = openPicker;
+  $('#pick-default').onclick = () => { draft = (ORIGINAL.recommended || ORIGINAL.selection).slice(); paintPicker(); };
+  $('#pick-clear').onclick = () => { draft = []; paintPicker(); };
+  $('#pick-cancel').onclick = () => picker.classList.remove('open');
+  $('#pick-apply').onclick = () => {
+    DATA.selection = draft.slice();
+    renderSlots();
+    picker.classList.remove('open');
+    autosave(true);
+    flash(`사진 ${draft.length}장 적용`);
+  };
+  picker.addEventListener('click', e => { if (e.target === picker) picker.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { picker.classList.remove('open'); closeAuth(); } });
+  // In edit mode, clicking a photo opens the picker too
+  document.addEventListener('click', e => {
+    if (editing && e.target.tagName === 'IMG' && (e.target.closest('figure.photo') || e.target.closest('.hero'))) openPicker();
+  });
+
+  // ---------- save ----------
+  // [저장]          writes back into this very file (output/{slug}_blog.html): photos keep working.
+  // [다른 이름으로]  writes a copy into output/Results/ (photo paths become ../assets/...).
+  // A web page cannot know or choose a folder path itself (browser security), so the first [저장]
+  // asks once for the file; its handle is kept in IndexedDB and later saves write straight to it.
+  function handleStore(key, put) {
+    return new Promise(res => {
+      try {
+        const rq = indexedDB.open('autoblog-save', 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore('h');
+        rq.onerror = () => res(null);
+        rq.onsuccess = () => {
+          try {
+            const tx = rq.result.transaction('h', put ? 'readwrite' : 'readonly'), st = tx.objectStore('h');
+            if (put) { st.put(put, key); tx.oncomplete = () => res(put); tx.onerror = tx.onabort = () => res(null); }
+            else { const g = st.get(key); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); }
+          } catch (e) { res(null); }   // e.g. a handle that cannot be stored
+        };
+      } catch (e) { res(null); }
+    });
+  }
+  const HTML_TYPE = [{ description: 'HTML', accept: { 'text/html': ['.html'] } }];
+  const HERE = decodeURIComponent(location.pathname);
+  const SELF_NAME = HERE.split('/').pop() || (DATA.slug + '_blog.html');
+  const SELF_PREFIX = /\/Results\/[^/]*$/i.test(HERE) ? '../' : '';
+  const SELF_KEY = 'self:' + HERE;
+  let lastWritten = DATA.build;   // build of the file on disk as this tab knows it
+  let selfHandle = null;
+
+  function buildHtml(prefix, build) {   // prefix: '' = output/, '../' = output/Results/
+    autosave(true);
+    const doc = document.documentElement.cloneNode(true);
+    $$('[contenteditable]', doc).forEach(n => n.removeAttribute('contenteditable'));
+    $$('[data-tpa]', doc).forEach(n => n.remove());   // site admin bar/dialogs (assets/admin.js)
+    $$('.tpe-lang, #tpe-lang-css, #tpe-hold-css', doc).forEach(n => n.remove());   // KO|EN switch: assets/i18n.js adds it again
+    doc.classList.remove('tpe-hold');
+    // the other-language edition sits next to this file in output/: from output/Results/ it is one folder up
+    $$('link[rel="alternate"][hreflang]', doc).forEach(l => {
+      const h = l.getAttribute('href') || '';
+      if (!/^(https?:|\/)/.test(h)) l.setAttribute('href', prefix + h.replace(/^(\.\.\/)+/, ''));
+    });
+    sanitize(doc.querySelector('#article')); sanitize(doc.querySelector('.hero-text'));
+    doc.querySelector('body').classList.remove('editing', 'unlocked');
+    doc.querySelector('#auth').classList.remove('open');
+    doc.querySelector('#picker').classList.remove('open');
+    doc.querySelector('#status').textContent = '';
+    $$('figure.photo img', doc).forEach(img => img.removeAttribute('src'));
+    doc.querySelector('.hero img').removeAttribute('src');
+    doc.querySelector('#pick-grid').innerHTML = '';
+    doc.querySelector('#pick-tray').innerHTML = '';
+    doc.querySelector('#font-pick').innerHTML = '';
+    const st = doc.querySelector('#loc-state'); if (st) { st.textContent = 'STANDBY'; st.classList.remove('locked'); }
+    ['#loc-name', '#loc-en'].forEach(s => { const n = doc.querySelector(s); if (n) n.textContent = ''; });
+    ['#loc-lat', '#loc-lon', '#loc-dist'].forEach(s => { const n = doc.querySelector(s); if (n) n.textContent = '—'; });
+    doc.style.removeProperty('--title-font'); doc.style.removeProperty('--title-weight');
+    const saved = JSON.parse(JSON.stringify(DATA));
+    saved.build = build;          // fresh build → the saved file starts clean, no stale autosave
+    saved.edited = true;          // render_blog.py keeps such a file before re-rendering over it
+    saved.items.forEach(it => { if (!/^(data:|https?:|file:|\/)/.test(it.file)) it.file = prefix + it.file.replace(/^(\.\.\/)+/, ''); });
+    doc.querySelector('#blog-data').textContent = JSON.stringify(saved).replace(/</g, '\\u003c');
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+  const newBuild = () => Math.random().toString(16).slice(2, 14);
+  async function writeTo(h, html) { const w = await h.createWritable(); await w.write(html); await w.close(); }
+  function download(html, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  // on the TRAVEL P.E. site (assets/admin.js in admin mode) [저장] commits this page to the site repo.
+  // Only the editable regions go: admin.js puts them into the repo's copy of the page (not this live DOM).
+  async function saveOnline() {
+    autosave(true);
+    const build = newBuild(), data = JSON.parse(JSON.stringify(DATA));
+    data.build = build;          // fresh build → the saved page starts clean, no stale autosave
+    data.edited = true;          // publish.py does not overwrite a page edited online without --force
+    data.items.forEach(it => { if (!/^(data:|https?:|file:|\/)/.test(it.file)) it.file = it.file.replace(/^(\.\.\/)+/, ''); });
+    const parts = { article: cleanHTML(article), hero: cleanHTML(heroText), data };   // captions, photo order/selection, font live in data
+    try {
+      flash('사이트에 저장하는 중…');
+      if (!await AUTH.savePage(parts, lastWritten)) { flash('저장하지 않았습니다'); return; }
+      localStorage.removeItem(KEY);
+      DATA.build = build; lastWritten = build; KEY = 'travel-blog:' + DATA.slug + ':' + build;
+      flash('사이트에 저장했습니다 — 1~2분 뒤 반영됩니다');
+    } catch (e) { flash('저장 실패: ' + e.message); }
+  }
+
+  async function saveSelf() {
+    if (AUTH && AUTH.savePage) return saveOnline();
+    const build = newBuild(), html = buildHtml(SELF_PREFIX, build);
+    try {
+      if (!window.showSaveFilePicker) {
+        download(html, SELF_NAME);
+        flash(`이 브라우저는 파일에 직접 저장할 수 없어 내려받았습니다 — output 폴더의 ${SELF_NAME}에 덮어쓰세요`);
+        return;
+      }
+      let h = selfHandle || await handleStore(SELF_KEY);   // memory first: works even if IndexedDB can't keep it
+      if (h) {
+        let perm = await h.queryPermission({ mode: 'readwrite' });
+        if (perm !== 'granted') perm = await h.requestPermission({ mode: 'readwrite' });
+        if (perm !== 'granted') h = null;
+      }
+      if (!h) {
+        flash(`처음 한 번만: 지금 연 파일(${SELF_NAME})을 골라 덮어쓰기 해 주세요`);
+        h = await showSaveFilePicker({ id: 'autoblog-self', suggestedName: SELF_NAME, startIn: 'documents', types: HTML_TYPE });
+        if (h.name !== SELF_NAME && !confirm(`지금 연 파일은 ${SELF_NAME}인데 ${h.name}을(를) 골랐습니다. 사진 경로가 맞지 않을 수 있습니다. 계속할까요?`)) return;
+        await handleStore(SELF_KEY, h);
+        selfHandle = h;
+      } else {
+        // the file may have been re-rendered (run.py) or saved from another tab since this tab loaded it
+        try {
+          const onDisk = (await (await h.getFile()).text()).match(/"build":\s*"([^"]*)"/);
+          if (onDisk && onDisk[1] !== lastWritten && !confirm('디스크의 파일이 이 탭을 연 뒤에 바뀌었습니다 (다시 생성했거나 다른 탭에서 저장). 그래도 이 내용으로 덮어쓸까요?')) return;
+        } catch (e) { /* unreadable: just write */ }
+      }
+      await writeTo(h, html);
+      // the file on disk now holds these edits under the new build: keep autosaving under that key
+      localStorage.removeItem(KEY);
+      DATA.build = build; lastWritten = build; KEY = 'travel-blog:' + DATA.slug + ':' + build;
+      flash(`${h.name}에 저장했습니다`);
+    } catch (e) { if (e.name !== 'AbortError') flash('저장 실패: ' + e.message); }
+  }
+
+  async function saveCopy() {
+    const html = buildHtml('../', newBuild()), name = DATA.slug + '_blog_edited.html';
+    try {
+      if (!window.showSaveFilePicker) { download(html, name); flash('내려받았습니다 — output\\Results 폴더에 두면 사진이 보입니다'); return; }
+      const last = await handleStore('last');
+      const opts = { id: 'autoblog-results', suggestedName: name, types: HTML_TYPE, startIn: last || 'documents' };
+      let h;
+      try { h = await showSaveFilePicker(opts); }
+      catch (e) { if (e.name === 'AbortError' || !last) throw e; delete opts.startIn; h = await showSaveFilePicker(opts); }
+      await writeTo(h, html);
+      await handleStore('last', h);
+      flash('저장했습니다 — 사진이 보이려면 output\\Results 폴더에 저장하세요');
+    } catch (e) { if (e.name !== 'AbortError') flash('저장 실패: ' + e.message); }
+  }
+  $('#btn-save').onclick = () => unlocked() && saveSelf();
+  $('#btn-saveas').onclick = () => unlocked() && saveCopy();
+  document.addEventListener('keydown', e => {
+    if (unlocked() && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); e.shiftKey && !AUTH.savePage ? saveCopy() : saveSelf(); }
+  });
+
+  restore();
+  applyFont(DATA.font);
+  renderSlots();
+  paintLock();
+})();
+</script>
+<script type="application/json" id="globe-data">{"name_ko":"여수·순천","name_en":"YEOSU & SUNCHEON","iso":"KR","iso_num":"410","center":[127.6,34.85],"points":[{"name_ko":"순천","name_en":"Suncheon","center":[127.49,34.95]},{"name_ko":"여수","name_en":"Yeosu","center":[127.66,34.76]}]}</script>
+<script>// https://d3js.org/d3-array/ v3.2.4 Copyright 2010-2023 Mike Bostock
+!function(t,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports):"function"==typeof define&&define.amd?define(["exports"],n):n((t="undefined"!=typeof globalThis?globalThis:t||self).d3=t.d3||{})}(this,(function(t){"use strict";function n(t,n){return null==t||null==n?NaN:t<n?-1:t>n?1:t>=n?0:NaN}function r(t,n){return null==t||null==n?NaN:n<t?-1:n>t?1:n>=t?0:NaN}function e(t){let e,f,i;function u(t,n,r=0,o=t.length){if(r<o){if(0!==e(n,n))return o;do{const e=r+o>>>1;f(t[e],n)<0?r=e+1:o=e}while(r<o)}return r}return 2!==t.length?(e=n,f=(r,e)=>n(t(r),e),i=(n,r)=>t(n)-r):(e=t===n||t===r?t:o,f=t,i=t),{left:u,center:function(t,n,r=0,e=t.length){const o=u(t,n,r,e-1);return o>r&&i(t[o-1],n)>-i(t[o],n)?o-1:o},right:function(t,n,r=0,o=t.length){if(r<o){if(0!==e(n,n))return o;do{const e=r+o>>>1;f(t[e],n)<=0?r=e+1:o=e}while(r<o)}return r}}}function o(){return 0}function f(t){return null===t?NaN:+t}const i=e(n),u=i.right,l=i.left,c=e(f).center;var s=u;const a=d(m),h=d((function(t){const n=m(t);return(t,r,e,o,f)=>{n(t,r,(e<<=2)+0,(o<<=2)+0,f<<=2),n(t,r,e+1,o+1,f),n(t,r,e+2,o+2,f),n(t,r,e+3,o+3,f)}}));function d(t){return function(n,r,e=r){if(!((r=+r)>=0))throw new RangeError("invalid rx");if(!((e=+e)>=0))throw new RangeError("invalid ry");let{data:o,width:f,height:i}=n;if(!((f=Math.floor(f))>=0))throw new RangeError("invalid width");if(!((i=Math.floor(void 0!==i?i:o.length/f))>=0))throw new RangeError("invalid height");if(!f||!i||!r&&!e)return n;const u=r&&t(r),l=e&&t(e),c=o.slice();return u&&l?(p(u,c,o,f,i),p(u,o,c,f,i),p(u,c,o,f,i),y(l,o,c,f,i),y(l,c,o,f,i),y(l,o,c,f,i)):u?(p(u,o,c,f,i),p(u,c,o,f,i),p(u,o,c,f,i)):l&&(y(l,o,c,f,i),y(l,c,o,f,i),y(l,o,c,f,i)),n}}function p(t,n,r,e,o){for(let f=0,i=e*o;f<i;)t(n,r,f,f+=e,1)}function y(t,n,r,e,o){for(let f=0,i=e*o;f<e;++f)t(n,r,f,f+i,e)}function m(t){const n=Math.floor(t);if(n===t)return function(t){const n=2*t+1;return(r,e,o,f,i)=>{if(!((f-=i)>=o))return;let u=t*e[o];const l=i*t;for(let t=o,n=o+l;t<n;t+=i)u+=e[Math.min(f,t)];for(let t=o,c=f;t<=c;t+=i)u+=e[Math.min(f,t+l)],r[t]=u/n,u-=e[Math.max(o,t-l)]}}(t);const r=t-n,e=2*t+1;return(t,o,f,i,u)=>{if(!((i-=u)>=f))return;let l=n*o[f];const c=u*n,s=c+u;for(let t=f,n=f+c;t<n;t+=u)l+=o[Math.min(i,t)];for(let n=f,a=i;n<=a;n+=u)l+=o[Math.min(i,n+c)],t[n]=(l+r*(o[Math.max(f,n-s)]+o[Math.min(i,n+s)]))/e,l-=o[Math.max(f,n-c)]}}function g(t,n){let r=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&++r;else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(o=+o)>=o&&++r}return r}function v(t){return 0|t.length}function M(t){return!(t>0)}function w(t){return"object"!=typeof t||"length"in t?t:Array.from(t)}function b(t,n){let r,e=0,o=0,f=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(r=n-o,o+=r/++e,f+=r*(n-o));else{let i=-1;for(let u of t)null!=(u=n(u,++i,t))&&(u=+u)>=u&&(r=u-o,o+=r/++e,f+=r*(u-o))}if(e>1)return f/(e-1)}function A(t,n){const r=b(t,n);return r?Math.sqrt(r):r}function x(t,n){let r,e;if(void 0===n)for(const n of t)null!=n&&(void 0===r?n>=n&&(r=e=n):(r>n&&(r=n),e<n&&(e=n)));else{let o=-1;for(let f of t)null!=(f=n(f,++o,t))&&(void 0===r?f>=f&&(r=e=f):(r>f&&(r=f),e<f&&(e=f)))}return[r,e]}class N{constructor(){this._partials=new Float64Array(32),this._n=0}add(t){const n=this._partials;let r=0;for(let e=0;e<this._n&&e<32;e++){const o=n[e],f=t+o,i=Math.abs(t)<Math.abs(o)?t-(f-o):o-(f-t);i&&(n[r++]=i),t=f}return n[r]=t,this._n=r+1,this}valueOf(){const t=this._partials;let n,r,e,o=this._n,f=0;if(o>0){for(f=t[--o];o>0&&(n=f,r=t[--o],f=n+r,e=r-(f-n),!e););o>0&&(e<0&&t[o-1]<0||e>0&&t[o-1]>0)&&(r=2*e,n=f+r,r==n-f&&(f=n))}return f}}class InternMap extends Map{constructor(t,n=k){if(super(),Object.defineProperties(this,{_intern:{value:new Map},_key:{value:n}}),null!=t)for(const[n,r]of t)this.set(n,r)}get(t){return super.get(E(this,t))}has(t){return super.has(E(this,t))}set(t,n){return super.set(_(this,t),n)}delete(t){return super.delete(S(this,t))}}class InternSet extends Set{constructor(t,n=k){if(super(),Object.defineProperties(this,{_intern:{value:new Map},_key:{value:n}}),null!=t)for(const n of t)this.add(n)}has(t){return super.has(E(this,t))}add(t){return super.add(_(this,t))}delete(t){return super.delete(S(this,t))}}function E({_intern:t,_key:n},r){const e=n(r);return t.has(e)?t.get(e):r}function _({_intern:t,_key:n},r){const e=n(r);return t.has(e)?t.get(e):(t.set(e,r),r)}function S({_intern:t,_key:n},r){const e=n(r);return t.has(e)&&(r=t.get(e),t.delete(e)),r}function k(t){return null!==t&&"object"==typeof t?t.valueOf():t}function T(t){return t}function F(t,...n){return U(t,T,T,n)}function I(t,...n){return U(t,Array.from,T,n)}function j(t,n){for(let r=1,e=n.length;r<e;++r)t=t.flatMap((t=>t.pop().map((([n,r])=>[...t,n,r]))));return t}function q(t,n,...r){return U(t,T,n,r)}function R(t,n,...r){return U(t,Array.from,n,r)}function O(t){if(1!==t.length)throw new Error("duplicate key");return t[0]}function U(t,n,r,e){return function t(o,f){if(f>=e.length)return r(o);const i=new InternMap,u=e[f++];let l=-1;for(const t of o){const n=u(t,++l,o),r=i.get(n);r?r.push(t):i.set(n,[t])}for(const[n,r]of i)i.set(n,t(r,f));return n(i)}(t,0)}function L(t,n){return Array.from(n,(n=>t[n]))}function P(t,...n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");t=Array.from(t);let[r]=n;if(r&&2!==r.length||n.length>1){const e=Uint32Array.from(t,((t,n)=>n));return n.length>1?(n=n.map((n=>t.map(n))),e.sort(((t,r)=>{for(const e of n){const n=C(e[t],e[r]);if(n)return n}}))):(r=t.map(r),e.sort(((t,n)=>C(r[t],r[n])))),L(t,e)}return t.sort(z(r))}function z(t=n){if(t===n)return C;if("function"!=typeof t)throw new TypeError("compare is not a function");return(n,r)=>{const e=t(n,r);return e||0===e?e:(0===t(r,r))-(0===t(n,n))}}function C(t,n){return(null==t||!(t>=t))-(null==n||!(n>=n))||(t<n?-1:t>n?1:0)}var D=Array.prototype.slice;function G(t){return()=>t}const B=Math.sqrt(50),H=Math.sqrt(10),J=Math.sqrt(2);function K(t,n,r){const e=(n-t)/Math.max(0,r),o=Math.floor(Math.log10(e)),f=e/Math.pow(10,o),i=f>=B?10:f>=H?5:f>=J?2:1;let u,l,c;return o<0?(c=Math.pow(10,-o)/i,u=Math.round(t*c),l=Math.round(n*c),u/c<t&&++u,l/c>n&&--l,c=-c):(c=Math.pow(10,o)*i,u=Math.round(t/c),l=Math.round(n/c),u*c<t&&++u,l*c>n&&--l),l<u&&.5<=r&&r<2?K(t,n,2*r):[u,l,c]}function Q(t,n,r){if(!((r=+r)>0))return[];if((t=+t)===(n=+n))return[t];const e=n<t,[o,f,i]=e?K(n,t,r):K(t,n,r);if(!(f>=o))return[];const u=f-o+1,l=new Array(u);if(e)if(i<0)for(let t=0;t<u;++t)l[t]=(f-t)/-i;else for(let t=0;t<u;++t)l[t]=(f-t)*i;else if(i<0)for(let t=0;t<u;++t)l[t]=(o+t)/-i;else for(let t=0;t<u;++t)l[t]=(o+t)*i;return l}function V(t,n,r){return K(t=+t,n=+n,r=+r)[2]}function W(t,n,r){let e;for(;;){const o=V(t,n,r);if(o===e||0===o||!isFinite(o))return[t,n];o>0?(t=Math.floor(t/o)*o,n=Math.ceil(n/o)*o):o<0&&(t=Math.ceil(t*o)/o,n=Math.floor(n*o)/o),e=o}}function X(t){return Math.max(1,Math.ceil(Math.log(g(t))/Math.LN2)+1)}function Y(){var t=T,n=x,r=X;function e(e){Array.isArray(e)||(e=Array.from(e));var o,f,i,u=e.length,l=new Array(u);for(o=0;o<u;++o)l[o]=t(e[o],o,e);var c=n(l),a=c[0],h=c[1],d=r(l,a,h);if(!Array.isArray(d)){const t=h,r=+d;if(n===x&&([a,h]=W(a,h,r)),(d=Q(a,h,r))[0]<=a&&(i=V(a,h,r)),d[d.length-1]>=h)if(t>=h&&n===x){const t=V(a,h,r);isFinite(t)&&(t>0?h=(Math.floor(h/t)+1)*t:t<0&&(h=(Math.ceil(h*-t)+1)/-t))}else d.pop()}for(var p=d.length,y=0,m=p;d[y]<=a;)++y;for(;d[m-1]>h;)--m;(y||m<p)&&(d=d.slice(y,m),p=m-y);var g,v=new Array(p+1);for(o=0;o<=p;++o)(g=v[o]=[]).x0=o>0?d[o-1]:a,g.x1=o<p?d[o]:h;if(isFinite(i)){if(i>0)for(o=0;o<u;++o)null!=(f=l[o])&&a<=f&&f<=h&&v[Math.min(p,Math.floor((f-a)/i))].push(e[o]);else if(i<0)for(o=0;o<u;++o)if(null!=(f=l[o])&&a<=f&&f<=h){const t=Math.floor((a-f)*i);v[Math.min(p,t+(d[t]<=f))].push(e[o])}}else for(o=0;o<u;++o)null!=(f=l[o])&&a<=f&&f<=h&&v[s(d,f,0,p)].push(e[o]);return v}return e.value=function(n){return arguments.length?(t="function"==typeof n?n:G(n),e):t},e.domain=function(t){return arguments.length?(n="function"==typeof t?t:G([t[0],t[1]]),e):n},e.thresholds=function(t){return arguments.length?(r="function"==typeof t?t:G(Array.isArray(t)?D.call(t):t),e):r},e}function Z(t,n){let r;if(void 0===n)for(const n of t)null!=n&&(r<n||void 0===r&&n>=n)&&(r=n);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(r<o||void 0===r&&o>=o)&&(r=o)}return r}function $(t,n){let r,e=-1,o=-1;if(void 0===n)for(const n of t)++o,null!=n&&(r<n||void 0===r&&n>=n)&&(r=n,e=o);else for(let f of t)null!=(f=n(f,++o,t))&&(r<f||void 0===r&&f>=f)&&(r=f,e=o);return e}function tt(t,n){let r;if(void 0===n)for(const n of t)null!=n&&(r>n||void 0===r&&n>=n)&&(r=n);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(r>o||void 0===r&&o>=o)&&(r=o)}return r}function nt(t,n){let r,e=-1,o=-1;if(void 0===n)for(const n of t)++o,null!=n&&(r>n||void 0===r&&n>=n)&&(r=n,e=o);else for(let f of t)null!=(f=n(f,++o,t))&&(r>f||void 0===r&&f>=f)&&(r=f,e=o);return e}function rt(t,n,r=0,e=1/0,o){if(n=Math.floor(n),r=Math.floor(Math.max(0,r)),e=Math.floor(Math.min(t.length-1,e)),!(r<=n&&n<=e))return t;for(o=void 0===o?C:z(o);e>r;){if(e-r>600){const f=e-r+1,i=n-r+1,u=Math.log(f),l=.5*Math.exp(2*u/3),c=.5*Math.sqrt(u*l*(f-l)/f)*(i-f/2<0?-1:1);rt(t,n,Math.max(r,Math.floor(n-i*l/f+c)),Math.min(e,Math.floor(n+(f-i)*l/f+c)),o)}const f=t[n];let i=r,u=e;for(et(t,r,n),o(t[e],f)>0&&et(t,r,e);i<u;){for(et(t,i,u),++i,--u;o(t[i],f)<0;)++i;for(;o(t[u],f)>0;)--u}0===o(t[r],f)?et(t,r,u):(++u,et(t,u,e)),u<=n&&(r=u+1),n<=u&&(e=u-1)}return t}function et(t,n,r){const e=t[n];t[n]=t[r],t[r]=e}function ot(t,r=n){let e,o=!1;if(1===r.length){let f;for(const i of t){const t=r(i);(o?n(t,f)>0:0===n(t,t))&&(e=i,f=t,o=!0)}}else for(const n of t)(o?r(n,e)>0:0===r(n,n))&&(e=n,o=!0);return e}function ft(t,n,r){if(t=Float64Array.from(function*(t,n){if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(yield n);else{let r=-1;for(let e of t)null!=(e=n(e,++r,t))&&(e=+e)>=e&&(yield e)}}(t,r)),(e=t.length)&&!isNaN(n=+n)){if(n<=0||e<2)return tt(t);if(n>=1)return Z(t);var e,o=(e-1)*n,f=Math.floor(o),i=Z(rt(t,f).subarray(0,f+1));return i+(tt(t.subarray(f+1))-i)*(o-f)}}function it(t,n,r=f){if(!isNaN(n=+n)){if(e=Float64Array.from(t,((n,e)=>f(r(t[e],e,t)))),n<=0)return nt(e);if(n>=1)return $(e);var e,o=Uint32Array.from(t,((t,n)=>n)),i=e.length-1,u=Math.floor(i*n);return rt(o,u,0,i,((t,n)=>C(e[t],e[n]))),(u=ot(o.subarray(0,u+1),(t=>e[t])))>=0?u:-1}}function ut(t,n){return[t,n]}function lt(t,r=n){if(1===r.length)return nt(t,r);let e,o=-1,f=-1;for(const n of t)++f,(o<0?0===r(n,n):r(n,e)<0)&&(e=n,o=f);return o}var ct=st(Math.random);function st(t){return function(n,r=0,e=n.length){let o=e-(r=+r);for(;o;){const e=t()*o--|0,f=n[o+r];n[o+r]=n[e+r],n[e+r]=f}return n}}function at(t){if(!(o=t.length))return[];for(var n=-1,r=tt(t,ht),e=new Array(r);++n<r;)for(var o,f=-1,i=e[n]=new Array(o);++f<o;)i[f]=t[f][n];return e}function ht(t){return t.length}function dt(t){return t instanceof InternSet?t:new InternSet(t)}function pt(t,n){const r=t[Symbol.iterator](),e=new Set;for(const t of n){const n=yt(t);if(e.has(n))continue;let o,f;for(;({value:o,done:f}=r.next());){if(f)return!1;const t=yt(o);if(e.add(t),Object.is(n,t))break}}return!0}function yt(t){return null!==t&&"object"==typeof t?t.valueOf():t}t.Adder=N,t.InternMap=InternMap,t.InternSet=InternSet,t.ascending=n,t.bin=Y,t.bisect=s,t.bisectCenter=c,t.bisectLeft=l,t.bisectRight=u,t.bisector=e,t.blur=function(t,n){if(!((n=+n)>=0))throw new RangeError("invalid r");let r=t.length;if(!((r=Math.floor(r))>=0))throw new RangeError("invalid length");if(!r||!n)return t;const e=m(n),o=t.slice();return e(t,o,0,r,1),e(o,t,0,r,1),e(t,o,0,r,1),t},t.blur2=a,t.blurImage=h,t.count=g,t.cross=function(...t){const n="function"==typeof t[t.length-1]&&function(t){return n=>t(...n)}(t.pop()),r=(t=t.map(w)).map(v),e=t.length-1,o=new Array(e+1).fill(0),f=[];if(e<0||r.some(M))return f;for(;;){f.push(o.map(((n,r)=>t[r][n])));let i=e;for(;++o[i]===r[i];){if(0===i)return n?f.map(n):f;o[i--]=0}}},t.cumsum=function(t,n){var r=0,e=0;return Float64Array.from(t,void 0===n?t=>r+=+t||0:o=>r+=+n(o,e++,t)||0)},t.descending=r,t.deviation=A,t.difference=function(t,...n){t=new InternSet(t);for(const r of n)for(const n of r)t.delete(n);return t},t.disjoint=function(t,n){const r=n[Symbol.iterator](),e=new InternSet;for(const n of t){if(e.has(n))return!1;let t,o;for(;({value:t,done:o}=r.next())&&!o;){if(Object.is(n,t))return!1;e.add(t)}}return!0},t.every=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");let r=-1;for(const e of t)if(!n(e,++r,t))return!1;return!0},t.extent=x,t.fcumsum=function(t,n){const r=new N;let e=-1;return Float64Array.from(t,void 0===n?t=>r.add(+t||0):o=>r.add(+n(o,++e,t)||0))},t.filter=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");const r=[];let e=-1;for(const o of t)n(o,++e,t)&&r.push(o);return r},t.flatGroup=function(t,...n){return j(I(t,...n),n)},t.flatRollup=function(t,n,...r){return j(R(t,n,...r),r)},t.fsum=function(t,n){const r=new N;if(void 0===n)for(let n of t)(n=+n)&&r.add(n);else{let e=-1;for(let o of t)(o=+n(o,++e,t))&&r.add(o)}return+r},t.greatest=ot,t.greatestIndex=function(t,r=n){if(1===r.length)return $(t,r);let e,o=-1,f=-1;for(const n of t)++f,(o<0?0===r(n,n):r(n,e)>0)&&(e=n,o=f);return o},t.group=F,t.groupSort=function(t,r,e){return(2!==r.length?P(q(t,r,e),(([t,r],[e,o])=>n(r,o)||n(t,e))):P(F(t,e),(([t,e],[o,f])=>r(e,f)||n(t,o)))).map((([t])=>t))},t.groups=I,t.histogram=Y,t.index=function(t,...n){return U(t,T,O,n)},t.indexes=function(t,...n){return U(t,Array.from,O,n)},t.intersection=function(t,...n){t=new InternSet(t),n=n.map(dt);t:for(const r of t)for(const e of n)if(!e.has(r)){t.delete(r);continue t}return t},t.least=function(t,r=n){let e,o=!1;if(1===r.length){let f;for(const i of t){const t=r(i);(o?n(t,f)<0:0===n(t,t))&&(e=i,f=t,o=!0)}}else for(const n of t)(o?r(n,e)<0:0===r(n,n))&&(e=n,o=!0);return e},t.leastIndex=lt,t.map=function(t,n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");if("function"!=typeof n)throw new TypeError("mapper is not a function");return Array.from(t,((r,e)=>n(r,e,t)))},t.max=Z,t.maxIndex=$,t.mean=function(t,n){let r=0,e=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(++r,e+=n);else{let o=-1;for(let f of t)null!=(f=n(f,++o,t))&&(f=+f)>=f&&(++r,e+=f)}if(r)return e/r},t.median=function(t,n){return ft(t,.5,n)},t.medianIndex=function(t,n){return it(t,.5,n)},t.merge=function(t){return Array.from(function*(t){for(const n of t)yield*n}(t))},t.min=tt,t.minIndex=nt,t.mode=function(t,n){const r=new InternMap;if(void 0===n)for(let n of t)null!=n&&n>=n&&r.set(n,(r.get(n)||0)+1);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&o>=o&&r.set(o,(r.get(o)||0)+1)}let e,o=0;for(const[t,n]of r)n>o&&(o=n,e=t);return e},t.nice=W,t.pairs=function(t,n=ut){const r=[];let e,o=!1;for(const f of t)o&&r.push(n(e,f)),e=f,o=!0;return r},t.permute=L,t.quantile=ft,t.quantileIndex=it,t.quantileSorted=function(t,n,r=f){if((e=t.length)&&!isNaN(n=+n)){if(n<=0||e<2)return+r(t[0],0,t);if(n>=1)return+r(t[e-1],e-1,t);var e,o=(e-1)*n,i=Math.floor(o),u=+r(t[i],i,t);return u+(+r(t[i+1],i+1,t)-u)*(o-i)}},t.quickselect=rt,t.range=function(t,n,r){t=+t,n=+n,r=(o=arguments.length)<2?(n=t,t=0,1):o<3?1:+r;for(var e=-1,o=0|Math.max(0,Math.ceil((n-t)/r)),f=new Array(o);++e<o;)f[e]=t+e*r;return f},t.rank=function(t,r=n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");let e=Array.from(t);const o=new Float64Array(e.length);2!==r.length&&(e=e.map(r),r=n);const f=(t,n)=>r(e[t],e[n]);let i,u;return(t=Uint32Array.from(e,((t,n)=>n))).sort(r===n?(t,n)=>C(e[t],e[n]):z(f)),t.forEach(((t,n)=>{const r=f(t,void 0===i?t:i);r>=0?((void 0===i||r>0)&&(i=t,u=n),o[t]=u):o[t]=NaN})),o},t.reduce=function(t,n,r){if("function"!=typeof n)throw new TypeError("reducer is not a function");const e=t[Symbol.iterator]();let o,f,i=-1;if(arguments.length<3){if(({done:o,value:r}=e.next()),o)return;++i}for(;({done:o,value:f}=e.next()),!o;)r=n(r,f,++i,t);return r},t.reverse=function(t){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");return Array.from(t).reverse()},t.rollup=q,t.rollups=R,t.scan=function(t,n){const r=lt(t,n);return r<0?void 0:r},t.shuffle=ct,t.shuffler=st,t.some=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");let r=-1;for(const e of t)if(n(e,++r,t))return!0;return!1},t.sort=P,t.subset=function(t,n){return pt(n,t)},t.sum=function(t,n){let r=0;if(void 0===n)for(let n of t)(n=+n)&&(r+=n);else{let e=-1;for(let o of t)(o=+n(o,++e,t))&&(r+=o)}return r},t.superset=pt,t.thresholdFreedmanDiaconis=function(t,n,r){const e=g(t),o=ft(t,.75)-ft(t,.25);return e&&o?Math.ceil((r-n)/(2*o*Math.pow(e,-1/3))):1},t.thresholdScott=function(t,n,r){const e=g(t),o=A(t);return e&&o?Math.ceil((r-n)*Math.cbrt(e)/(3.49*o)):1},t.thresholdSturges=X,t.tickIncrement=V,t.tickStep=function(t,n,r){r=+r;const e=(n=+n)<(t=+t),o=e?V(n,t,r):V(t,n,r);return(e?-1:1)*(o<0?1/-o:o)},t.ticks=Q,t.transpose=at,t.union=function(...t){const n=new InternSet;for(const r of t)for(const t of r)n.add(t);return n},t.variance=b,t.zip=function(){return at(arguments)}}));
+
+// https://d3js.org/d3-geo/ v3.1.1 Copyright 2010-2024 Mike Bostock, 2008-2012 Charles Karney
+!function(n,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports,require("d3-array")):"function"==typeof define&&define.amd?define(["exports","d3-array"],t):t((n="undefined"!=typeof globalThis?globalThis:n||self).d3=n.d3||{},n.d3)}(this,(function(n,t){"use strict";var r=1e-6,e=1e-12,i=Math.PI,o=i/2,u=i/4,a=2*i,c=180/i,l=i/180,f=Math.abs,p=Math.atan,s=Math.atan2,h=Math.cos,g=Math.ceil,d=Math.exp,v=Math.hypot,E=Math.log,y=Math.pow,S=Math.sin,m=Math.sign||function(n){return n>0?1:n<0?-1:0},M=Math.sqrt,w=Math.tan;function x(n){return n>1?0:n<-1?i:Math.acos(n)}function _(n){return n>1?o:n<-1?-o:Math.asin(n)}function N(n){return(n=S(n/2))*n}function A(){}function R(n,t){n&&P.hasOwnProperty(n.type)&&P[n.type](n,t)}var C={Feature:function(n,t){R(n.geometry,t)},FeatureCollection:function(n,t){for(var r=n.features,e=-1,i=r.length;++e<i;)R(r[e].geometry,t)}},P={Sphere:function(n,t){t.sphere()},Point:function(n,t){n=n.coordinates,t.point(n[0],n[1],n[2])},MultiPoint:function(n,t){for(var r=n.coordinates,e=-1,i=r.length;++e<i;)n=r[e],t.point(n[0],n[1],n[2])},LineString:function(n,t){$(n.coordinates,t,0)},MultiLineString:function(n,t){for(var r=n.coordinates,e=-1,i=r.length;++e<i;)$(r[e],t,0)},Polygon:function(n,t){q(n.coordinates,t)},MultiPolygon:function(n,t){for(var r=n.coordinates,e=-1,i=r.length;++e<i;)q(r[e],t)},GeometryCollection:function(n,t){for(var r=n.geometries,e=-1,i=r.length;++e<i;)R(r[e],t)}};function $(n,t,r){var e,i=-1,o=n.length-r;for(t.lineStart();++i<o;)e=n[i],t.point(e[0],e[1],e[2]);t.lineEnd()}function q(n,t){var r=-1,e=n.length;for(t.polygonStart();++r<e;)$(n[r],t,1);t.polygonEnd()}function j(n,t){n&&C.hasOwnProperty(n.type)?C[n.type](n,t):R(n,t)}var z,b,L,T,G,O,k,F,H,I,W,X,Y,B,D,U,Z=new t.Adder,J=new t.Adder,K={point:A,lineStart:A,lineEnd:A,polygonStart:function(){Z=new t.Adder,K.lineStart=Q,K.lineEnd=V},polygonEnd:function(){var n=+Z;J.add(n<0?a+n:n),this.lineStart=this.lineEnd=this.point=A},sphere:function(){J.add(a)}};function Q(){K.point=nn}function V(){tn(z,b)}function nn(n,t){K.point=tn,z=n,b=t,L=n*=l,T=h(t=(t*=l)/2+u),G=S(t)}function tn(n,t){var r=(n*=l)-L,e=r>=0?1:-1,i=e*r,o=h(t=(t*=l)/2+u),a=S(t),c=G*a,f=T*o+c*h(i),p=c*e*S(i);Z.add(s(p,f)),L=n,T=o,G=a}function rn(n){return[s(n[1],n[0]),_(n[2])]}function en(n){var t=n[0],r=n[1],e=h(r);return[e*h(t),e*S(t),S(r)]}function on(n,t){return n[0]*t[0]+n[1]*t[1]+n[2]*t[2]}function un(n,t){return[n[1]*t[2]-n[2]*t[1],n[2]*t[0]-n[0]*t[2],n[0]*t[1]-n[1]*t[0]]}function an(n,t){n[0]+=t[0],n[1]+=t[1],n[2]+=t[2]}function cn(n,t){return[n[0]*t,n[1]*t,n[2]*t]}function ln(n){var t=M(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);n[0]/=t,n[1]/=t,n[2]/=t}var fn,pn,sn,hn,gn,dn,vn,En,yn,Sn,mn,Mn,wn,xn,_n,Nn,An={point:Rn,lineStart:Pn,lineEnd:$n,polygonStart:function(){An.point=qn,An.lineStart=jn,An.lineEnd=zn,B=new t.Adder,K.polygonStart()},polygonEnd:function(){K.polygonEnd(),An.point=Rn,An.lineStart=Pn,An.lineEnd=$n,Z<0?(O=-(F=180),k=-(H=90)):B>r?H=90:B<-r&&(k=-90),U[0]=O,U[1]=F},sphere:function(){O=-(F=180),k=-(H=90)}};function Rn(n,t){D.push(U=[O=n,F=n]),t<k&&(k=t),t>H&&(H=t)}function Cn(n,t){var r=en([n*l,t*l]);if(Y){var e=un(Y,r),i=un([e[1],-e[0],0],e);ln(i),i=rn(i);var o,u=n-I,a=u>0?1:-1,p=i[0]*c*a,s=f(u)>180;s^(a*I<p&&p<a*n)?(o=i[1]*c)>H&&(H=o):s^(a*I<(p=(p+360)%360-180)&&p<a*n)?(o=-i[1]*c)<k&&(k=o):(t<k&&(k=t),t>H&&(H=t)),s?n<I?bn(O,n)>bn(O,F)&&(F=n):bn(n,F)>bn(O,F)&&(O=n):F>=O?(n<O&&(O=n),n>F&&(F=n)):n>I?bn(O,n)>bn(O,F)&&(F=n):bn(n,F)>bn(O,F)&&(O=n)}else D.push(U=[O=n,F=n]);t<k&&(k=t),t>H&&(H=t),Y=r,I=n}function Pn(){An.point=Cn}function $n(){U[0]=O,U[1]=F,An.point=Rn,Y=null}function qn(n,t){if(Y){var r=n-I;B.add(f(r)>180?r+(r>0?360:-360):r)}else W=n,X=t;K.point(n,t),Cn(n,t)}function jn(){K.lineStart()}function zn(){qn(W,X),K.lineEnd(),f(B)>r&&(O=-(F=180)),U[0]=O,U[1]=F,Y=null}function bn(n,t){return(t-=n)<0?t+360:t}function Ln(n,t){return n[0]-t[0]}function Tn(n,t){return n[0]<=n[1]?n[0]<=t&&t<=n[1]:t<n[0]||n[1]<t}var Gn={sphere:A,point:On,lineStart:Fn,lineEnd:Wn,polygonStart:function(){Gn.lineStart=Xn,Gn.lineEnd=Yn},polygonEnd:function(){Gn.lineStart=Fn,Gn.lineEnd=Wn}};function On(n,t){n*=l;var r=h(t*=l);kn(r*h(n),r*S(n),S(t))}function kn(n,t,r){++fn,sn+=(n-sn)/fn,hn+=(t-hn)/fn,gn+=(r-gn)/fn}function Fn(){Gn.point=Hn}function Hn(n,t){n*=l;var r=h(t*=l);xn=r*h(n),_n=r*S(n),Nn=S(t),Gn.point=In,kn(xn,_n,Nn)}function In(n,t){n*=l;var r=h(t*=l),e=r*h(n),i=r*S(n),o=S(t),u=s(M((u=_n*o-Nn*i)*u+(u=Nn*e-xn*o)*u+(u=xn*i-_n*e)*u),xn*e+_n*i+Nn*o);pn+=u,dn+=u*(xn+(xn=e)),vn+=u*(_n+(_n=i)),En+=u*(Nn+(Nn=o)),kn(xn,_n,Nn)}function Wn(){Gn.point=On}function Xn(){Gn.point=Bn}function Yn(){Dn(Mn,wn),Gn.point=On}function Bn(n,t){Mn=n,wn=t,n*=l,t*=l,Gn.point=Dn;var r=h(t);xn=r*h(n),_n=r*S(n),Nn=S(t),kn(xn,_n,Nn)}function Dn(n,t){n*=l;var r=h(t*=l),e=r*h(n),i=r*S(n),o=S(t),u=_n*o-Nn*i,a=Nn*e-xn*o,c=xn*i-_n*e,f=v(u,a,c),p=_(f),s=f&&-p/f;yn.add(s*u),Sn.add(s*a),mn.add(s*c),pn+=p,dn+=p*(xn+(xn=e)),vn+=p*(_n+(_n=i)),En+=p*(Nn+(Nn=o)),kn(xn,_n,Nn)}function Un(n){return function(){return n}}function Zn(n,t){function r(r,e){return r=n(r,e),t(r[0],r[1])}return n.invert&&t.invert&&(r.invert=function(r,e){return(r=t.invert(r,e))&&n.invert(r[0],r[1])}),r}function Jn(n,t){return f(n)>i&&(n-=Math.round(n/a)*a),[n,t]}function Kn(n,t,r){return(n%=a)?t||r?Zn(Vn(n),nt(t,r)):Vn(n):t||r?nt(t,r):Jn}function Qn(n){return function(t,r){return f(t+=n)>i&&(t-=Math.round(t/a)*a),[t,r]}}function Vn(n){var t=Qn(n);return t.invert=Qn(-n),t}function nt(n,t){var r=h(n),e=S(n),i=h(t),o=S(t);function u(n,t){var u=h(t),a=h(n)*u,c=S(n)*u,l=S(t),f=l*r+a*e;return[s(c*i-f*o,a*r-l*e),_(f*i+c*o)]}return u.invert=function(n,t){var u=h(t),a=h(n)*u,c=S(n)*u,l=S(t),f=l*i-c*o;return[s(c*i+l*o,a*r+f*e),_(f*r-a*e)]},u}function tt(n){function t(t){return(t=n(t[0]*l,t[1]*l))[0]*=c,t[1]*=c,t}return n=Kn(n[0]*l,n[1]*l,n.length>2?n[2]*l:0),t.invert=function(t){return(t=n.invert(t[0]*l,t[1]*l))[0]*=c,t[1]*=c,t},t}function rt(n,t,r,e,i,o){if(r){var u=h(t),c=S(t),l=e*r;null==i?(i=t+e*a,o=t-l/2):(i=et(u,i),o=et(u,o),(e>0?i<o:i>o)&&(i+=e*a));for(var f,p=i;e>0?p>o:p<o;p-=l)f=rn([u,-c*h(p),-c*S(p)]),n.point(f[0],f[1])}}function et(n,t){(t=en(t))[0]-=n,ln(t);var e=x(-t[1]);return((-t[2]<0?-e:e)+a-r)%a}function it(){var n,t=[];return{point:function(t,r,e){n.push([t,r,e])},lineStart:function(){t.push(n=[])},lineEnd:A,rejoin:function(){t.length>1&&t.push(t.pop().concat(t.shift()))},result:function(){var r=t;return t=[],n=null,r}}}function ot(n,t){return f(n[0]-t[0])<r&&f(n[1]-t[1])<r}function ut(n,t,r,e){this.x=n,this.z=t,this.o=r,this.e=e,this.v=!1,this.n=this.p=null}function at(n,t,e,i,o){var u,a,c=[],l=[];if(n.forEach((function(n){if(!((t=n.length-1)<=0)){var t,e,i=n[0],a=n[t];if(ot(i,a)){if(!i[2]&&!a[2]){for(o.lineStart(),u=0;u<t;++u)o.point((i=n[u])[0],i[1]);return void o.lineEnd()}a[0]+=2*r}c.push(e=new ut(i,n,null,!0)),l.push(e.o=new ut(i,null,e,!1)),c.push(e=new ut(a,n,null,!1)),l.push(e.o=new ut(a,null,e,!0))}})),c.length){for(l.sort(t),ct(c),ct(l),u=0,a=l.length;u<a;++u)l[u].e=e=!e;for(var f,p,s=c[0];;){for(var h=s,g=!0;h.v;)if((h=h.n)===s)return;f=h.z,o.lineStart();do{if(h.v=h.o.v=!0,h.e){if(g)for(u=0,a=f.length;u<a;++u)o.point((p=f[u])[0],p[1]);else i(h.x,h.n.x,1,o);h=h.n}else{if(g)for(f=h.p.z,u=f.length-1;u>=0;--u)o.point((p=f[u])[0],p[1]);else i(h.x,h.p.x,-1,o);h=h.p}f=(h=h.o).z,g=!g}while(!h.v);o.lineEnd()}}}function ct(n){if(t=n.length){for(var t,r,e=0,i=n[0];++e<t;)i.n=r=n[e],r.p=i,i=r;i.n=r=n[0],r.p=i}}function lt(n){return f(n[0])<=i?n[0]:m(n[0])*((f(n[0])+i)%a-i)}function ft(n,c){var l=lt(c),f=c[1],p=S(f),g=[S(l),-h(l),0],d=0,v=0,E=new t.Adder;1===p?f=o+r:-1===p&&(f=-o-r);for(var y=0,m=n.length;y<m;++y)if(w=(M=n[y]).length)for(var M,w,x=M[w-1],N=lt(x),A=x[1]/2+u,R=S(A),C=h(A),P=0;P<w;++P,N=q,R=z,C=b,x=$){var $=M[P],q=lt($),j=$[1]/2+u,z=S(j),b=h(j),L=q-N,T=L>=0?1:-1,G=T*L,O=G>i,k=R*z;if(E.add(s(k*T*S(G),C*b+k*h(G))),d+=O?L+T*a:L,O^N>=l^q>=l){var F=un(en(x),en($));ln(F);var H=un(g,F);ln(H);var I=(O^L>=0?-1:1)*_(H[2]);(f>I||f===I&&(F[0]||F[1]))&&(v+=O^L>=0?1:-1)}}return(d<-r||d<r&&E<-e)^1&v}function pt(n,r,e,i){return function(o){var u,a,c,l=r(o),f=it(),p=r(f),s=!1,h={point:g,lineStart:v,lineEnd:E,polygonStart:function(){h.point=y,h.lineStart=S,h.lineEnd=m,a=[],u=[]},polygonEnd:function(){h.point=g,h.lineStart=v,h.lineEnd=E,a=t.merge(a);var n=ft(u,i);a.length?(s||(o.polygonStart(),s=!0),at(a,ht,n,e,o)):n&&(s||(o.polygonStart(),s=!0),o.lineStart(),e(null,null,1,o),o.lineEnd()),s&&(o.polygonEnd(),s=!1),a=u=null},sphere:function(){o.polygonStart(),o.lineStart(),e(null,null,1,o),o.lineEnd(),o.polygonEnd()}};function g(t,r){n(t,r)&&o.point(t,r)}function d(n,t){l.point(n,t)}function v(){h.point=d,l.lineStart()}function E(){h.point=g,l.lineEnd()}function y(n,t){c.push([n,t]),p.point(n,t)}function S(){p.lineStart(),c=[]}function m(){y(c[0][0],c[0][1]),p.lineEnd();var n,t,r,e,i=p.clean(),l=f.result(),h=l.length;if(c.pop(),u.push(c),c=null,h)if(1&i){if((t=(r=l[0]).length-1)>0){for(s||(o.polygonStart(),s=!0),o.lineStart(),n=0;n<t;++n)o.point((e=r[n])[0],e[1]);o.lineEnd()}}else h>1&&2&i&&l.push(l.pop().concat(l.shift())),a.push(l.filter(st))}return h}}function st(n){return n.length>1}function ht(n,t){return((n=n.x)[0]<0?n[1]-o-r:o-n[1])-((t=t.x)[0]<0?t[1]-o-r:o-t[1])}Jn.invert=Jn;var gt=pt((function(){return!0}),(function(n){var t,e=NaN,u=NaN,a=NaN;return{lineStart:function(){n.lineStart(),t=1},point:function(c,l){var s=c>0?i:-i,g=f(c-e);f(g-i)<r?(n.point(e,u=(u+l)/2>0?o:-o),n.point(a,u),n.lineEnd(),n.lineStart(),n.point(s,u),n.point(c,u),t=0):a!==s&&g>=i&&(f(e-a)<r&&(e-=a*r),f(c-s)<r&&(c-=s*r),u=function(n,t,e,i){var o,u,a=S(n-e);return f(a)>r?p((S(t)*(u=h(i))*S(e)-S(i)*(o=h(t))*S(n))/(o*u*a)):(t+i)/2}(e,u,c,l),n.point(a,u),n.lineEnd(),n.lineStart(),n.point(s,u),t=0),n.point(e=c,u=l),a=s},lineEnd:function(){n.lineEnd(),e=u=NaN},clean:function(){return 2-t}}}),(function(n,t,e,u){var a;if(null==n)a=e*o,u.point(-i,a),u.point(0,a),u.point(i,a),u.point(i,0),u.point(i,-a),u.point(0,-a),u.point(-i,-a),u.point(-i,0),u.point(-i,a);else if(f(n[0]-t[0])>r){var c=n[0]<t[0]?i:-i;a=e*c/2,u.point(-c,a),u.point(0,a),u.point(c,a)}else u.point(t[0],t[1])}),[-i,-o]);function dt(n){var t=h(n),e=2*l,o=t>0,u=f(t)>r;function a(n,r){return h(n)*h(r)>t}function c(n,e,o){var u=[1,0,0],a=un(en(n),en(e)),c=on(a,a),l=a[0],p=c-l*l;if(!p)return!o&&n;var s=t*c/p,h=-t*l/p,g=un(u,a),d=cn(u,s);an(d,cn(a,h));var v=g,E=on(d,v),y=on(v,v),S=E*E-y*(on(d,d)-1);if(!(S<0)){var m=M(S),w=cn(v,(-E-m)/y);if(an(w,d),w=rn(w),!o)return w;var x,_=n[0],N=e[0],A=n[1],R=e[1];N<_&&(x=_,_=N,N=x);var C=N-_,P=f(C-i)<r;if(!P&&R<A&&(x=A,A=R,R=x),P||C<r?P?A+R>0^w[1]<(f(w[0]-_)<r?A:R):A<=w[1]&&w[1]<=R:C>i^(_<=w[0]&&w[0]<=N)){var $=cn(v,(-E+m)/y);return an($,d),[w,rn($)]}}}function p(t,r){var e=o?n:i-n,u=0;return t<-e?u|=1:t>e&&(u|=2),r<-e?u|=4:r>e&&(u|=8),u}return pt(a,(function(n){var t,r,e,l,f;return{lineStart:function(){l=e=!1,f=1},point:function(s,h){var g,d=[s,h],v=a(s,h),E=o?v?0:p(s,h):v?p(s+(s<0?i:-i),h):0;if(!t&&(l=e=v)&&n.lineStart(),v!==e&&(!(g=c(t,d))||ot(t,g)||ot(d,g))&&(d[2]=1),v!==e)f=0,v?(n.lineStart(),g=c(d,t),n.point(g[0],g[1])):(g=c(t,d),n.point(g[0],g[1],2),n.lineEnd()),t=g;else if(u&&t&&o^v){var y;E&r||!(y=c(d,t,!0))||(f=0,o?(n.lineStart(),n.point(y[0][0],y[0][1]),n.point(y[1][0],y[1][1]),n.lineEnd()):(n.point(y[1][0],y[1][1]),n.lineEnd(),n.lineStart(),n.point(y[0][0],y[0][1],3)))}!v||t&&ot(t,d)||n.point(d[0],d[1]),t=d,e=v,r=E},lineEnd:function(){e&&n.lineEnd(),t=null},clean:function(){return f|(l&&e)<<1}}}),(function(t,r,i,o){rt(o,n,e,i,t,r)}),o?[0,-n]:[-i,n-i])}var vt,Et,yt,St,mt=1e9,Mt=-mt;function wt(n,e,i,o){function u(t,r){return n<=t&&t<=i&&e<=r&&r<=o}function a(t,r,u,a){var l=0,f=0;if(null==t||(l=c(t,u))!==(f=c(r,u))||p(t,r)<0^u>0)do{a.point(0===l||3===l?n:i,l>1?o:e)}while((l=(l+u+4)%4)!==f);else a.point(r[0],r[1])}function c(t,o){return f(t[0]-n)<r?o>0?0:3:f(t[0]-i)<r?o>0?2:1:f(t[1]-e)<r?o>0?1:0:o>0?3:2}function l(n,t){return p(n.x,t.x)}function p(n,t){var r=c(n,1),e=c(t,1);return r!==e?r-e:0===r?t[1]-n[1]:1===r?n[0]-t[0]:2===r?n[1]-t[1]:t[0]-n[0]}return function(r){var c,f,p,s,h,g,d,v,E,y,S,m=r,M=it(),w={point:x,lineStart:function(){w.point=_,f&&f.push(p=[]);y=!0,E=!1,d=v=NaN},lineEnd:function(){c&&(_(s,h),g&&E&&M.rejoin(),c.push(M.result()));w.point=x,E&&m.lineEnd()},polygonStart:function(){m=M,c=[],f=[],S=!0},polygonEnd:function(){var e=function(){for(var t=0,r=0,e=f.length;r<e;++r)for(var i,u,a=f[r],c=1,l=a.length,p=a[0],s=p[0],h=p[1];c<l;++c)i=s,u=h,s=(p=a[c])[0],h=p[1],u<=o?h>o&&(s-i)*(o-u)>(h-u)*(n-i)&&++t:h<=o&&(s-i)*(o-u)<(h-u)*(n-i)&&--t;return t}(),i=S&&e,u=(c=t.merge(c)).length;(i||u)&&(r.polygonStart(),i&&(r.lineStart(),a(null,null,1,r),r.lineEnd()),u&&at(c,l,e,a,r),r.polygonEnd());m=r,c=f=p=null}};function x(n,t){u(n,t)&&m.point(n,t)}function _(t,r){var a=u(t,r);if(f&&p.push([t,r]),y)s=t,h=r,g=a,y=!1,a&&(m.lineStart(),m.point(t,r));else if(a&&E)m.point(t,r);else{var c=[d=Math.max(Mt,Math.min(mt,d)),v=Math.max(Mt,Math.min(mt,v))],l=[t=Math.max(Mt,Math.min(mt,t)),r=Math.max(Mt,Math.min(mt,r))];!function(n,t,r,e,i,o){var u,a=n[0],c=n[1],l=0,f=1,p=t[0]-a,s=t[1]-c;if(u=r-a,p||!(u>0)){if(u/=p,p<0){if(u<l)return;u<f&&(f=u)}else if(p>0){if(u>f)return;u>l&&(l=u)}if(u=i-a,p||!(u<0)){if(u/=p,p<0){if(u>f)return;u>l&&(l=u)}else if(p>0){if(u<l)return;u<f&&(f=u)}if(u=e-c,s||!(u>0)){if(u/=s,s<0){if(u<l)return;u<f&&(f=u)}else if(s>0){if(u>f)return;u>l&&(l=u)}if(u=o-c,s||!(u<0)){if(u/=s,s<0){if(u>f)return;u>l&&(l=u)}else if(s>0){if(u<l)return;u<f&&(f=u)}return l>0&&(n[0]=a+l*p,n[1]=c+l*s),f<1&&(t[0]=a+f*p,t[1]=c+f*s),!0}}}}}(c,l,n,e,i,o)?a&&(m.lineStart(),m.point(t,r),S=!1):(E||(m.lineStart(),m.point(c[0],c[1])),m.point(l[0],l[1]),a||m.lineEnd(),S=!1)}d=t,v=r,E=a}return w}}var xt={sphere:A,point:A,lineStart:function(){xt.point=Nt,xt.lineEnd=_t},lineEnd:A,polygonStart:A,polygonEnd:A};function _t(){xt.point=xt.lineEnd=A}function Nt(n,t){Et=n*=l,yt=S(t*=l),St=h(t),xt.point=At}function At(n,t){n*=l;var r=S(t*=l),e=h(t),i=f(n-Et),o=h(i),u=e*S(i),a=St*r-yt*e*o,c=yt*r+St*e*o;vt.add(s(M(u*u+a*a),c)),Et=n,yt=r,St=e}function Rt(n){return vt=new t.Adder,j(n,xt),+vt}var Ct=[null,null],Pt={type:"LineString",coordinates:Ct};function $t(n,t){return Ct[0]=n,Ct[1]=t,Rt(Pt)}var qt={Feature:function(n,t){return zt(n.geometry,t)},FeatureCollection:function(n,t){for(var r=n.features,e=-1,i=r.length;++e<i;)if(zt(r[e].geometry,t))return!0;return!1}},jt={Sphere:function(){return!0},Point:function(n,t){return bt(n.coordinates,t)},MultiPoint:function(n,t){for(var r=n.coordinates,e=-1,i=r.length;++e<i;)if(bt(r[e],t))return!0;return!1},LineString:function(n,t){return Lt(n.coordinates,t)},MultiLineString:function(n,t){for(var r=n.coordinates,e=-1,i=r.length;++e<i;)if(Lt(r[e],t))return!0;return!1},Polygon:function(n,t){return Tt(n.coordinates,t)},MultiPolygon:function(n,t){for(var r=n.coordinates,e=-1,i=r.length;++e<i;)if(Tt(r[e],t))return!0;return!1},GeometryCollection:function(n,t){for(var r=n.geometries,e=-1,i=r.length;++e<i;)if(zt(r[e],t))return!0;return!1}};function zt(n,t){return!(!n||!jt.hasOwnProperty(n.type))&&jt[n.type](n,t)}function bt(n,t){return 0===$t(n,t)}function Lt(n,t){for(var r,i,o,u=0,a=n.length;u<a;u++){if(0===(i=$t(n[u],t)))return!0;if(u>0&&(o=$t(n[u],n[u-1]))>0&&r<=o&&i<=o&&(r+i-o)*(1-Math.pow((r-i)/o,2))<e*o)return!0;r=i}return!1}function Tt(n,t){return!!ft(n.map(Gt),Ot(t))}function Gt(n){return(n=n.map(Ot)).pop(),n}function Ot(n){return[n[0]*l,n[1]*l]}function kt(n,e,i){var o=t.range(n,e-r,i).concat(e);return function(n){return o.map((function(t){return[n,t]}))}}function Ft(n,e,i){var o=t.range(n,e-r,i).concat(e);return function(n){return o.map((function(t){return[t,n]}))}}function Ht(){var n,e,i,o,u,a,c,l,p,s,h,d,v=10,E=v,y=90,S=360,m=2.5;function M(){return{type:"MultiLineString",coordinates:w()}}function w(){return t.range(g(o/y)*y,i,y).map(h).concat(t.range(g(l/S)*S,c,S).map(d)).concat(t.range(g(e/v)*v,n,v).filter((function(n){return f(n%y)>r})).map(p)).concat(t.range(g(a/E)*E,u,E).filter((function(n){return f(n%S)>r})).map(s))}return M.lines=function(){return w().map((function(n){return{type:"LineString",coordinates:n}}))},M.outline=function(){return{type:"Polygon",coordinates:[h(o).concat(d(c).slice(1),h(i).reverse().slice(1),d(l).reverse().slice(1))]}},M.extent=function(n){return arguments.length?M.extentMajor(n).extentMinor(n):M.extentMinor()},M.extentMajor=function(n){return arguments.length?(o=+n[0][0],i=+n[1][0],l=+n[0][1],c=+n[1][1],o>i&&(n=o,o=i,i=n),l>c&&(n=l,l=c,c=n),M.precision(m)):[[o,l],[i,c]]},M.extentMinor=function(t){return arguments.length?(e=+t[0][0],n=+t[1][0],a=+t[0][1],u=+t[1][1],e>n&&(t=e,e=n,n=t),a>u&&(t=a,a=u,u=t),M.precision(m)):[[e,a],[n,u]]},M.step=function(n){return arguments.length?M.stepMajor(n).stepMinor(n):M.stepMinor()},M.stepMajor=function(n){return arguments.length?(y=+n[0],S=+n[1],M):[y,S]},M.stepMinor=function(n){return arguments.length?(v=+n[0],E=+n[1],M):[v,E]},M.precision=function(t){return arguments.length?(m=+t,p=kt(a,u,90),s=Ft(e,n,m),h=kt(l,c,90),d=Ft(o,i,m),M):m},M.extentMajor([[-180,-90+r],[180,90-r]]).extentMinor([[-180,-80-r],[180,80+r]])}var It,Wt,Xt,Yt,Bt=n=>n,Dt=new t.Adder,Ut=new t.Adder,Zt={point:A,lineStart:A,lineEnd:A,polygonStart:function(){Zt.lineStart=Jt,Zt.lineEnd=Vt},polygonEnd:function(){Zt.lineStart=Zt.lineEnd=Zt.point=A,Dt.add(f(Ut)),Ut=new t.Adder},result:function(){var n=Dt/2;return Dt=new t.Adder,n}};function Jt(){Zt.point=Kt}function Kt(n,t){Zt.point=Qt,It=Xt=n,Wt=Yt=t}function Qt(n,t){Ut.add(Yt*n-Xt*t),Xt=n,Yt=t}function Vt(){Qt(It,Wt)}var nr=1/0,tr=nr,rr=-nr,er=rr,ir={point:function(n,t){n<nr&&(nr=n);n>rr&&(rr=n);t<tr&&(tr=t);t>er&&(er=t)},lineStart:A,lineEnd:A,polygonStart:A,polygonEnd:A,result:function(){var n=[[nr,tr],[rr,er]];return rr=er=-(tr=nr=1/0),n}};var or,ur,ar,cr,lr=0,fr=0,pr=0,sr=0,hr=0,gr=0,dr=0,vr=0,Er=0,yr={point:Sr,lineStart:mr,lineEnd:xr,polygonStart:function(){yr.lineStart=_r,yr.lineEnd=Nr},polygonEnd:function(){yr.point=Sr,yr.lineStart=mr,yr.lineEnd=xr},result:function(){var n=Er?[dr/Er,vr/Er]:gr?[sr/gr,hr/gr]:pr?[lr/pr,fr/pr]:[NaN,NaN];return lr=fr=pr=sr=hr=gr=dr=vr=Er=0,n}};function Sr(n,t){lr+=n,fr+=t,++pr}function mr(){yr.point=Mr}function Mr(n,t){yr.point=wr,Sr(ar=n,cr=t)}function wr(n,t){var r=n-ar,e=t-cr,i=M(r*r+e*e);sr+=i*(ar+n)/2,hr+=i*(cr+t)/2,gr+=i,Sr(ar=n,cr=t)}function xr(){yr.point=Sr}function _r(){yr.point=Ar}function Nr(){Rr(or,ur)}function Ar(n,t){yr.point=Rr,Sr(or=ar=n,ur=cr=t)}function Rr(n,t){var r=n-ar,e=t-cr,i=M(r*r+e*e);sr+=i*(ar+n)/2,hr+=i*(cr+t)/2,gr+=i,dr+=(i=cr*n-ar*t)*(ar+n),vr+=i*(cr+t),Er+=3*i,Sr(ar=n,cr=t)}function Cr(n){this._context=n}Cr.prototype={_radius:4.5,pointRadius:function(n){return this._radius=n,this},polygonStart:function(){this._line=0},polygonEnd:function(){this._line=NaN},lineStart:function(){this._point=0},lineEnd:function(){0===this._line&&this._context.closePath(),this._point=NaN},point:function(n,t){switch(this._point){case 0:this._context.moveTo(n,t),this._point=1;break;case 1:this._context.lineTo(n,t);break;default:this._context.moveTo(n+this._radius,t),this._context.arc(n,t,this._radius,0,a)}},result:A};var Pr,$r,qr,jr,zr,br=new t.Adder,Lr={point:A,lineStart:function(){Lr.point=Tr},lineEnd:function(){Pr&&Gr($r,qr),Lr.point=A},polygonStart:function(){Pr=!0},polygonEnd:function(){Pr=null},result:function(){var n=+br;return br=new t.Adder,n}};function Tr(n,t){Lr.point=Gr,$r=jr=n,qr=zr=t}function Gr(n,t){jr-=n,zr-=t,br.add(M(jr*jr+zr*zr)),jr=n,zr=t}let Or,kr,Fr,Hr;class Ir{constructor(n){this._append=null==n?Wr:function(n){const t=Math.floor(n);if(!(t>=0))throw new RangeError(`invalid digits: ${n}`);if(t>15)return Wr;if(t!==Or){const n=10**t;Or=t,kr=function(t){let r=1;this._+=t[0];for(const e=t.length;r<e;++r)this._+=Math.round(arguments[r]*n)/n+t[r]}}return kr}(n),this._radius=4.5,this._=""}pointRadius(n){return this._radius=+n,this}polygonStart(){this._line=0}polygonEnd(){this._line=NaN}lineStart(){this._point=0}lineEnd(){0===this._line&&(this._+="Z"),this._point=NaN}point(n,t){switch(this._point){case 0:this._append`M${n},${t}`,this._point=1;break;case 1:this._append`L${n},${t}`;break;default:if(this._append`M${n},${t}`,this._radius!==Fr||this._append!==kr){const n=this._radius,t=this._;this._="",this._append`m0,${n}a${n},${n} 0 1,1 0,${-2*n}a${n},${n} 0 1,1 0,${2*n}z`,Fr=n,kr=this._append,Hr=this._,this._=t}this._+=Hr}}result(){const n=this._;return this._="",n.length?n:null}}function Wr(n){let t=1;this._+=n[0];for(const r=n.length;t<r;++t)this._+=arguments[t]+n[t]}function Xr(n){return function(t){var r=new Yr;for(var e in n)r[e]=n[e];return r.stream=t,r}}function Yr(){}function Br(n,t,r){var e=n.clipExtent&&n.clipExtent();return n.scale(150).translate([0,0]),null!=e&&n.clipExtent(null),j(r,n.stream(ir)),t(ir.result()),null!=e&&n.clipExtent(e),n}function Dr(n,t,r){return Br(n,(function(r){var e=t[1][0]-t[0][0],i=t[1][1]-t[0][1],o=Math.min(e/(r[1][0]-r[0][0]),i/(r[1][1]-r[0][1])),u=+t[0][0]+(e-o*(r[1][0]+r[0][0]))/2,a=+t[0][1]+(i-o*(r[1][1]+r[0][1]))/2;n.scale(150*o).translate([u,a])}),r)}function Ur(n,t,r){return Dr(n,[[0,0],t],r)}function Zr(n,t,r){return Br(n,(function(r){var e=+t,i=e/(r[1][0]-r[0][0]),o=(e-i*(r[1][0]+r[0][0]))/2,u=-i*r[0][1];n.scale(150*i).translate([o,u])}),r)}function Jr(n,t,r){return Br(n,(function(r){var e=+t,i=e/(r[1][1]-r[0][1]),o=-i*r[0][0],u=(e-i*(r[1][1]+r[0][1]))/2;n.scale(150*i).translate([o,u])}),r)}Yr.prototype={constructor:Yr,point:function(n,t){this.stream.point(n,t)},sphere:function(){this.stream.sphere()},lineStart:function(){this.stream.lineStart()},lineEnd:function(){this.stream.lineEnd()},polygonStart:function(){this.stream.polygonStart()},polygonEnd:function(){this.stream.polygonEnd()}};var Kr=16,Qr=h(30*l);function Vr(n,t){return+t?function(n,t){function e(i,o,u,a,c,l,p,h,g,d,v,E,y,S){var m=p-i,w=h-o,x=m*m+w*w;if(x>4*t&&y--){var N=a+d,A=c+v,R=l+E,C=M(N*N+A*A+R*R),P=_(R/=C),$=f(f(R)-1)<r||f(u-g)<r?(u+g)/2:s(A,N),q=n($,P),j=q[0],z=q[1],b=j-i,L=z-o,T=w*b-m*L;(T*T/x>t||f((m*b+w*L)/x-.5)>.3||a*d+c*v+l*E<Qr)&&(e(i,o,u,a,c,l,j,z,$,N/=C,A/=C,R,y,S),S.point(j,z),e(j,z,$,N,A,R,p,h,g,d,v,E,y,S))}}return function(t){var r,i,o,u,a,c,l,f,p,s,h,g,d={point:v,lineStart:E,lineEnd:S,polygonStart:function(){t.polygonStart(),d.lineStart=m},polygonEnd:function(){t.polygonEnd(),d.lineStart=E}};function v(r,e){r=n(r,e),t.point(r[0],r[1])}function E(){f=NaN,d.point=y,t.lineStart()}function y(r,i){var o=en([r,i]),u=n(r,i);e(f,p,l,s,h,g,f=u[0],p=u[1],l=r,s=o[0],h=o[1],g=o[2],Kr,t),t.point(f,p)}function S(){d.point=v,t.lineEnd()}function m(){E(),d.point=M,d.lineEnd=w}function M(n,t){y(r=n,t),i=f,o=p,u=s,a=h,c=g,d.point=y}function w(){e(f,p,l,s,h,g,i,o,r,u,a,c,Kr,t),d.lineEnd=S,S()}return d}}(n,t):function(n){return Xr({point:function(t,r){t=n(t,r),this.stream.point(t[0],t[1])}})}(n)}var ne=Xr({point:function(n,t){this.stream.point(n*l,t*l)}});function te(n,t,r,e,i,o){if(!o)return function(n,t,r,e,i){function o(o,u){return[t+n*(o*=e),r-n*(u*=i)]}return o.invert=function(o,u){return[(o-t)/n*e,(r-u)/n*i]},o}(n,t,r,e,i);var u=h(o),a=S(o),c=u*n,l=a*n,f=u/n,p=a/n,s=(a*r-u*t)/n,g=(a*t+u*r)/n;function d(n,o){return[c*(n*=e)-l*(o*=i)+t,r-l*n-c*o]}return d.invert=function(n,t){return[e*(f*n-p*t+s),i*(g-p*n-f*t)]},d}function re(n){return ee((function(){return n}))()}function ee(n){var t,r,e,i,o,u,a,f,p,s,h=150,g=480,d=250,v=0,E=0,y=0,S=0,m=0,w=0,x=1,_=1,N=null,A=gt,R=null,C=Bt,P=.5;function $(n){return f(n[0]*l,n[1]*l)}function q(n){return(n=f.invert(n[0],n[1]))&&[n[0]*c,n[1]*c]}function j(){var n=te(h,0,0,x,_,w).apply(null,t(v,E)),e=te(h,g-n[0],d-n[1],x,_,w);return r=Kn(y,S,m),a=Zn(t,e),f=Zn(r,a),u=Vr(a,P),z()}function z(){return p=s=null,$}return $.stream=function(n){return p&&s===n?p:p=ne(function(n){return Xr({point:function(t,r){var e=n(t,r);return this.stream.point(e[0],e[1])}})}(r)(A(u(C(s=n)))))},$.preclip=function(n){return arguments.length?(A=n,N=void 0,z()):A},$.postclip=function(n){return arguments.length?(C=n,R=e=i=o=null,z()):C},$.clipAngle=function(n){return arguments.length?(A=+n?dt(N=n*l):(N=null,gt),z()):N*c},$.clipExtent=function(n){return arguments.length?(C=null==n?(R=e=i=o=null,Bt):wt(R=+n[0][0],e=+n[0][1],i=+n[1][0],o=+n[1][1]),z()):null==R?null:[[R,e],[i,o]]},$.scale=function(n){return arguments.length?(h=+n,j()):h},$.translate=function(n){return arguments.length?(g=+n[0],d=+n[1],j()):[g,d]},$.center=function(n){return arguments.length?(v=n[0]%360*l,E=n[1]%360*l,j()):[v*c,E*c]},$.rotate=function(n){return arguments.length?(y=n[0]%360*l,S=n[1]%360*l,m=n.length>2?n[2]%360*l:0,j()):[y*c,S*c,m*c]},$.angle=function(n){return arguments.length?(w=n%360*l,j()):w*c},$.reflectX=function(n){return arguments.length?(x=n?-1:1,j()):x<0},$.reflectY=function(n){return arguments.length?(_=n?-1:1,j()):_<0},$.precision=function(n){return arguments.length?(u=Vr(a,P=n*n),z()):M(P)},$.fitExtent=function(n,t){return Dr($,n,t)},$.fitSize=function(n,t){return Ur($,n,t)},$.fitWidth=function(n,t){return Zr($,n,t)},$.fitHeight=function(n,t){return Jr($,n,t)},function(){return t=n.apply(this,arguments),$.invert=t.invert&&q,j()}}function ie(n){var t=0,r=i/3,e=ee(n),o=e(t,r);return o.parallels=function(n){return arguments.length?e(t=n[0]*l,r=n[1]*l):[t*c,r*c]},o}function oe(n,t){var e=S(n),o=(e+S(t))/2;if(f(o)<r)return function(n){var t=h(n);function r(n,r){return[n*t,S(r)/t]}return r.invert=function(n,r){return[n/t,_(r*t)]},r}(n);var u=1+e*(2*o-e),a=M(u)/o;function c(n,t){var r=M(u-2*o*S(t))/o;return[r*S(n*=o),a-r*h(n)]}return c.invert=function(n,t){var r=a-t,e=s(n,f(r))*m(r);return r*o<0&&(e-=i*m(n)*m(r)),[e/o,_((u-(n*n+r*r)*o*o)/(2*o))]},c}function ue(){return ie(oe).scale(155.424).center([0,33.6442])}function ae(){return ue().parallels([29.5,45.5]).scale(1070).translate([480,250]).rotate([96,0]).center([-.6,38.7])}function ce(n){return function(t,r){var e=h(t),i=h(r),o=n(e*i);return o===1/0?[2,0]:[o*i*S(t),o*S(r)]}}function le(n){return function(t,r){var e=M(t*t+r*r),i=n(e),o=S(i),u=h(i);return[s(t*o,e*u),_(e&&r*o/e)]}}var fe=ce((function(n){return M(2/(1+n))}));fe.invert=le((function(n){return 2*_(n/2)}));var pe=ce((function(n){return(n=x(n))&&n/S(n)}));function se(n,t){return[n,E(w((o+t)/2))]}function he(n){var t,r,e,o=re(n),u=o.center,a=o.scale,c=o.translate,l=o.clipExtent,f=null;function p(){var u=i*a(),c=o(tt(o.rotate()).invert([0,0]));return l(null==f?[[c[0]-u,c[1]-u],[c[0]+u,c[1]+u]]:n===se?[[Math.max(c[0]-u,f),t],[Math.min(c[0]+u,r),e]]:[[f,Math.max(c[1]-u,t)],[r,Math.min(c[1]+u,e)]])}return o.scale=function(n){return arguments.length?(a(n),p()):a()},o.translate=function(n){return arguments.length?(c(n),p()):c()},o.center=function(n){return arguments.length?(u(n),p()):u()},o.clipExtent=function(n){return arguments.length?(null==n?f=t=r=e=null:(f=+n[0][0],t=+n[0][1],r=+n[1][0],e=+n[1][1]),p()):null==f?null:[[f,t],[r,e]]},p()}function ge(n){return w((o+n)/2)}function de(n,t){var e=h(n),u=n===t?S(n):E(e/h(t))/E(ge(t)/ge(n)),a=e*y(ge(n),u)/u;if(!u)return se;function c(n,t){a>0?t<-o+r&&(t=-o+r):t>o-r&&(t=o-r);var e=a/y(ge(t),u);return[e*S(u*n),a-e*h(u*n)]}return c.invert=function(n,t){var r=a-t,e=m(u)*M(n*n+r*r),c=s(n,f(r))*m(r);return r*u<0&&(c-=i*m(n)*m(r)),[c/u,2*p(y(a/e,1/u))-o]},c}function ve(n,t){return[n,t]}function Ee(n,t){var e=h(n),o=n===t?S(n):(e-h(t))/(t-n),u=e/o+n;if(f(o)<r)return ve;function a(n,t){var r=u-t,e=o*n;return[r*S(e),u-r*h(e)]}return a.invert=function(n,t){var r=u-t,e=s(n,f(r))*m(r);return r*o<0&&(e-=i*m(n)*m(r)),[e/o,u-m(o)*M(n*n+r*r)]},a}pe.invert=le((function(n){return n})),se.invert=function(n,t){return[n,2*p(d(t))-o]},ve.invert=ve;var ye=1.340264,Se=-.081106,me=893e-6,Me=.003796,we=M(3)/2;function xe(n,t){var r=_(we*S(t)),e=r*r,i=e*e*e;return[n*h(r)/(we*(ye+3*Se*e+i*(7*me+9*Me*e))),r*(ye+Se*e+i*(me+Me*e))]}function _e(n,t){var r=h(t),e=h(n)*r;return[r*S(n)/e,S(t)/e]}function Ne(n,t){var r=t*t,e=r*r;return[n*(.8707-.131979*r+e*(e*(.003971*r-.001529*e)-.013791)),t*(1.007226+r*(.015085+e*(.028874*r-.044475-.005916*e)))]}function Ae(n,t){return[h(t)*S(n),S(t)]}function Re(n,t){var r=h(t),e=1+h(n)*r;return[r*S(n)/e,S(t)/e]}function Ce(n,t){return[E(w((o+t)/2)),-n]}xe.invert=function(n,t){for(var r,i=t,o=i*i,u=o*o*o,a=0;a<12&&(u=(o=(i-=r=(i*(ye+Se*o+u*(me+Me*o))-t)/(ye+3*Se*o+u*(7*me+9*Me*o)))*i)*o*o,!(f(r)<e));++a);return[we*n*(ye+3*Se*o+u*(7*me+9*Me*o))/h(i),_(S(i)/we)]},_e.invert=le(p),Ne.invert=function(n,t){var e,i=t,o=25;do{var u=i*i,a=u*u;i-=e=(i*(1.007226+u*(.015085+a*(.028874*u-.044475-.005916*a)))-t)/(1.007226+u*(.045255+a*(.259866*u-.311325-.005916*11*a)))}while(f(e)>r&&--o>0);return[n/(.8707+(u=i*i)*(u*(u*u*u*(.003971-.001529*u)-.013791)-.131979)),i]},Ae.invert=le(_),Re.invert=le((function(n){return 2*p(n)})),Ce.invert=function(n,t){return[-t,2*p(d(n))-o]},n.geoAlbers=ae,n.geoAlbersUsa=function(){var n,t,e,i,o,u,a=ae(),c=ue().rotate([154,0]).center([-2,58.5]).parallels([55,65]),l=ue().rotate([157,0]).center([-3,19.9]).parallels([8,18]),f={point:function(n,t){u=[n,t]}};function p(n){var t=n[0],r=n[1];return u=null,e.point(t,r),u||(i.point(t,r),u)||(o.point(t,r),u)}function s(){return n=t=null,p}return p.invert=function(n){var t=a.scale(),r=a.translate(),e=(n[0]-r[0])/t,i=(n[1]-r[1])/t;return(i>=.12&&i<.234&&e>=-.425&&e<-.214?c:i>=.166&&i<.234&&e>=-.214&&e<-.115?l:a).invert(n)},p.stream=function(r){return n&&t===r?n:(e=[a.stream(t=r),c.stream(r),l.stream(r)],i=e.length,n={point:function(n,t){for(var r=-1;++r<i;)e[r].point(n,t)},sphere:function(){for(var n=-1;++n<i;)e[n].sphere()},lineStart:function(){for(var n=-1;++n<i;)e[n].lineStart()},lineEnd:function(){for(var n=-1;++n<i;)e[n].lineEnd()},polygonStart:function(){for(var n=-1;++n<i;)e[n].polygonStart()},polygonEnd:function(){for(var n=-1;++n<i;)e[n].polygonEnd()}});var e,i},p.precision=function(n){return arguments.length?(a.precision(n),c.precision(n),l.precision(n),s()):a.precision()},p.scale=function(n){return arguments.length?(a.scale(n),c.scale(.35*n),l.scale(n),p.translate(a.translate())):a.scale()},p.translate=function(n){if(!arguments.length)return a.translate();var t=a.scale(),u=+n[0],p=+n[1];return e=a.translate(n).clipExtent([[u-.455*t,p-.238*t],[u+.455*t,p+.238*t]]).stream(f),i=c.translate([u-.307*t,p+.201*t]).clipExtent([[u-.425*t+r,p+.12*t+r],[u-.214*t-r,p+.234*t-r]]).stream(f),o=l.translate([u-.205*t,p+.212*t]).clipExtent([[u-.214*t+r,p+.166*t+r],[u-.115*t-r,p+.234*t-r]]).stream(f),s()},p.fitExtent=function(n,t){return Dr(p,n,t)},p.fitSize=function(n,t){return Ur(p,n,t)},p.fitWidth=function(n,t){return Zr(p,n,t)},p.fitHeight=function(n,t){return Jr(p,n,t)},p.scale(1070)},n.geoArea=function(n){return J=new t.Adder,j(n,K),2*J},n.geoAzimuthalEqualArea=function(){return re(fe).scale(124.75).clipAngle(179.999)},n.geoAzimuthalEqualAreaRaw=fe,n.geoAzimuthalEquidistant=function(){return re(pe).scale(79.4188).clipAngle(179.999)},n.geoAzimuthalEquidistantRaw=pe,n.geoBounds=function(n){var t,r,e,i,o,u,a;if(H=F=-(O=k=1/0),D=[],j(n,An),r=D.length){for(D.sort(Ln),t=1,o=[e=D[0]];t<r;++t)Tn(e,(i=D[t])[0])||Tn(e,i[1])?(bn(e[0],i[1])>bn(e[0],e[1])&&(e[1]=i[1]),bn(i[0],e[1])>bn(e[0],e[1])&&(e[0]=i[0])):o.push(e=i);for(u=-1/0,t=0,e=o[r=o.length-1];t<=r;e=i,++t)i=o[t],(a=bn(e[1],i[0]))>u&&(u=a,O=i[0],F=e[1])}return D=U=null,O===1/0||k===1/0?[[NaN,NaN],[NaN,NaN]]:[[O,k],[F,H]]},n.geoCentroid=function(n){fn=pn=sn=hn=gn=dn=vn=En=0,yn=new t.Adder,Sn=new t.Adder,mn=new t.Adder,j(n,Gn);var i=+yn,o=+Sn,u=+mn,a=v(i,o,u);return a<e&&(i=dn,o=vn,u=En,pn<r&&(i=sn,o=hn,u=gn),(a=v(i,o,u))<e)?[NaN,NaN]:[s(o,i)*c,_(u/a)*c]},n.geoCircle=function(){var n,t,r=Un([0,0]),e=Un(90),i=Un(2),o={point:function(r,e){n.push(r=t(r,e)),r[0]*=c,r[1]*=c}};function u(){var u=r.apply(this,arguments),a=e.apply(this,arguments)*l,c=i.apply(this,arguments)*l;return n=[],t=Kn(-u[0]*l,-u[1]*l,0).invert,rt(o,a,c,1),u={type:"Polygon",coordinates:[n]},n=t=null,u}return u.center=function(n){return arguments.length?(r="function"==typeof n?n:Un([+n[0],+n[1]]),u):r},u.radius=function(n){return arguments.length?(e="function"==typeof n?n:Un(+n),u):e},u.precision=function(n){return arguments.length?(i="function"==typeof n?n:Un(+n),u):i},u},n.geoClipAntimeridian=gt,n.geoClipCircle=dt,n.geoClipExtent=function(){var n,t,r,e=0,i=0,o=960,u=500;return r={stream:function(r){return n&&t===r?n:n=wt(e,i,o,u)(t=r)},extent:function(a){return arguments.length?(e=+a[0][0],i=+a[0][1],o=+a[1][0],u=+a[1][1],n=t=null,r):[[e,i],[o,u]]}}},n.geoClipRectangle=wt,n.geoConicConformal=function(){return ie(de).scale(109.5).parallels([30,30])},n.geoConicConformalRaw=de,n.geoConicEqualArea=ue,n.geoConicEqualAreaRaw=oe,n.geoConicEquidistant=function(){return ie(Ee).scale(131.154).center([0,13.9389])},n.geoConicEquidistantRaw=Ee,n.geoContains=function(n,t){return(n&&qt.hasOwnProperty(n.type)?qt[n.type]:zt)(n,t)},n.geoDistance=$t,n.geoEqualEarth=function(){return re(xe).scale(177.158)},n.geoEqualEarthRaw=xe,n.geoEquirectangular=function(){return re(ve).scale(152.63)},n.geoEquirectangularRaw=ve,n.geoGnomonic=function(){return re(_e).scale(144.049).clipAngle(60)},n.geoGnomonicRaw=_e,n.geoGraticule=Ht,n.geoGraticule10=function(){return Ht()()},n.geoIdentity=function(){var n,t,r,e,i,o,u,a=1,f=0,p=0,s=1,g=1,d=0,v=null,E=1,y=1,m=Xr({point:function(n,t){var r=x([n,t]);this.stream.point(r[0],r[1])}}),M=Bt;function w(){return E=a*s,y=a*g,o=u=null,x}function x(r){var e=r[0]*E,i=r[1]*y;if(d){var o=i*n-e*t;e=e*n+i*t,i=o}return[e+f,i+p]}return x.invert=function(r){var e=r[0]-f,i=r[1]-p;if(d){var o=i*n+e*t;e=e*n-i*t,i=o}return[e/E,i/y]},x.stream=function(n){return o&&u===n?o:o=m(M(u=n))},x.postclip=function(n){return arguments.length?(M=n,v=r=e=i=null,w()):M},x.clipExtent=function(n){return arguments.length?(M=null==n?(v=r=e=i=null,Bt):wt(v=+n[0][0],r=+n[0][1],e=+n[1][0],i=+n[1][1]),w()):null==v?null:[[v,r],[e,i]]},x.scale=function(n){return arguments.length?(a=+n,w()):a},x.translate=function(n){return arguments.length?(f=+n[0],p=+n[1],w()):[f,p]},x.angle=function(r){return arguments.length?(t=S(d=r%360*l),n=h(d),w()):d*c},x.reflectX=function(n){return arguments.length?(s=n?-1:1,w()):s<0},x.reflectY=function(n){return arguments.length?(g=n?-1:1,w()):g<0},x.fitExtent=function(n,t){return Dr(x,n,t)},x.fitSize=function(n,t){return Ur(x,n,t)},x.fitWidth=function(n,t){return Zr(x,n,t)},x.fitHeight=function(n,t){return Jr(x,n,t)},x},n.geoInterpolate=function(n,t){var r=n[0]*l,e=n[1]*l,i=t[0]*l,o=t[1]*l,u=h(e),a=S(e),f=h(o),p=S(o),g=u*h(r),d=u*S(r),v=f*h(i),E=f*S(i),y=2*_(M(N(o-e)+u*f*N(i-r))),m=S(y),w=y?function(n){var t=S(n*=y)/m,r=S(y-n)/m,e=r*g+t*v,i=r*d+t*E,o=r*a+t*p;return[s(i,e)*c,s(o,M(e*e+i*i))*c]}:function(){return[r*c,e*c]};return w.distance=y,w},n.geoLength=Rt,n.geoMercator=function(){return he(se).scale(961/a)},n.geoMercatorRaw=se,n.geoNaturalEarth1=function(){return re(Ne).scale(175.295)},n.geoNaturalEarth1Raw=Ne,n.geoOrthographic=function(){return re(Ae).scale(249.5).clipAngle(90+r)},n.geoOrthographicRaw=Ae,n.geoPath=function(n,t){let r,e,i=3,o=4.5;function u(n){return n&&("function"==typeof o&&e.pointRadius(+o.apply(this,arguments)),j(n,r(e))),e.result()}return u.area=function(n){return j(n,r(Zt)),Zt.result()},u.measure=function(n){return j(n,r(Lr)),Lr.result()},u.bounds=function(n){return j(n,r(ir)),ir.result()},u.centroid=function(n){return j(n,r(yr)),yr.result()},u.projection=function(t){return arguments.length?(r=null==t?(n=null,Bt):(n=t).stream,u):n},u.context=function(n){return arguments.length?(e=null==n?(t=null,new Ir(i)):new Cr(t=n),"function"!=typeof o&&e.pointRadius(o),u):t},u.pointRadius=function(n){return arguments.length?(o="function"==typeof n?n:(e.pointRadius(+n),+n),u):o},u.digits=function(n){if(!arguments.length)return i;if(null==n)i=null;else{const t=Math.floor(n);if(!(t>=0))throw new RangeError(`invalid digits: ${n}`);i=t}return null===t&&(e=new Ir(i)),u},u.projection(n).digits(i).context(t)},n.geoProjection=re,n.geoProjectionMutator=ee,n.geoRotation=tt,n.geoStereographic=function(){return re(Re).scale(250).clipAngle(142)},n.geoStereographicRaw=Re,n.geoStream=j,n.geoTransform=function(n){return{stream:Xr(n)}},n.geoTransverseMercator=function(){var n=he(Ce),t=n.center,r=n.rotate;return n.center=function(n){return arguments.length?t([-n[1],n[0]]):[(n=t())[1],-n[0]]},n.rotate=function(n){return arguments.length?r([n[0],n[1],n.length>2?n[2]+90:90]):[(n=r())[0],n[1],n[2]-90]},r([0,0,90]).scale(159.155)},n.geoTransverseMercatorRaw=Ce}));
+
+// South Korea first-level divisions (17 시·도) for the TRAVEL P.E. Korea map (travel/korea/index.html).
+// Source: Natural Earth 1:10m Cultural Vectors, Admin 1 – States, Provinces (ne_10m_admin_1_states_provinces, adm0_a3 = KOR),
+//   https://www.naturalearthdata.com — public domain ("Made with Natural Earth"). Simplified (RDP 0.004°, 3-decimal
+//   coordinates, islets < 0.6 km² dropped); exterior rings clockwise for d3-geo. Names: name_ko from Natural Earth,
+//   updated for 강원특별자치도 (2023) and 전북특별자치도 (2024). id = ISO 3166-2.
+window.KOREA_ADMIN1 = {"type":"FeatureCollection","features":[{"type":"Feature","id":"KR-11","properties":{"name_ko":"서울특별시","name_en":"Seoul"},"geometry":{"type":"MultiPolygon","coordinates":[[[[127.054,37.683],[127.09,37.681],[127.107,37.657],[127.124,37.603],[127.125,37.579],[127.116,37.551],[127.187,37.558],[127.195,37.543],[127.192,37.528],[127.163,37.515],[127.163,37.497],[127.171,37.489],[127.145,37.458],[127.061,37.429],[127.049,37.449],[126.982,37.431],[126.921,37.429],[126.891,37.46],[126.843,37.478],[126.837,37.506],[126.794,37.552],[126.809,37.577],[126.837,37.576],[126.869,37.56],[126.893,37.567],[126.914,37.577],[126.921,37.61],[126.966,37.613],[127.023,37.677],[127.054,37.683]]]]}},{"type":"Feature","id":"KR-26","properties":{"name_ko":"부산광역시","name_en":"Busan"},"geometry":{"type":"MultiPolygon","coordinates":[[[[129.199,35.164],[129.194,35.156],[129.12,35.15],[129.119,35.136],[129.129,35.114],[129.123,35.101],[129.101,35.092],[129.064,35.121],[129.038,35.098],[129.022,35.06],[129.014,35.055],[128.997,35.076],[129,35.046],[128.985,35.054],[128.965,35.044],[128.958,35.05],[128.95,35.073],[128.963,35.133],[129.001,35.179],[129.011,35.238],[129.044,35.264],[129.068,35.272],[129.093,35.271],[129.113,35.261],[129.118,35.239],[129.136,35.218],[129.199,35.164]]]]}},{"type":"Feature","id":"KR-27","properties":{"name_ko":"대구광역시","name_en":"Daegu"},"geometry":{"type":"MultiPolygon","coordinates":[[[[128.693,36.009],[128.733,35.986],[128.746,35.968],[128.741,35.928],[128.76,35.91],[128.762,35.895],[128.757,35.862],[128.741,35.849],[128.724,35.85],[128.711,35.799],[128.689,35.788],[128.599,35.803],[128.562,35.768],[128.523,35.793],[128.497,35.823],[128.481,35.828],[128.475,35.846],[128.489,35.862],[128.52,35.864],[128.524,35.874],[128.526,35.884],[128.508,35.887],[128.536,35.922],[128.53,35.968],[128.577,36],[128.693,36.009]]]]}},{"type":"Feature","id":"KR-28","properties":{"name_ko":"인천광역시","name_en":"Incheon"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.72,37.377],[126.717,37.384],[126.665,37.389],[126.64,37.364],[126.615,37.38],[126.639,37.414],[126.63,37.425],[126.596,37.44],[126.595,37.472],[126.605,37.486],[126.642,37.496],[126.644,37.504],[126.631,37.507],[126.627,37.499],[126.606,37.497],[126.599,37.525],[126.604,37.549],[126.701,37.552],[126.76,37.507],[126.759,37.483],[126.77,37.464],[126.796,37.443],[126.772,37.396],[126.752,37.384],[126.72,37.377]]],[[[126.563,37.514],[126.583,37.49],[126.566,37.48],[126.507,37.466],[126.443,37.421],[126.42,37.422],[126.416,37.435],[126.408,37.439],[126.401,37.434],[126.399,37.445],[126.383,37.437],[126.365,37.442],[126.371,37.447],[126.356,37.466],[126.359,37.474],[126.374,37.472],[126.419,37.497],[126.473,37.499],[126.494,37.508],[126.501,37.53],[126.515,37.534],[126.526,37.525],[126.563,37.514]]]]}},{"type":"Feature","id":"KR-29","properties":{"name_ko":"광주광역시","name_en":"Gwangju"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.934,35.255],[126.986,35.239],[127.006,35.193],[126.966,35.15],[126.905,35.158],[126.85,35.185],[126.823,35.234],[126.844,35.251],[126.88,35.243],[126.934,35.255]]]]}},{"type":"Feature","id":"KR-30","properties":{"name_ko":"대전광역시","name_en":"Daejeon"},"geometry":{"type":"MultiPolygon","coordinates":[[[[127.317,36.233],[127.296,36.288],[127.291,36.36],[127.219,36.456],[127.33,36.481],[127.353,36.479],[127.354,36.464],[127.37,36.454],[127.375,36.443],[127.372,36.426],[127.402,36.419],[127.434,36.425],[127.446,36.438],[127.46,36.435],[127.458,36.424],[127.47,36.419],[127.482,36.374],[127.45,36.291],[127.366,36.244],[127.317,36.233]]]]}},{"type":"Feature","id":"KR-31","properties":{"name_ko":"울산광역시","name_en":"Ulsan"},"geometry":{"type":"MultiPolygon","coordinates":[[[[129.459,35.611],[129.467,35.6],[129.455,35.513],[129.428,35.479],[129.413,35.472],[129.4,35.513],[129.387,35.53],[129.374,35.533],[129.365,35.513],[129.387,35.502],[129.392,35.476],[129.387,35.462],[129.358,35.452],[129.365,35.407],[129.347,35.382],[129.362,35.367],[129.36,35.354],[129.321,35.339],[129.293,35.316],[129.269,35.316],[129.236,35.327],[129.215,35.344],[129.208,35.372],[129.133,35.41],[129.064,35.466],[129.003,35.474],[128.988,35.499],[129.013,35.54],[129.008,35.58],[129.058,35.608],[129.074,35.608],[129.08,35.618],[129.065,35.645],[129.099,35.666],[129.141,35.678],[129.176,35.682],[129.245,35.664],[129.254,35.652],[129.257,35.623],[129.286,35.613],[129.379,35.626],[129.459,35.611]]]]}},{"type":"Feature","id":"KR-41","properties":{"name_ko":"경기도","name_en":"Gyeonggi"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.667,37.828],[126.661,37.914],[126.666,37.938],[126.722,37.954],[126.762,37.979],[126.847,38.082],[126.92,38.135],[126.954,38.201],[126.966,38.213],[127.036,38.18],[127.082,38.12],[127.095,38.121],[127.14,38.087],[127.177,38.074],[127.19,38.09],[127.19,38.123],[127.2,38.139],[127.207,38.136],[127.213,38.116],[127.233,38.105],[127.256,38.109],[127.291,38.138],[127.307,38.138],[127.314,38.134],[127.296,38.102],[127.297,38.084],[127.328,38.065],[127.366,38.058],[127.408,38.069],[127.425,38.06],[127.445,38.066],[127.461,38.037],[127.466,37.99],[127.479,37.964],[127.504,37.949],[127.55,37.949],[127.564,37.92],[127.602,37.91],[127.626,37.881],[127.621,37.841],[127.609,37.827],[127.589,37.821],[127.538,37.792],[127.54,37.76],[127.534,37.746],[127.547,37.71],[127.518,37.683],[127.53,37.671],[127.556,37.678],[127.552,37.638],[127.54,37.605],[127.562,37.59],[127.589,37.596],[127.616,37.593],[127.723,37.547],[127.805,37.534],[127.831,37.508],[127.821,37.491],[127.801,37.484],[127.769,37.448],[127.775,37.426],[127.767,37.403],[127.661,37.211],[127.6,37.121],[127.576,37.102],[127.518,37.014],[127.493,37],[127.467,37.01],[127.432,36.967],[127.406,36.958],[127.39,36.944],[127.381,36.915],[127.26,36.879],[127.213,36.884],[127.174,36.91],[127.131,36.926],[127.048,36.897],[126.962,36.905],[127,36.928],[127.007,36.953],[126.994,36.967],[127.039,36.982],[127.042,36.994],[126.982,36.98],[126.973,36.97],[126.976,36.939],[126.969,36.932],[126.946,36.926],[126.913,36.93],[126.873,36.948],[126.838,36.976],[126.824,37.003],[126.884,37.008],[126.884,37.014],[126.871,37.021],[126.893,37.022],[126.911,37.014],[126.907,37.033],[126.883,37.07],[126.89,37.096],[126.879,37.1],[126.87,37.091],[126.859,37.041],[126.849,37.037],[126.84,37.045],[126.801,37.038],[126.755,37.049],[126.753,37.101],[126.764,37.118],[126.778,37.133],[126.794,37.139],[126.864,37.15],[126.871,37.175],[126.865,37.179],[126.83,37.159],[126.807,37.165],[126.802,37.185],[126.759,37.165],[126.724,37.134],[126.703,37.125],[126.686,37.13],[126.686,37.139],[126.707,37.165],[126.668,37.162],[126.665,37.175],[126.671,37.186],[126.707,37.2],[126.719,37.213],[126.68,37.218],[126.658,37.254],[126.672,37.262],[126.679,37.257],[126.71,37.262],[126.752,37.248],[126.768,37.254],[126.768,37.232],[126.782,37.22],[126.792,37.223],[126.802,37.254],[126.819,37.274],[126.849,37.265],[126.871,37.268],[126.852,37.286],[126.829,37.288],[126.823,37.296],[126.784,37.295],[126.733,37.306],[126.69,37.332],[126.687,37.344],[126.72,37.377],[126.752,37.384],[126.772,37.396],[126.796,37.443],[126.77,37.464],[126.759,37.483],[126.76,37.507],[126.701,37.552],[126.604,37.549],[126.561,37.607],[126.531,37.755],[126.535,37.768],[126.548,37.77],[126.603,37.755],[126.649,37.765],[126.662,37.758],[126.669,37.728],[126.661,37.672],[126.692,37.652],[126.731,37.639],[126.755,37.638],[126.679,37.686],[126.701,37.743],[126.687,37.774],[126.685,37.794],[126.7,37.83],[126.692,37.837],[126.667,37.828]],[[127.116,37.551],[127.125,37.579],[127.124,37.603],[127.107,37.657],[127.09,37.681],[127.054,37.683],[127.023,37.677],[126.966,37.613],[126.921,37.61],[126.914,37.577],[126.869,37.56],[126.837,37.576],[126.809,37.577],[126.794,37.552],[126.837,37.506],[126.843,37.478],[126.891,37.46],[126.921,37.429],[126.964,37.428],[127.049,37.449],[127.061,37.429],[127.145,37.458],[127.171,37.489],[127.163,37.497],[127.163,37.515],[127.192,37.528],[127.195,37.543],[127.187,37.558],[127.116,37.551]]],[[[126.295,37.802],[126.333,37.8],[126.343,37.792],[126.336,37.774],[126.318,37.762],[126.255,37.768],[126.224,37.76],[126.22,37.771],[126.234,37.802],[126.246,37.812],[126.261,37.815],[126.295,37.802]]],[[[126.357,37.695],[126.379,37.679],[126.381,37.669],[126.37,37.658],[126.35,37.657],[126.282,37.699],[126.291,37.706],[126.304,37.737],[126.32,37.747],[126.326,37.742],[126.332,37.716],[126.357,37.695]]],[[[126.508,37.597],[126.494,37.598],[126.476,37.611],[126.463,37.604],[126.41,37.602],[126.391,37.609],[126.37,37.631],[126.401,37.637],[126.417,37.652],[126.367,37.727],[126.374,37.796],[126.407,37.821],[126.425,37.824],[126.471,37.79],[126.516,37.767],[126.521,37.751],[126.514,37.724],[126.528,37.696],[126.528,37.652],[126.542,37.631],[126.529,37.625],[126.508,37.597]]],[[[124.733,37.98],[124.744,37.97],[124.742,37.955],[124.728,37.947],[124.709,37.956],[124.678,37.953],[124.678,37.942],[124.705,37.933],[124.685,37.92],[124.644,37.925],[124.614,37.945],[124.624,37.98],[124.649,37.973],[124.705,37.989],[124.733,37.98]]],[[[126.1,37.228],[126.093,37.225],[126.089,37.23],[126.105,37.268],[126.159,37.232],[126.142,37.215],[126.122,37.211],[126.1,37.228]]],[[[126.484,37.279],[126.494,37.274],[126.498,37.261],[126.483,37.254],[126.469,37.233],[126.436,37.238],[126.435,37.264],[126.444,37.273],[126.461,37.281],[126.484,37.279]]],[[[126.614,37.255],[126.619,37.242],[126.614,37.233],[126.563,37.2],[126.539,37.198],[126.55,37.215],[126.547,37.227],[126.56,37.239],[126.555,37.266],[126.543,37.285],[126.559,37.279],[126.577,37.288],[126.578,37.271],[126.614,37.255]]],[[[125.688,37.679],[125.706,37.672],[125.703,37.661],[125.688,37.652],[125.679,37.67],[125.68,37.678],[125.688,37.679]]],[[[124.716,37.847],[124.726,37.837],[124.714,37.81],[124.685,37.8],[124.674,37.817],[124.677,37.825],[124.709,37.848],[124.716,37.847]]]]}},{"type":"Feature","id":"KR-42","properties":{"name_ko":"강원특별자치도","name_en":"Gangwon"},"geometry":{"type":"MultiPolygon","coordinates":[[[[127.972,38.3],[128.04,38.304],[128.108,38.324],[128.172,38.356],[128.226,38.4],[128.268,38.454],[128.281,38.484],[128.285,38.52],[128.275,38.571],[128.281,38.584],[128.365,38.624],[128.441,38.506],[128.474,38.426],[128.563,38.289],[128.643,38.129],[128.679,38.094],[128.692,38.065],[128.924,37.802],[129.064,37.679],[129.073,37.613],[129.109,37.597],[129.148,37.505],[129.161,37.488],[129.19,37.469],[129.235,37.398],[129.263,37.371],[129.283,37.324],[129.331,37.282],[129.346,37.248],[129.36,37.172],[129.379,37.13],[129.43,37.073],[129.434,37.061],[129.413,37.018],[129.429,36.897],[129.438,36.856],[129.471,36.772],[129.474,36.731],[129.463,36.692],[129.423,36.617],[129.379,36.623],[129.347,36.612],[129.278,36.632],[129.289,36.656],[129.274,36.731],[129.298,36.783],[129.282,36.797],[129.286,36.82],[129.213,36.824],[129.168,36.842],[129.152,36.881],[129.119,36.894],[129.098,36.919],[129.094,36.951],[129.101,36.976],[129.137,36.992],[129.166,36.983],[129.189,36.997],[129.18,37.02],[129.149,37.035],[129.114,37.041],[129.061,37.025],[129.024,37.038],[128.985,37.043],[128.961,37.04],[128.94,37.053],[128.912,37.036],[128.882,37.026],[128.882,37.061],[128.845,37.071],[128.831,37.091],[128.804,37.093],[128.777,37.083],[128.758,37.065],[128.765,37.04],[128.756,36.996],[128.73,36.998],[128.676,37.011],[128.61,37.04],[128.558,37.046],[128.508,37.074],[128.421,37.064],[128.394,37.093],[128.395,37.108],[128.385,37.116],[128.289,37.101],[128.264,37.117],[128.282,37.138],[128.31,37.154],[128.322,37.175],[128.247,37.187],[128.191,37.203],[128.148,37.18],[128.124,37.184],[128.071,37.157],[128.038,37.151],[128.026,37.165],[128.026,37.186],[127.988,37.218],[127.937,37.205],[127.918,37.186],[127.923,37.137],[127.888,37.114],[127.871,37.122],[127.841,37.124],[127.81,37.118],[127.819,37.166],[127.713,37.154],[127.607,37.131],[127.661,37.211],[127.767,37.403],[127.775,37.426],[127.769,37.448],[127.801,37.484],[127.821,37.491],[127.831,37.508],[127.805,37.534],[127.723,37.547],[127.616,37.593],[127.589,37.596],[127.562,37.59],[127.54,37.605],[127.552,37.638],[127.556,37.678],[127.53,37.671],[127.518,37.683],[127.547,37.71],[127.534,37.746],[127.54,37.76],[127.538,37.792],[127.589,37.821],[127.609,37.827],[127.621,37.841],[127.626,37.881],[127.602,37.91],[127.564,37.92],[127.55,37.949],[127.504,37.949],[127.479,37.964],[127.466,37.99],[127.461,38.037],[127.445,38.066],[127.425,38.06],[127.408,38.069],[127.366,38.058],[127.328,38.065],[127.297,38.084],[127.296,38.102],[127.314,38.134],[127.307,38.138],[127.291,38.138],[127.256,38.109],[127.233,38.105],[127.213,38.116],[127.207,38.136],[127.2,38.139],[127.19,38.123],[127.19,38.09],[127.177,38.074],[127.14,38.087],[127.095,38.121],[127.082,38.12],[127.036,38.18],[126.966,38.213],[127.027,38.254],[127.09,38.286],[127.157,38.307],[127.377,38.319],[127.472,38.296],[127.561,38.312],[127.754,38.325],[127.787,38.297],[127.801,38.294],[127.867,38.305],[127.972,38.3]]]]}},{"type":"Feature","id":"KR-43","properties":{"name_ko":"충청북도","name_en":"North Chungcheong"},"geometry":{"type":"MultiPolygon","coordinates":[[[[127.493,37],[127.518,37.014],[127.576,37.102],[127.592,37.111],[127.607,37.131],[127.713,37.154],[127.819,37.166],[127.81,37.118],[127.841,37.124],[127.871,37.122],[127.888,37.114],[127.923,37.137],[127.918,37.186],[127.937,37.205],[127.988,37.218],[128.026,37.186],[128.026,37.165],[128.038,37.151],[128.071,37.157],[128.124,37.184],[128.148,37.18],[128.191,37.203],[128.247,37.187],[128.322,37.175],[128.31,37.154],[128.282,37.138],[128.264,37.117],[128.275,37.107],[128.298,37.1],[128.338,37.112],[128.385,37.116],[128.395,37.108],[128.394,37.093],[128.421,37.064],[128.508,37.074],[128.558,37.046],[128.61,37.04],[128.65,37.022],[128.625,37.005],[128.613,37.009],[128.603,37.004],[128.538,36.954],[128.517,36.949],[128.496,36.928],[128.465,36.91],[128.42,36.848],[128.44,36.828],[128.425,36.789],[128.342,36.761],[128.306,36.77],[128.291,36.794],[128.238,36.832],[128.214,36.808],[128.202,36.776],[128.174,36.778],[128.127,36.795],[128.093,36.769],[128.073,36.767],[128.057,36.776],[128.026,36.717],[128.06,36.675],[127.989,36.684],[127.95,36.697],[127.929,36.671],[127.863,36.641],[127.855,36.609],[127.818,36.573],[127.789,36.565],[127.8,36.542],[127.839,36.537],[127.888,36.479],[127.87,36.465],[127.86,36.442],[127.85,36.364],[127.867,36.331],[127.853,36.308],[127.831,36.292],[127.837,36.245],[127.877,36.252],[127.901,36.246],[127.949,36.219],[128,36.229],[128.023,36.216],[128.034,36.164],[127.989,36.168],[127.965,36.152],[127.968,36.095],[127.951,36.074],[127.927,36.024],[127.878,36.007],[127.852,35.987],[127.823,36.005],[127.754,35.975],[127.684,36],[127.652,36.023],[127.637,36.014],[127.619,36.03],[127.576,36.087],[127.567,36.122],[127.569,36.156],[127.558,36.186],[127.498,36.209],[127.466,36.204],[127.465,36.26],[127.477,36.298],[127.519,36.363],[127.535,36.373],[127.539,36.39],[127.512,36.399],[127.482,36.374],[127.47,36.419],[127.458,36.424],[127.46,36.435],[127.446,36.438],[127.434,36.425],[127.402,36.419],[127.372,36.426],[127.375,36.443],[127.35,36.471],[127.359,36.499],[127.354,36.516],[127.361,36.544],[127.285,36.548],[127.212,36.536],[127.216,36.566],[127.229,36.595],[127.227,36.612],[127.295,36.708],[127.304,36.715],[127.322,36.716],[127.339,36.765],[127.337,36.776],[127.322,36.792],[127.323,36.813],[127.31,36.82],[127.293,36.848],[127.268,36.864],[127.26,36.879],[127.381,36.915],[127.39,36.944],[127.406,36.958],[127.432,36.967],[127.467,37.01],[127.493,37]]]]}},{"type":"Feature","id":"KR-44","properties":{"name_ko":"충청남도","name_en":"South Chungcheong"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.405,36.459],[126.432,36.408],[126.364,36.411],[126.361,36.426],[126.378,36.446],[126.354,36.434],[126.343,36.438],[126.346,36.453],[126.364,36.473],[126.357,36.48],[126.343,36.467],[126.339,36.476],[126.328,36.471],[126.334,36.495],[126.33,36.532],[126.315,36.582],[126.341,36.604],[126.36,36.609],[126.374,36.592],[126.364,36.567],[126.381,36.536],[126.379,36.518],[126.405,36.493],[126.384,36.493],[126.384,36.487],[126.405,36.48],[126.405,36.459]]],[[[126.812,36.047],[126.792,36.042],[126.754,36.018],[126.692,36],[126.677,36.006],[126.665,36.035],[126.631,36.076],[126.645,36.085],[126.612,36.099],[126.589,36.131],[126.572,36.137],[126.552,36.131],[126.552,36.142],[126.529,36.154],[126.51,36.151],[126.5,36.126],[126.493,36.131],[126.497,36.16],[126.531,36.174],[126.561,36.182],[126.603,36.172],[126.58,36.199],[126.569,36.206],[126.549,36.206],[126.535,36.22],[126.568,36.287],[126.583,36.295],[126.572,36.306],[126.514,36.323],[126.529,36.334],[126.573,36.343],[126.583,36.353],[126.576,36.366],[126.521,36.374],[126.501,36.391],[126.501,36.398],[126.514,36.398],[126.499,36.42],[126.538,36.433],[126.557,36.456],[126.617,36.473],[126.559,36.473],[126.545,36.467],[126.523,36.441],[126.508,36.439],[126.498,36.448],[126.483,36.497],[126.514,36.529],[126.511,36.534],[126.492,36.529],[126.47,36.54],[126.466,36.549],[126.469,36.567],[126.458,36.596],[126.512,36.603],[126.52,36.626],[126.484,36.65],[126.508,36.67],[126.499,36.684],[126.475,36.688],[126.47,36.705],[126.477,36.717],[126.501,36.72],[126.48,36.747],[126.438,36.716],[126.446,36.701],[126.447,36.684],[126.44,36.664],[126.444,36.638],[126.424,36.607],[126.406,36.618],[126.386,36.619],[126.367,36.629],[126.378,36.703],[126.366,36.707],[126.37,36.732],[126.359,36.743],[126.343,36.74],[126.324,36.7],[126.302,36.699],[126.329,36.661],[126.336,36.644],[126.325,36.637],[126.326,36.628],[126.343,36.61],[126.315,36.602],[126.295,36.583],[126.289,36.61],[126.302,36.634],[126.273,36.673],[126.282,36.693],[126.274,36.72],[126.256,36.712],[126.229,36.685],[126.178,36.673],[126.166,36.679],[126.157,36.702],[126.203,36.706],[126.214,36.712],[126.213,36.727],[126.203,36.742],[126.158,36.761],[126.145,36.712],[126.133,36.704],[126.129,36.712],[126.128,36.761],[126.157,36.794],[126.166,36.816],[126.185,36.781],[126.213,36.781],[126.192,36.809],[126.221,36.802],[126.232,36.804],[126.24,36.816],[126.199,36.823],[126.197,36.836],[126.213,36.857],[126.191,36.872],[126.192,36.886],[126.234,36.904],[126.23,36.873],[126.275,36.875],[126.282,36.884],[126.286,36.961],[126.309,36.967],[126.307,36.931],[126.323,36.883],[126.302,36.857],[126.309,36.829],[126.282,36.812],[126.286,36.795],[126.291,36.789],[126.315,36.804],[126.328,36.805],[126.357,36.789],[126.329,36.847],[126.339,36.857],[126.365,36.835],[126.374,36.85],[126.405,36.857],[126.405,36.863],[126.377,36.871],[126.377,36.877],[126.401,36.881],[126.416,36.9],[126.419,36.922],[126.411,36.939],[126.376,36.942],[126.354,36.955],[126.351,36.965],[126.355,36.968],[126.37,36.959],[126.376,36.975],[126.369,36.984],[126.336,36.987],[126.353,37],[126.364,37.001],[126.391,36.99],[126.391,37.008],[126.445,37.003],[126.453,36.99],[126.432,36.962],[126.439,36.946],[126.469,36.958],[126.479,36.936],[126.48,36.929],[126.466,36.912],[126.466,36.867],[126.469,36.854],[126.484,36.841],[126.519,36.948],[126.549,36.926],[126.568,36.899],[126.583,36.898],[126.559,36.942],[126.493,36.997],[126.497,37.008],[126.505,37.007],[126.55,36.973],[126.572,36.977],[126.573,36.984],[126.533,37.001],[126.512,37.016],[126.501,37.055],[126.535,37.049],[126.626,36.996],[126.636,36.982],[126.622,36.96],[126.634,36.937],[126.631,36.912],[126.646,36.925],[126.645,36.958],[126.665,36.989],[126.697,36.995],[126.758,36.982],[126.796,36.956],[126.798,36.934],[126.782,36.891],[126.813,36.917],[126.823,36.918],[126.83,36.91],[126.837,36.867],[126.83,36.839],[126.849,36.788],[126.846,36.779],[126.83,36.775],[126.837,36.761],[126.851,36.754],[126.872,36.804],[126.863,36.829],[126.905,36.822],[126.87,36.853],[126.86,36.87],[126.942,36.893],[126.962,36.905],[127.048,36.897],[127.131,36.926],[127.174,36.91],[127.213,36.884],[127.26,36.879],[127.268,36.864],[127.293,36.848],[127.31,36.82],[127.323,36.813],[127.322,36.792],[127.337,36.776],[127.339,36.765],[127.328,36.723],[127.322,36.716],[127.304,36.715],[127.295,36.708],[127.247,36.646],[127.104,36.692],[127.081,36.64],[127.084,36.488],[127.069,36.477],[127.06,36.456],[127.151,36.441],[127.219,36.456],[127.291,36.36],[127.296,36.288],[127.317,36.233],[127.366,36.244],[127.45,36.291],[127.482,36.374],[127.512,36.399],[127.539,36.39],[127.535,36.373],[127.519,36.363],[127.477,36.298],[127.463,36.232],[127.466,36.204],[127.498,36.209],[127.558,36.186],[127.569,36.156],[127.567,36.122],[127.576,36.087],[127.619,36.03],[127.571,35.993],[127.49,35.981],[127.432,35.987],[127.428,35.995],[127.435,36.007],[127.429,36.017],[127.383,36.033],[127.338,36.098],[127.306,36.121],[127.276,36.09],[127.114,36.056],[127.093,36.083],[127.102,36.127],[127.065,36.133],[126.961,36.106],[126.857,36.092],[126.812,36.047]]]]}},{"type":"Feature","id":"KR-45","properties":{"name_ko":"전북특별자치도","name_en":"North Jeolla"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.437,35.371],[126.418,35.394],[126.426,35.418],[126.47,35.499],[126.493,35.525],[126.594,35.542],[126.623,35.569],[126.643,35.573],[126.679,35.538],[126.692,35.534],[126.67,35.589],[126.655,35.596],[126.513,35.577],[126.464,35.602],[126.468,35.64],[126.491,35.649],[126.53,35.683],[126.597,35.714],[126.625,35.746],[126.629,35.775],[126.662,35.793],[126.733,35.792],[126.771,35.775],[126.782,35.76],[126.791,35.791],[126.701,35.84],[126.703,35.848],[126.729,35.865],[126.797,35.863],[126.806,35.867],[126.819,35.888],[126.837,35.893],[126.81,35.912],[126.733,35.886],[126.612,35.89],[126.609,35.931],[126.57,35.946],[126.526,35.94],[126.521,35.971],[126.711,35.986],[126.727,35.994],[126.744,35.99],[126.802,36.021],[126.869,36.048],[126.871,36.062],[126.812,36.047],[126.857,36.092],[126.961,36.106],[127.065,36.133],[127.102,36.127],[127.093,36.083],[127.114,36.056],[127.276,36.09],[127.306,36.121],[127.338,36.098],[127.383,36.033],[127.429,36.017],[127.435,36.007],[127.428,35.995],[127.432,35.987],[127.49,35.981],[127.571,35.993],[127.619,36.03],[127.637,36.014],[127.652,36.023],[127.684,36],[127.754,35.975],[127.823,36.005],[127.852,35.987],[127.878,36.007],[127.919,35.951],[127.914,35.887],[127.877,35.855],[127.868,35.834],[127.818,35.813],[127.77,35.803],[127.751,35.77],[127.707,35.735],[127.695,35.709],[127.692,35.678],[127.664,35.632],[127.644,35.571],[127.63,35.547],[127.629,35.522],[127.655,35.513],[127.671,35.466],[127.67,35.441],[127.68,35.422],[127.694,35.414],[127.688,35.386],[127.647,35.346],[127.638,35.294],[127.617,35.277],[127.56,35.314],[127.496,35.333],[127.46,35.317],[127.431,35.291],[127.293,35.284],[127.261,35.301],[127.193,35.294],[127.164,35.28],[127.127,35.284],[127.103,35.305],[127.104,35.338],[127.084,35.357],[127.078,35.376],[127.086,35.405],[127.066,35.43],[127.037,35.428],[127.02,35.41],[127.011,35.383],[126.98,35.383],[126.933,35.434],[126.885,35.461],[126.867,35.462],[126.85,35.446],[126.816,35.449],[126.791,35.43],[126.792,35.403],[126.77,35.384],[126.773,35.363],[126.751,35.34],[126.69,35.314],[126.595,35.294],[126.57,35.301],[126.584,35.392],[126.555,35.398],[126.437,35.371]]],[[[126.258,35.571],[126.25,35.581],[126.263,35.592],[126.259,35.598],[126.278,35.607],[126.276,35.613],[126.307,35.617],[126.306,35.603],[126.258,35.571]]]]}},{"type":"Feature","id":"KR-46","properties":{"name_ko":"전라남도","name_en":"South Jeolla"},"geometry":{"type":"MultiPolygon","coordinates":[[[[127.805,34.957],[127.744,34.96],[127.719,34.99],[127.72,34.965],[127.709,34.94],[127.662,34.907],[127.641,34.899],[127.626,34.91],[127.607,34.941],[127.592,34.946],[127.581,34.934],[127.576,34.897],[127.586,34.879],[127.619,34.836],[127.646,34.816],[127.657,34.812],[127.7,34.842],[127.757,34.841],[127.776,34.849],[127.75,34.737],[127.742,34.726],[127.706,34.716],[127.656,34.731],[127.638,34.698],[127.624,34.698],[127.638,34.671],[127.645,34.626],[127.641,34.618],[127.614,34.637],[127.572,34.647],[127.561,34.662],[127.556,34.685],[127.584,34.746],[127.556,34.801],[127.535,34.808],[127.54,34.823],[127.524,34.849],[127.528,34.88],[127.521,34.89],[127.511,34.885],[127.484,34.84],[127.445,34.829],[127.365,34.824],[127.426,34.801],[127.426,34.794],[127.362,34.773],[127.358,34.76],[127.366,34.754],[127.385,34.76],[127.395,34.757],[127.402,34.747],[127.392,34.74],[127.406,34.7],[127.466,34.662],[127.488,34.637],[127.452,34.637],[127.495,34.623],[127.504,34.591],[127.484,34.577],[127.452,34.575],[127.392,34.602],[127.349,34.586],[127.344,34.578],[127.358,34.554],[127.38,34.547],[127.418,34.555],[127.439,34.541],[127.375,34.485],[127.357,34.492],[127.328,34.474],[127.331,34.456],[127.344,34.445],[127.316,34.445],[127.261,34.513],[127.223,34.547],[127.172,34.528],[127.179,34.513],[127.134,34.526],[127.125,34.541],[127.123,34.555],[127.13,34.564],[127.159,34.58],[127.192,34.624],[127.213,34.637],[127.208,34.604],[127.193,34.575],[127.247,34.584],[127.261,34.6],[127.261,34.63],[127.241,34.656],[127.241,34.671],[127.275,34.705],[127.292,34.695],[127.288,34.677],[127.294,34.664],[127.314,34.652],[127.33,34.657],[127.358,34.698],[127.332,34.741],[127.291,34.721],[127.273,34.734],[127.248,34.767],[127.214,34.706],[127.2,34.691],[127.185,34.687],[127.136,34.688],[127.099,34.654],[127.01,34.612],[127.007,34.582],[126.987,34.554],[126.994,34.541],[126.939,34.496],[126.941,34.455],[126.931,34.448],[126.905,34.459],[126.896,34.45],[126.892,34.429],[126.898,34.418],[126.857,34.438],[126.81,34.451],[126.802,34.47],[126.807,34.569],[126.8,34.582],[126.789,34.589],[126.778,34.586],[126.755,34.558],[126.766,34.523],[126.735,34.515],[126.739,34.503],[126.761,34.479],[126.709,34.45],[126.727,34.443],[126.724,34.431],[126.69,34.436],[126.682,34.414],[126.634,34.396],[126.605,34.322],[126.603,34.3],[126.579,34.305],[126.533,34.292],[126.521,34.294],[126.527,34.341],[126.506,34.35],[126.48,34.349],[126.489,34.381],[126.501,34.382],[126.518,34.414],[126.509,34.427],[126.476,34.433],[126.484,34.47],[126.482,34.477],[126.466,34.472],[126.47,34.496],[126.49,34.509],[126.542,34.513],[126.531,34.527],[126.514,34.534],[126.539,34.554],[126.54,34.563],[126.527,34.569],[126.508,34.554],[126.48,34.561],[126.466,34.541],[126.417,34.54],[126.391,34.534],[126.389,34.55],[126.357,34.569],[126.346,34.585],[126.34,34.574],[126.325,34.57],[126.295,34.589],[126.292,34.599],[126.302,34.609],[126.316,34.604],[126.323,34.609],[126.319,34.619],[126.271,34.642],[126.269,34.671],[126.289,34.726],[126.29,34.75],[126.298,34.753],[126.32,34.748],[126.357,34.698],[126.347,34.688],[126.346,34.668],[126.37,34.609],[126.382,34.603],[126.432,34.596],[126.453,34.584],[126.465,34.585],[126.473,34.602],[126.435,34.607],[126.413,34.63],[126.416,34.653],[126.403,34.651],[126.397,34.637],[126.386,34.636],[126.377,34.679],[126.384,34.694],[126.379,34.711],[126.406,34.713],[126.448,34.706],[126.453,34.698],[126.453,34.671],[126.536,34.623],[126.54,34.628],[126.519,34.65],[126.532,34.653],[126.603,34.626],[126.624,34.63],[126.603,34.633],[126.555,34.664],[126.563,34.671],[126.541,34.684],[126.508,34.718],[126.465,34.73],[126.436,34.728],[126.415,34.739],[126.39,34.733],[126.367,34.74],[126.364,34.749],[126.378,34.764],[126.392,34.769],[126.422,34.765],[126.46,34.779],[126.506,34.751],[126.521,34.753],[126.535,34.746],[126.532,34.783],[126.544,34.796],[126.569,34.801],[126.638,34.788],[126.631,34.801],[126.665,34.808],[126.65,34.822],[126.576,34.822],[126.576,34.855],[126.589,34.873],[126.589,34.883],[126.581,34.898],[126.568,34.901],[126.542,34.883],[126.549,34.849],[126.513,34.782],[126.493,34.781],[126.487,34.787],[126.501,34.808],[126.487,34.814],[126.456,34.801],[126.429,34.806],[126.421,34.802],[126.419,34.792],[126.384,34.786],[126.374,34.791],[126.37,34.801],[126.405,34.837],[126.411,34.851],[126.409,34.874],[126.425,34.891],[126.402,34.915],[126.398,34.951],[126.436,34.981],[126.4,34.985],[126.371,34.968],[126.377,34.938],[126.363,34.927],[126.345,34.926],[126.315,34.938],[126.329,34.945],[126.302,34.973],[126.313,34.977],[126.349,34.973],[126.346,34.994],[126.374,35.017],[126.367,35.038],[126.321,35.083],[126.302,35.089],[126.309,35.066],[126.303,35.053],[126.288,35.053],[126.274,35.068],[126.284,35.079],[126.258,35.107],[126.254,35.123],[126.269,35.137],[126.289,35.139],[126.307,35.132],[126.315,35.116],[126.328,35.123],[126.343,35.157],[126.351,35.136],[126.345,35.096],[126.357,35.096],[126.365,35.074],[126.411,35.061],[126.407,35.039],[126.425,35.02],[126.45,35.067],[126.452,35.1],[126.414,35.12],[126.404,35.142],[126.371,35.174],[126.364,35.188],[126.377,35.212],[126.362,35.226],[126.364,35.239],[126.309,35.233],[126.32,35.245],[126.377,35.253],[126.357,35.26],[126.38,35.284],[126.381,35.327],[126.411,35.37],[126.432,35.349],[126.459,35.345],[126.437,35.371],[126.555,35.398],[126.584,35.392],[126.57,35.301],[126.595,35.294],[126.69,35.314],[126.751,35.34],[126.773,35.363],[126.77,35.384],[126.792,35.403],[126.791,35.43],[126.816,35.449],[126.85,35.446],[126.867,35.462],[126.903,35.455],[126.933,35.434],[126.98,35.383],[127.011,35.383],[127.02,35.41],[127.037,35.428],[127.066,35.43],[127.086,35.405],[127.078,35.376],[127.084,35.357],[127.104,35.338],[127.103,35.305],[127.127,35.284],[127.164,35.28],[127.193,35.294],[127.261,35.301],[127.293,35.284],[127.431,35.291],[127.46,35.317],[127.496,35.333],[127.56,35.314],[127.617,35.277],[127.612,35.255],[127.633,35.235],[127.643,35.209],[127.647,35.156],[127.66,35.136],[127.707,35.103],[127.727,35.063],[127.789,35.007],[127.803,34.98],[127.805,34.957]],[[126.986,35.239],[126.934,35.255],[126.88,35.243],[126.844,35.251],[126.823,35.234],[126.85,35.185],[126.905,35.158],[126.966,35.15],[127.006,35.193],[126.986,35.239]]],[[[127.173,34.484],[127.204,34.487],[127.234,34.48],[127.245,34.464],[127.242,34.445],[127.229,34.43],[127.169,34.418],[127.117,34.438],[127.124,34.455],[127.111,34.465],[127.14,34.479],[127.173,34.484]]],[[[126.38,34.498],[126.374,34.454],[126.346,34.409],[126.336,34.403],[126.309,34.424],[126.305,34.402],[126.21,34.359],[126.145,34.355],[126.143,34.364],[126.158,34.382],[126.153,34.388],[126.124,34.403],[126.124,34.382],[126.103,34.403],[126.116,34.436],[126.144,34.463],[126.172,34.465],[126.187,34.494],[126.224,34.513],[126.227,34.528],[126.238,34.516],[126.254,34.514],[126.268,34.522],[126.274,34.537],[126.267,34.55],[126.241,34.566],[126.248,34.575],[126.264,34.576],[126.28,34.568],[126.305,34.554],[126.322,34.534],[126.349,34.547],[126.38,34.498]]],[[[127.782,34.685],[127.792,34.682],[127.802,34.67],[127.817,34.631],[127.815,34.602],[127.798,34.58],[127.775,34.584],[127.74,34.614],[127.736,34.625],[127.742,34.644],[127.768,34.666],[127.776,34.691],[127.761,34.705],[127.763,34.713],[127.786,34.718],[127.797,34.714],[127.794,34.694],[127.782,34.685]]],[[[125.989,34.713],[126.005,34.693],[125.999,34.677],[125.977,34.656],[125.96,34.657],[125.925,34.671],[125.916,34.688],[125.923,34.695],[125.952,34.705],[125.977,34.728],[125.989,34.713]]],[[[126.007,34.781],[126.008,34.76],[125.987,34.767],[125.978,34.757],[125.946,34.757],[125.939,34.731],[125.93,34.723],[125.906,34.719],[125.893,34.737],[125.894,34.762],[125.913,34.777],[125.925,34.781],[125.939,34.777],[125.996,34.791],[126.007,34.781]]],[[[126.056,34.914],[126.06,34.927],[126.07,34.929],[126.089,34.911],[126.091,34.897],[126.081,34.871],[126.055,34.859],[126.031,34.869],[125.987,34.863],[125.987,34.869],[126.028,34.91],[126.052,34.908],[126.056,34.914]]],[[[126.111,35.051],[126.069,35.055],[126.056,35.061],[126.069,35.102],[126.099,35.113],[126.111,35.133],[126.129,35.143],[126.165,35.144],[126.128,35.121],[126.131,35.1],[126.145,35.082],[126.123,35.07],[126.111,35.051]]],[[[127.309,34.02],[127.322,34.014],[127.323,34.006],[127.293,34.017],[127.278,34.045],[127.28,34.057],[127.296,34.061],[127.296,34.038],[127.309,34.02]]],[[[127.532,34.451],[127.536,34.435],[127.495,34.414],[127.489,34.425],[127.467,34.439],[127.47,34.443],[127.452,34.453],[127.453,34.471],[127.487,34.461],[127.51,34.47],[127.532,34.451]]],[[[127.783,34.507],[127.794,34.498],[127.792,34.492],[127.771,34.488],[127.732,34.508],[127.708,34.534],[127.713,34.542],[127.748,34.551],[127.761,34.543],[127.776,34.519],[127.775,34.508],[127.783,34.507]]],[[[126.1,34.597],[126.104,34.59],[126.099,34.559],[126.058,34.533],[126.035,34.534],[126.032,34.539],[126.054,34.549],[126.031,34.556],[126.037,34.562],[126.065,34.564],[126.081,34.581],[126.06,34.621],[126.068,34.625],[126.099,34.605],[126.1,34.597]]],[[[126.038,34.569],[126.029,34.566],[126.021,34.571],[126.017,34.606],[126.02,34.625],[126.029,34.634],[126.06,34.584],[126.058,34.573],[126.038,34.569]]],[[[125.446,34.688],[125.459,34.687],[125.409,34.629],[125.399,34.632],[125.393,34.66],[125.413,34.692],[125.429,34.698],[125.437,34.688],[125.446,34.688]]],[[[126.174,34.733],[126.178,34.713],[126.172,34.704],[126.159,34.703],[126.138,34.723],[126.111,34.718],[126.07,34.77],[126.118,34.77],[126.142,34.758],[126.164,34.755],[126.174,34.744],[126.174,34.733]]],[[[126.169,34.792],[126.162,34.783],[126.164,34.77],[126.146,34.762],[126.093,34.788],[126.149,34.808],[126.169,34.792]]],[[[126.079,34.823],[126.064,34.843],[126.067,34.851],[126.094,34.858],[126.113,34.853],[126.113,34.871],[126.123,34.879],[126.142,34.879],[126.152,34.871],[126.153,34.865],[126.14,34.858],[126.142,34.833],[126.119,34.824],[126.116,34.803],[126.096,34.799],[126.094,34.809],[126.079,34.823]]],[[[126.246,34.916],[126.225,34.913],[126.222,34.932],[126.253,34.933],[126.246,34.916]]],[[[126.178,35.048],[126.182,35.029],[126.172,35.024],[126.154,35.036],[126.144,35.034],[126.132,35.042],[126.139,35.046],[126.128,35.048],[126.144,35.058],[126.178,35.048]]],[[[125.128,34.049],[125.092,34.072],[125.09,34.08],[125.102,34.096],[125.122,34.084],[125.136,34.059],[125.134,34.047],[125.128,34.049]]],[[[126.599,34.169],[126.616,34.157],[126.614,34.153],[126.582,34.157],[126.537,34.126],[126.518,34.127],[126.507,34.139],[126.506,34.154],[126.515,34.169],[126.533,34.179],[126.548,34.179],[126.568,34.169],[126.599,34.169]]],[[[126.672,34.153],[126.679,34.147],[126.672,34.143],[126.665,34.119],[126.656,34.117],[126.639,34.128],[126.645,34.177],[126.636,34.187],[126.645,34.197],[126.671,34.19],[126.673,34.18],[126.662,34.166],[126.672,34.153]]],[[[126.909,34.198],[126.925,34.185],[126.914,34.158],[126.887,34.151],[126.867,34.163],[126.853,34.159],[126.849,34.174],[126.868,34.207],[126.882,34.213],[126.899,34.21],[126.909,34.198]]],[[[126.612,34.218],[126.617,34.205],[126.607,34.188],[126.584,34.186],[126.589,34.179],[126.584,34.176],[126.55,34.191],[126.556,34.219],[126.562,34.222],[126.56,34.235],[126.612,34.218]]],[[[126.089,34.308],[126.089,34.29],[126.069,34.279],[126.061,34.286],[126.049,34.28],[126.029,34.287],[126.022,34.296],[126.026,34.311],[126.033,34.315],[126.089,34.308]]],[[[126.854,34.309],[126.841,34.303],[126.828,34.323],[126.789,34.321],[126.758,34.336],[126.786,34.343],[126.803,34.339],[126.838,34.354],[126.885,34.346],[126.893,34.341],[126.883,34.318],[126.854,34.309]]],[[[127.092,34.345],[127.097,34.338],[127.065,34.34],[127.074,34.334],[127.039,34.313],[127.038,34.322],[127.049,34.331],[127.046,34.335],[127.024,34.339],[127.024,34.348],[127.018,34.352],[126.991,34.356],[127.007,34.363],[127.025,34.381],[127.046,34.358],[127.077,34.359],[127.092,34.345]]],[[[126.764,34.309],[126.768,34.289],[126.742,34.298],[126.732,34.289],[126.689,34.301],[126.698,34.313],[126.696,34.321],[126.664,34.323],[126.645,34.337],[126.641,34.36],[126.646,34.386],[126.654,34.395],[126.67,34.401],[126.688,34.402],[126.71,34.393],[126.722,34.381],[126.746,34.324],[126.764,34.309]]],[[[126.762,34.383],[126.753,34.387],[126.782,34.427],[126.823,34.44],[126.835,34.438],[126.841,34.425],[126.837,34.419],[126.854,34.407],[126.861,34.393],[126.825,34.395],[126.793,34.379],[126.776,34.355],[126.762,34.383]]],[[[126.341,34.864],[126.36,34.859],[126.362,34.837],[126.342,34.822],[126.331,34.826],[126.338,34.841],[126.306,34.856],[126.249,34.845],[126.231,34.855],[126.272,34.867],[126.28,34.878],[126.293,34.881],[126.298,34.894],[126.286,34.913],[126.297,34.918],[126.333,34.907],[126.345,34.896],[126.318,34.876],[126.32,34.866],[126.341,34.864]]],[[[126.234,35.047],[126.236,35.052],[126.175,35.068],[126.159,35.094],[126.178,35.106],[126.199,35.097],[126.217,35.104],[126.225,35.097],[126.236,35.098],[126.239,35.092],[126.222,35.086],[126.219,35.077],[126.23,35.067],[126.249,35.063],[126.265,35.034],[126.257,35.022],[126.243,35.027],[126.234,35.047]]]]}},{"type":"Feature","id":"KR-47","properties":{"name_ko":"경상북도","name_en":"North Gyeongsang"},"geometry":{"type":"MultiPolygon","coordinates":[[[[129.423,36.617],[129.447,36.493],[129.441,36.408],[129.435,36.39],[129.392,36.342],[129.382,36.202],[129.386,36.185],[129.404,36.168],[129.417,36.108],[129.431,36.097],[129.419,36.073],[129.382,36.055],[129.381,36.041],[129.433,35.996],[129.453,35.993],[129.479,36.01],[129.555,36.082],[129.571,36.072],[129.587,36.017],[129.536,35.939],[129.522,35.845],[129.496,35.785],[129.498,35.748],[129.471,35.683],[129.443,35.636],[129.459,35.611],[129.379,35.626],[129.286,35.613],[129.269,35.616],[129.257,35.623],[129.254,35.652],[129.245,35.664],[129.176,35.682],[129.099,35.666],[129.065,35.645],[129.08,35.618],[129.074,35.608],[129.058,35.608],[129.008,35.58],[128.98,35.572],[128.913,35.591],[128.876,35.579],[128.851,35.557],[128.822,35.551],[128.79,35.53],[128.752,35.531],[128.689,35.553],[128.615,35.544],[128.584,35.56],[128.558,35.585],[128.55,35.64],[128.527,35.626],[128.502,35.597],[128.475,35.602],[128.421,35.579],[128.393,35.584],[128.34,35.61],[128.22,35.613],[128.204,35.659],[128.216,35.682],[128.216,35.705],[128.188,35.726],[128.179,35.744],[128.157,35.756],[128.124,35.794],[128.098,35.801],[128.041,35.802],[128.012,35.82],[127.974,35.824],[127.966,35.827],[127.961,35.843],[127.922,35.865],[127.914,35.887],[127.919,35.951],[127.878,36.007],[127.927,36.024],[127.943,36.048],[127.951,36.074],[127.968,36.095],[127.965,36.152],[127.989,36.168],[128.034,36.164],[128.023,36.216],[128,36.229],[127.949,36.219],[127.901,36.246],[127.877,36.252],[127.837,36.245],[127.831,36.292],[127.853,36.308],[127.867,36.331],[127.85,36.364],[127.86,36.442],[127.87,36.465],[127.888,36.479],[127.839,36.537],[127.8,36.542],[127.789,36.565],[127.818,36.573],[127.855,36.609],[127.863,36.641],[127.929,36.671],[127.95,36.697],[127.989,36.684],[128.06,36.675],[128.026,36.717],[128.057,36.776],[128.073,36.767],[128.093,36.769],[128.127,36.795],[128.174,36.778],[128.202,36.776],[128.214,36.808],[128.238,36.832],[128.291,36.794],[128.306,36.77],[128.342,36.761],[128.425,36.789],[128.44,36.828],[128.42,36.848],[128.465,36.91],[128.496,36.928],[128.505,36.941],[128.538,36.954],[128.603,37.004],[128.613,37.009],[128.625,37.005],[128.65,37.022],[128.701,37.003],[128.756,36.996],[128.765,37.04],[128.758,37.065],[128.777,37.083],[128.804,37.093],[128.831,37.091],[128.845,37.071],[128.882,37.061],[128.882,37.026],[128.912,37.036],[128.94,37.053],[128.961,37.04],[128.985,37.043],[129.024,37.038],[129.061,37.025],[129.114,37.041],[129.149,37.035],[129.18,37.02],[129.189,36.997],[129.166,36.983],[129.137,36.992],[129.101,36.976],[129.094,36.951],[129.098,36.919],[129.119,36.894],[129.152,36.881],[129.168,36.842],[129.213,36.824],[129.286,36.82],[129.282,36.797],[129.298,36.783],[129.274,36.731],[129.289,36.656],[129.278,36.632],[129.347,36.612],[129.379,36.623],[129.423,36.617]],[[128.741,35.849],[128.757,35.862],[128.762,35.878],[128.76,35.91],[128.741,35.928],[128.746,35.968],[128.733,35.986],[128.693,36.009],[128.577,36],[128.53,35.968],[128.536,35.922],[128.508,35.887],[128.526,35.884],[128.524,35.874],[128.52,35.864],[128.489,35.862],[128.475,35.846],[128.481,35.828],[128.497,35.823],[128.523,35.793],[128.562,35.768],[128.599,35.803],[128.689,35.788],[128.711,35.799],[128.724,35.85],[128.741,35.849]]],[[[130.904,37.546],[130.921,37.536],[130.919,37.51],[130.897,37.463],[130.878,37.456],[130.852,37.459],[130.811,37.487],[130.806,37.507],[130.814,37.523],[130.832,37.532],[130.904,37.546]]]]}},{"type":"Feature","id":"KR-48","properties":{"name_ko":"경상남도","name_en":"South Gyeongsang"},"geometry":{"type":"MultiPolygon","coordinates":[[[[128.963,35.133],[128.958,35.137],[128.918,35.082],[128.905,35.081],[128.905,35.121],[128.898,35.121],[128.882,35.081],[128.792,35.083],[128.781,35.111],[128.772,35.083],[128.762,35.079],[128.739,35.088],[128.728,35.105],[128.716,35.106],[128.7,35.096],[128.696,35.144],[128.681,35.131],[128.68,35.116],[128.638,35.15],[128.618,35.143],[128.622,35.157],[128.614,35.177],[128.618,35.185],[128.602,35.214],[128.578,35.189],[128.578,35.179],[128.602,35.121],[128.627,35.091],[128.625,35.068],[128.652,35.061],[128.635,35.055],[128.604,35.057],[128.597,35.075],[128.58,35.088],[128.511,35.104],[128.469,35.095],[128.481,35.075],[128.389,35.049],[128.371,35.007],[128.471,35.05],[128.488,35.051],[128.5,35.009],[128.492,34.996],[128.479,34.99],[128.427,34.992],[128.42,34.983],[128.441,34.96],[128.433,34.891],[128.442,34.883],[128.451,34.886],[128.461,34.904],[128.474,34.891],[128.435,34.843],[128.413,34.838],[128.383,34.839],[128.383,34.855],[128.411,34.856],[128.416,34.863],[128.354,34.868],[128.341,34.873],[128.327,34.889],[128.324,34.897],[128.358,34.91],[128.335,34.947],[128.319,34.934],[128.302,34.908],[128.279,34.907],[128.258,34.93],[128.224,34.938],[128.214,34.933],[128.209,34.921],[128.207,34.891],[128.139,34.892],[128.121,34.9],[128.118,34.924],[128.056,34.932],[128.051,34.94],[128.054,35.036],[128.069,35.082],[128.025,35.036],[128.001,35.034],[128.019,34.999],[128.007,34.992],[127.98,34.992],[127.954,34.979],[127.937,35.013],[127.926,35.02],[127.923,34.988],[127.912,34.962],[127.891,34.947],[127.844,34.95],[127.83,34.945],[127.805,34.957],[127.803,34.98],[127.789,35.007],[127.727,35.063],[127.707,35.103],[127.66,35.136],[127.647,35.156],[127.643,35.209],[127.633,35.235],[127.612,35.255],[127.617,35.277],[127.638,35.294],[127.647,35.346],[127.688,35.386],[127.694,35.414],[127.68,35.422],[127.67,35.441],[127.671,35.466],[127.655,35.513],[127.629,35.522],[127.63,35.547],[127.644,35.571],[127.664,35.632],[127.692,35.678],[127.695,35.709],[127.707,35.735],[127.751,35.77],[127.77,35.803],[127.818,35.813],[127.868,35.834],[127.877,35.855],[127.914,35.887],[127.922,35.865],[127.961,35.843],[127.966,35.827],[128.012,35.82],[128.041,35.802],[128.098,35.801],[128.124,35.794],[128.143,35.777],[128.157,35.756],[128.179,35.744],[128.188,35.726],[128.216,35.705],[128.216,35.682],[128.204,35.659],[128.22,35.613],[128.34,35.61],[128.393,35.584],[128.421,35.579],[128.475,35.602],[128.502,35.597],[128.527,35.626],[128.55,35.64],[128.558,35.585],[128.584,35.56],[128.615,35.544],[128.689,35.553],[128.752,35.531],[128.79,35.53],[128.822,35.551],[128.851,35.557],[128.876,35.579],[128.913,35.591],[128.98,35.572],[129.008,35.58],[129.013,35.54],[128.988,35.499],[129.003,35.474],[129.064,35.466],[129.133,35.41],[129.208,35.372],[129.215,35.344],[129.236,35.327],[129.269,35.316],[129.262,35.284],[129.25,35.266],[129.256,35.247],[129.199,35.164],[129.136,35.218],[129.118,35.239],[129.113,35.261],[129.093,35.271],[129.068,35.272],[129.044,35.264],[129.011,35.238],[129.001,35.179],[128.963,35.133]]],[[[128.07,34.815],[128.075,34.804],[128.063,34.77],[128.065,34.738],[128.052,34.729],[128.06,34.708],[128.056,34.698],[128.041,34.696],[128.01,34.709],[127.975,34.7],[127.954,34.76],[127.938,34.767],[127.925,34.76],[127.906,34.713],[127.892,34.713],[127.868,34.722],[127.862,34.731],[127.858,34.76],[127.83,34.834],[127.829,34.869],[127.841,34.887],[127.862,34.896],[127.873,34.924],[127.902,34.94],[127.917,34.936],[127.938,34.914],[127.928,34.888],[127.906,34.869],[127.92,34.835],[127.95,34.825],[127.962,34.807],[128.029,34.822],[128.07,34.815]]],[[[128.749,34.869],[128.743,34.845],[128.734,34.838],[128.721,34.842],[128.742,34.791],[128.717,34.793],[128.686,34.808],[128.68,34.787],[128.657,34.757],[128.694,34.736],[128.678,34.725],[128.584,34.705],[128.618,34.726],[128.599,34.74],[128.605,34.767],[128.573,34.753],[128.564,34.759],[128.56,34.782],[128.592,34.791],[128.605,34.835],[128.591,34.842],[128.581,34.832],[128.529,34.808],[128.492,34.85],[128.488,34.869],[128.495,34.88],[128.523,34.899],[128.574,34.91],[128.646,34.891],[128.646,34.897],[128.627,34.907],[128.616,34.922],[128.611,34.955],[128.624,34.954],[128.694,34.986],[128.682,35.005],[128.688,35.023],[128.703,35.033],[128.721,35.027],[128.725,35.019],[128.719,34.966],[128.734,34.935],[128.73,34.91],[128.714,34.876],[128.744,34.888],[128.749,34.869]]],[[[128.073,34.845],[128.082,34.836],[128.072,34.833],[128.027,34.843],[127.987,34.838],[127.972,34.846],[127.964,34.86],[128.002,34.913],[128.018,34.917],[128.023,34.906],[128.013,34.869],[128.019,34.866],[128.036,34.892],[128.046,34.894],[128.059,34.88],[128.073,34.845]]],[[[128.843,35.022],[128.838,35.001],[128.827,34.992],[128.809,35.026],[128.804,35.056],[128.836,35.06],[128.843,35.047],[128.843,35.022]]],[[[128.295,34.64],[128.296,34.632],[128.282,34.62],[128.258,34.62],[128.236,34.61],[128.238,34.626],[128.225,34.633],[128.229,34.648],[128.24,34.652],[128.271,34.638],[128.271,34.632],[128.295,34.64]]],[[[128.386,34.82],[128.428,34.827],[128.438,34.82],[128.439,34.794],[128.435,34.788],[128.421,34.789],[128.437,34.78],[128.423,34.763],[128.407,34.763],[128.395,34.779],[128.387,34.779],[128.386,34.792],[128.369,34.797],[128.38,34.81],[128.37,34.817],[128.334,34.819],[128.332,34.826],[128.352,34.835],[128.386,34.82]]],[[[128.24,34.836],[128.261,34.815],[128.241,34.807],[128.238,34.797],[128.206,34.816],[128.214,34.83],[128.227,34.839],[128.24,34.836]]]]}},{"type":"Feature","id":"KR-49","properties":{"name_ko":"제주특별자치도","name_en":"Jeju"},"geometry":{"type":"MultiPolygon","coordinates":[[[[126.946,33.478],[126.954,33.465],[126.932,33.451],[126.939,33.431],[126.908,33.396],[126.874,33.373],[126.841,33.31],[126.78,33.306],[126.742,33.28],[126.641,33.265],[126.607,33.241],[126.566,33.233],[126.521,33.237],[126.471,33.229],[126.428,33.239],[126.333,33.238],[126.304,33.227],[126.286,33.2],[126.27,33.198],[126.254,33.204],[126.231,33.235],[126.201,33.244],[126.171,33.269],[126.161,33.301],[126.196,33.367],[126.241,33.393],[126.271,33.436],[126.298,33.442],[126.311,33.464],[126.459,33.502],[126.485,33.521],[126.582,33.529],[126.649,33.553],[126.665,33.55],[126.792,33.564],[126.823,33.559],[126.85,33.535],[126.898,33.519],[126.913,33.507],[126.932,33.465],[126.946,33.478]]]]}},{"type":"Feature","id":"KR-50","properties":{"name_ko":"세종특별자치시","name_en":"Sejong"},"geometry":{"type":"MultiPolygon","coordinates":[[[[127.104,36.692],[127.247,36.646],[127.227,36.612],[127.229,36.595],[127.216,36.566],[127.212,36.536],[127.285,36.548],[127.361,36.544],[127.353,36.479],[127.33,36.481],[127.151,36.441],[127.06,36.456],[127.069,36.477],[127.084,36.488],[127.081,36.64],[127.104,36.692]]]]}}]};
+</script>
+<script>
+// ---------- route locator for Korean cities: a map of Korea, the route from Seoul and a dot per city ----------
+(() => {
+  const section = document.getElementById('locator');
+  const G = JSON.parse(document.getElementById('globe-data').textContent);
+  const kor = window.KOREA_ADMIN1;
+  if (!section || !window.d3 || !kor) { if (section) section.hidden = true; return; }
+  const EN = document.documentElement.lang === 'en';   // the English edition shares this script
+  const SEOUL = [126.98, 37.57];
+  const CITIES = G.points, center = G.center;
+  const distKm = Math.round(d3.geoDistance(SEOUL, center) * 6371);
+
+  const cvs = document.getElementById('globe'), ctx = cvs.getContext('2d');
+  const stars = section.querySelector('.loc-stars'), sctx = stars.getContext('2d');
+  const proj = d3.geoMercator(), path = d3.geoPath(proj, ctx);
+  const $ = id => document.getElementById(id);
+  const nameEl = $('loc-name'), enEl = $('loc-en'), latEl = $('loc-lat'), lonEl = $('loc-lon'), distEl = $('loc-dist'), stateEl = $('loc-state');
+  if (EN) { enEl.hidden = true; nameEl.style.fontSize = '2.1rem'; }   // the big name is already English
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cvs.setAttribute('aria-label', EN ? `Map of Korea showing Seoul and ${G.name_ko}` : `대한민국 지도에서 서울과 ${G.name_ko}의 위치`);
+  // provinces that hold a destination city are tinted
+  const homes = kor.features.filter(f => CITIES.some(c => d3.geoContains(f, c.center)));
+
+  let W = 0, dpr = 1;
+  function size() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = cvs.clientWidth || 360;
+    cvs.width = cvs.height = Math.round(W * dpr);
+    proj.fitExtent([[W * 0.03, W * 0.03], [W * 0.97, W * 0.97]], kor);
+    const sw = section.clientWidth, sh = section.clientHeight;
+    stars.width = sw * dpr; stars.height = sh * dpr;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < Math.round(sw * sh / 5200); i++) {
+      sctx.fillStyle = `rgba(${rnd() < .2 ? '245,158,11' : '148,197,255'},${.15 + rnd() * .45})`;
+      sctx.beginPath(); sctx.arc(rnd() * sw, rnd() * sh, rnd() * 1.1 + .2, 0, 7); sctx.fill();
+    }
+  }
+
+  function label(text, x, y, color, left) {
+    ctx.font = "700 12px 'Noto Sans KR', 'Inter', sans-serif";
+    ctx.textAlign = left ? 'right' : 'left'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,13,23,.9)'; ctx.strokeText(text, x, y);
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+
+  function draw(mapT, routeT, hi, pulse) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, W);
+    ctx.globalAlpha = mapT;
+    ctx.beginPath(); path(d3.geoGraticule().step([1, 1])()); ctx.strokeStyle = 'rgba(56,189,248,.10)'; ctx.lineWidth = .6; ctx.stroke();
+    ctx.beginPath(); path(kor); ctx.fillStyle = 'rgba(30,52,80,.96)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(125,211,252,.38)'; ctx.lineWidth = .7; ctx.stroke();
+    if (homes.length && hi > 0) {
+      ctx.beginPath(); path({ type: 'FeatureCollection', features: homes });
+      ctx.fillStyle = `rgba(245,158,11,${.14 * hi})`; ctx.fill();
+      ctx.strokeStyle = `rgba(252,211,77,${.55 * hi})`; ctx.lineWidth = 1; ctx.stroke();
+    }
+    const [sx, sy] = proj(SEOUL), [tx, ty] = proj(center);
+    if (routeT > 0) {   // flight-style arc Seoul -> destination, drawn progressively
+      const cx = (sx + tx) / 2 - (ty - sy) * .18, cy = (sy + ty) / 2 + (tx - sx) * .18;
+      const at = t => [(1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * tx,
+                       (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ty];
+      ctx.beginPath(); ctx.moveTo(sx, sy);
+      for (let i = 1; i <= 60; i++) ctx.lineTo(...at(routeT * i / 60));
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
+      if (routeT < 1) { ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(...at(routeT), 3.2, 0, 7); ctx.fill(); }
+    }
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, 7); ctx.fill();
+    label(EN ? 'Seoul' : '서울', sx + 8, sy - 6, '#bae6fd');
+    ctx.globalAlpha = hi;
+    CITIES.forEach(c => {
+      const [x, y] = proj(c.center);
+      ctx.strokeStyle = `rgba(245,158,11,${(1 - pulse) * hi})`; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, 5 + pulse * 16, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+      // the western city of a pair is labelled to the left so two neighbours do not collide
+      const west = CITIES.length > 1 && c.center[0] < center[0];
+      label(EN ? c.name_en : c.name_ko, x + (west ? -10 : 10), y, '#fde68a', west);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  const ease = t => 1 - Math.pow(1 - t, 3), clamp = v => Math.max(0, Math.min(1, v));
+  const MAP_MS = 700, ROUTE_MS = 1600;
+  let raf = 0, t0 = null, started = false, done = false, visibleNow = true;
+
+  function info(p) {
+    nameEl.textContent = G.name_ko.slice(0, Math.floor(clamp(p) * G.name_ko.length));
+    enEl.textContent = p >= 1 ? G.name_en : '';
+    latEl.textContent = p >= 1 ? center[1].toFixed(2) + '°N' : '—';
+    lonEl.textContent = p >= 1 ? center[0].toFixed(2) + '°E' : '—';
+  }
+  function locked() { stateEl.textContent = `LOCKED · ${G.name_en} · ${G.iso}`; stateEl.classList.add('locked'); }
+  function finalFrame() {
+    info(1); locked();
+    distEl.textContent = distKm.toLocaleString('en-US') + ' km';
+    draw(1, 1, 1, .35);
+  }
+  function frame(now) {
+    if (t0 === null) t0 = now;
+    const e = now - t0, m = clamp(e / MAP_MS), r = clamp((e - MAP_MS) / ROUTE_MS), hi = clamp((e - MAP_MS - ROUTE_MS + 300) / 500);
+    info(r);
+    if (r < 1) { stateEl.textContent = 'SCANNING MAP · ' + Math.round(r * 100) + '%'; stateEl.classList.remove('locked'); }
+    else locked();
+    distEl.textContent = r > 0 ? Math.round(distKm * ease(r)).toLocaleString('en-US') + ' km' : '—';
+    draw(.35 + .65 * ease(m), ease(r), hi, (e % 1800) / 1800);
+    if (e > MAP_MS + ROUTE_MS + 1800 * 4) { done = true; raf = 0; finalFrame(); return; }   // a few pulses, then rest
+    raf = visibleNow ? requestAnimationFrame(frame) : 0;
+  }
+  function play() {
+    cancelAnimationFrame(raf);
+    started = true; done = false; t0 = null;
+    if (reduce) { done = true; finalFrame(); return; }
+    raf = requestAnimationFrame(frame);
+  }
+
+  size(); draw(1, 0, 0, 0); info(0);
+  $('loc-replay').onclick = play;
+  new IntersectionObserver(es => {
+    const e = es[es.length - 1];
+    visibleNow = e.isIntersecting;
+    if (e.intersectionRatio >= .6 && !started) play();
+    else if (visibleNow && started && !raf && !done) raf = requestAnimationFrame(frame);   // resume
+  }, { threshold: [0, .6] }).observe(section);
+  addEventListener('resize', () => { size(); if (!raf) { if (started) finalFrame(); else draw(1, 0, 0, 0); } });
+})();
+
+</script>
+</body>
+</html>

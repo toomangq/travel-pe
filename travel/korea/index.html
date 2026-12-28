@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>국내 도시별 이야기 · 1. 여행 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23070d17'/%3E%3Ccircle cx='12' cy='12' r='8' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cline x1='4' y1='12' x2='20' y2='12' stroke='%23f59e0b' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
-  <meta name="description" content="TRAVEL P.E. (트래블기술사) 국내 도시별 이야기 — 지도 위에 하나씩 켜질 우리 도시들의 여행기 (준비 중) | produced by Travel P.E." />
+  <meta name="description" content="TRAVEL P.E. (트래블기술사) 국내 도시별 이야기 — 지도 위에 하나씩 켜질 우리 도시들의 여행기 | produced by Travel P.E." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -78,8 +78,8 @@
           <span class="hero-title-sub">지도 위에 하나씩 켜질 우리 도시들</span>
         </h1>
         <p class="hero-desc">
-          주말에 다녀온 도시의 골목과 바다, 그 도시를 먹여 살리는 산업단지까지 — 국내 도시마다 짧은 여행기를 모을 자리입니다.
-          이야기가 올라오면 지도 위의 도시가 주황색으로 켜집니다.
+          주말에 다녀온 도시의 골목과 바다, 그 도시를 먹여 살리는 산업단지까지 — 국내 도시마다 역사·경제·에너지 산업과 그때의 기억을 한 편의 글로 모읍니다.
+          이야기가 있는 도시는 지도 위에 주황색으로 켜져 있습니다.
         </p>
       </div>
     </div>
@@ -153,6 +153,7 @@
     (function () {
       const ROOT = '../../';
       const HREF_OK = /^travel\/korea\/[a-z0-9_]+\/index\.html$/;
+      const HREF_EN_OK = /^travel\/korea\/[a-z0-9_]+\/index\.en\.html$/;   // English edition (publish.py)
       const HERO_OK = /^travel\/korea\/[a-z0-9_]+\/[a-z0-9_]+\.webp$/;
       const places = Array.isArray(window.KOREA_STORIES) ? window.KOREA_STORIES : [];
       const grid = document.getElementById('place-grid');
@@ -161,7 +162,7 @@
       places.forEach(s => {
         if (!s || s.hidden || !HREF_OK.test(s.href || '')) return;
         const a = el('a', 'story-card');
-        a.href = ROOT + s.href;
+        a.href = ROOT + (L.en && HREF_EN_OK.test(s.href_en || '') ? s.href_en : s.href);
         a.dataset.place = s.slug;
         const photo = el('div', 'story-photo');
         if (HERO_OK.test(s.hero || '')) {

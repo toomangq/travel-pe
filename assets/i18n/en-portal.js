@@ -14,7 +14,7 @@
     "해외 나라별 이야기 · 1. 여행 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.": "World Stories · 1. Travel — TRAVEL P.E. | produced by Travel P.E.",
     "TRAVEL P.E. (트래블기술사) 해외 나라별 이야기 — 지구본에서 나라를 골라 그 땅의 역사·경제·에너지 산업과 그때의 기억을 읽어 보세요 | produced by Travel P.E.": "TRAVEL P.E. World Stories — pick a country on the globe and read its history, economy, energy industry and the memories of the trip | produced by Travel P.E.",
     "국내 도시별 이야기 · 1. 여행 — TRAVEL P.E. (트래블기술사) | produced by Travel P.E.": "Korea City Stories · 1. Travel — TRAVEL P.E. | produced by Travel P.E.",
-    "TRAVEL P.E. (트래블기술사) 국내 도시별 이야기 — 지도 위에 하나씩 켜질 우리 도시들의 여행기 (준비 중) | produced by Travel P.E.": "TRAVEL P.E. Korea City Stories — travel notes from Korean cities, lighting up one by one on the map (coming soon) | produced by Travel P.E.",
+    "TRAVEL P.E. (트래블기술사) 국내 도시별 이야기 — 지도 위에 하나씩 켜질 우리 도시들의 여행기 | produced by Travel P.E.": "TRAVEL P.E. Korea City Stories — travel notes from Korean cities, lighting up one by one on the map | produced by Travel P.E.",
 
     // ---- portal bar, footer, shared ----
     "(트래블기술사)": "(Travel P.E.)",
@@ -95,7 +95,7 @@
     "해외 나라별 이야기": "World Stories",
     ", 그리고 지도 위에 채워 갈": "— history, economy, energy industry and memories, country by country — and",
     "국내 도시별 이야기": "Korea City Stories",
-    "(준비 중) 두 갈래로 나뉩니다.": "(coming soon), filled in on a map.",
+    "두 갈래로 나뉩니다.": ", filled in on a map.",
     "지구본 · 지도": "Globe · Map",
     "들어가기": "Enter",
     "계측제어 카테고리 캐릭터 일러스트": "Instrumentation category illustration",
@@ -115,12 +115,12 @@
     "천천히 자전하는 지구본. 이야기가 있는 나라는 주황색이며, 누르면 그 나라 이야기로 이동합니다.": "A slowly rotating globe. Countries with a story are orange; click one to open it.",
     "해외는 나라 단위로, 국내는 도시 단위로 이야기를 모읍니다. 들어가고 싶은 갈래를 고르세요.": "Stories abroad are collected by country, stories in Korea by city. Choose where to go.",
     "해외 나라별 (": "World (",
-    "국내 도시별 (준비 중)": "Korea (coming soon)",
+    "국내 도시별 (": "Korea (",
     "지구본 위에서 고르는 나라별 긴 글": "Long-form stories, chosen on the globe",
     "나라마다 그 땅의 역사와 지금의 경제, 정유·석유화학 산업을 엔지니어의 눈으로 짚고, 그때 걸었던 도시의 기억을 사진과 함께 한 편의 긴 글로 엮었습니다. 지구본에서 나라를 고르면 그 나라 이야기로 들어갑니다.": "Each country gets one long story: its history, today's economy and its refining and petrochemical industry seen through an engineer's eyes, woven together with photos and memories of the cities I walked. Pick a country on the globe to step in.",
     "이야기 보기": "View stories",
     "지도 위에 하나씩 켜질 우리 도시들": "Korean cities, lighting up one by one on the map",
-    "주말에 다녀온 도시의 골목과 바다, 그 도시를 먹여 살리는 산업단지까지 — 국내 도시마다 짧은 여행기를 지도 위에 차례로 쌓아 갈 예정입니다.": "Alleys and seaside of a weekend city, and the industrial complex that feeds it — short travel notes from Korean cities will gather on the map one by one.",
+    "주말에 다녀온 도시의 골목과 바다, 그 도시를 먹여 살리는 산업단지까지 — 국내 도시마다 한 편의 글로 엮어 지도 위에 차례로 쌓아 갑니다.": "Alleys and seaside of a weekend city, and the industrial complex that feeds it — one story per Korean city, added to the map one by one.",
     "국내 지도": "Korea map",
     "도시별 카드": "City cards",
     "미리 보기": "Preview",
@@ -173,7 +173,7 @@
     "이야기 읽기 →": "Read the story →",
 
     // ---- travel/korea/index.html ----
-    "주말에 다녀온 도시의 골목과 바다, 그 도시를 먹여 살리는 산업단지까지 — 국내 도시마다 짧은 여행기를 모을 자리입니다. 이야기가 올라오면 지도 위의 도시가 주황색으로 켜집니다.": "Alleys and seaside of a weekend city, and the industrial complex that feeds it — this is where short travel notes from Korean cities will gather. When a story goes up, its city lights up orange on the map.",
+    "주말에 다녀온 도시의 골목과 바다, 그 도시를 먹여 살리는 산업단지까지 — 국내 도시마다 역사·경제·에너지 산업과 그때의 기억을 한 편의 글로 모읍니다. 이야기가 있는 도시는 지도 위에 주황색으로 켜져 있습니다.": "Alleys and seaside of a weekend city, and the industrial complex that feeds it — one story per Korean city, with its history, economy, energy industry and memories of the trip. Cities with a story are lit up orange on the map.",
     "지도의 주황색 도시를 누르거나, 카드에 마우스를 올려 지도에서 그 도시를 찾아보세요.": "Click an orange city on the map, or hover over a card to find the city on the map.",
     "대한민국 17개 시·도 지도. 이야기가 있는 도시는 주황색 점으로 표시됩니다.": "Map of South Korea's 17 provinces and metropolitan cities. Cities with a story are orange dots.",
     "이야기가 있는 도시": "Cities with a story",

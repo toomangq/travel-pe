@@ -145,7 +145,7 @@
       </div>
       <nav class="category-tabs" aria-label="여행 이야기 갈래">
         <a class="cat-tab" href="travel/world/index.html">해외 나라별 (<span id="tab-world-count">0</span>)</a>
-        <a class="cat-tab" href="travel/korea/index.html">국내 도시별 (준비 중)</a>
+        <a class="cat-tab" href="travel/korea/index.html">국내 도시별 (<span id="tab-korea-count">0</span>)</a>
       </nav>
     </div>
 
@@ -190,7 +190,7 @@
         </div>
       </a>
 
-      <!-- 2. 국내 도시별 이야기 (준비 중) -->
+      <!-- 2. 국내 도시별 이야기 -->
       <a href="travel/korea/index.html" class="tool-card" id="card-korea">
         <div>
           <div class="tool-card-top">
@@ -209,20 +209,20 @@
                 <p class="tool-ko-name">지도 위에 하나씩 켜질 우리 도시들</p>
               </div>
             </div>
-            <span class="tool-file-chip is-soon">준비 중</span>
+            <span class="tool-file-chip is-soon" id="korea-chip">준비 중</span>
           </div>
           <p class="tool-desc">
             주말에 다녀온 도시의 골목과 바다, 그 도시를 먹여 살리는 산업단지까지 —
-            국내 도시마다 짧은 여행기를 지도 위에 차례로 쌓아 갈 예정입니다.
+            국내 도시마다 한 편의 글로 엮어 지도 위에 차례로 쌓아 갑니다.
           </p>
         </div>
         <div class="tool-footer">
-          <div class="tool-specs">
+          <div class="tool-specs" id="korea-names">
             <span class="spec-tag">국내 지도</span>
             <span class="spec-tag">도시별 카드</span>
           </div>
           <span class="tool-launch">
-            <span>미리 보기</span>
+            <span>이야기 보기</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
@@ -253,6 +253,7 @@
   <script src="assets/vendor/topojson-client.min.js"></script>
   <script src="assets/vendor/world-110m.js"></script>
   <script src="travel/stories.js"></script>
+  <script src="travel/korea-stories.js"></script>
   <script src="assets/travel-earth.js?v=2"></script>
   <script src="assets/travel-globe.js?v=2"></script>
   <script>
@@ -272,6 +273,16 @@
       const names = document.getElementById('world-names');
       stories.forEach(s => names.append(el('span', 'spec-tag is-country', L.pick(s, 'name'))));
       if (!n) names.append(el('span', 'spec-tag', '첫 나라 준비 중'));
+
+      // 국내 카드: travel/korea-stories.js (이야기가 없으면 "준비 중" 그대로)
+      const cities = (Array.isArray(window.KOREA_STORIES) ? window.KOREA_STORIES : []).filter(s => s && !s.hidden && /^travel\/korea\/[a-z0-9_]+\/index\.html$/.test(s.href || ''));
+      document.getElementById('tab-korea-count').textContent = String(cities.length);
+      if (cities.length) {
+        const chip = document.getElementById('korea-chip');
+        chip.classList.remove('is-soon');
+        chip.textContent = `${String(cities.length).padStart(2, '0')} ${cities.length === 1 ? 'Story' : 'Stories'}`;
+        document.getElementById('korea-names').replaceChildren(...cities.map(s => el('span', 'spec-tag is-country', L.pick(s, 'name'))));
+      }
 
       const strip = document.getElementById('hub-strip');
       stories.forEach(s => {

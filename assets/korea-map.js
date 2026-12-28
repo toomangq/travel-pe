@@ -6,6 +6,7 @@
 //   window.KOREA_STORIES = [{ "slug": "busan", "name_ko": "부산", "name_en": "Busan", "lon": 129.08, "lat": 35.18,
 //                             "title": "…", "subtitle": "…", "hero": "travel/korea/busan/<photo>.webp",
 //                             "href": "travel/korea/busan/index.html", "published": "YYYY-MM-DD" }]
+//   A story about several cities adds "points": [{ "name_ko", "name_en", "lon", "lat" }, …] — one dot each, all opening that story.
 //   Each city is an orange dot; hover = sky + tooltip; click opens its story. Cards with data-place="<slug>"
 //   light up their city when hovered/focused.
 //
@@ -13,6 +14,7 @@
 //   returns { places, focus(slug), release() } or null (no canvas / libraries missing → wrap gets .globe-off)
 (() => {
   const HREF_OK = /^travel\/korea\/[a-z0-9_]+\/index\.html$/;
+  const HREF_EN_OK = /^travel\/korea\/[a-z0-9_]+\/index\.en\.html$/;
   // English mode (assets/i18n.js): city / province names in English
   const EN = !!(window.TPE_I18N && window.TPE_I18N.en);
   const nameOf = s => (EN && s.name_en) || s.name_ko || '';
@@ -34,7 +36,11 @@
     }
     const places = (Array.isArray(window.KOREA_STORIES) ? window.KOREA_STORIES : [])
       .filter(s => s && !s.hidden && HREF_OK.test(s.href || '') && typeof s.lon === 'number' && typeof s.lat === 'number' && isFinite(s.lon) && isFinite(s.lat))
-      .map(s => ({ s, c: [+s.lon, +s.lat], href: o.root + s.href }));
+      .map(s => {
+        const pts = (Array.isArray(s.points) ? s.points : []).filter(q => q && Number.isFinite(q.lon) && Number.isFinite(q.lat));
+        const en = EN && HREF_EN_OK.test(s.href_en || '');
+        return { s, dots: pts.length ? pts : [s], href: o.root + (en ? s.href_en : s.href) };
+      });
 
     const tip = wrap.querySelector('.globe-tip');
     const label = o.label;
@@ -69,20 +75,27 @@
 
       for (const p of places) {
         const lit = p === active || p === hover;
-        const [x, y] = proj(p.c);
+        for (const q of p.dots) {
+        const [x, y] = proj([q.lon, q.lat]);
         ctx.fillStyle = lit ? 'rgba(56,189,248,.25)' : 'rgba(245,158,11,.22)';
         ctx.beginPath(); ctx.arc(x, y, lit ? 12 : 9, 0, 7); ctx.fill();
         ctx.fillStyle = lit ? '#38bdf8' : '#f59e0b';
         ctx.beginPath(); ctx.arc(x, y, lit ? 5 : 4, 0, 7); ctx.fill();
         ctx.strokeStyle = lit ? '#e0f2fe' : 'rgba(252,211,77,.95)'; ctx.lineWidth = 1.2; ctx.stroke();
         ctx.font = `${lit ? 700 : 600} 12px 'Noto Sans KR', 'Inter', sans-serif`;
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,13,23,.85)'; ctx.strokeText(nameOf(p.s), x + 10, y - 8);
-        ctx.fillStyle = lit ? '#ffffff' : '#fde68a'; ctx.fillText(nameOf(p.s), x + 10, y - 8);
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(7,13,23,.85)'; 
+        // neighbouring cities of one story: the western name goes to the left, so the two do not overlap
+        const left = p.dots.length > 1 && q.lon === Math.min(...p.dots.map(d => d.lon));
+        const lx = left ? x - 10 : x + 10;
+        ctx.textAlign = left ? 'right' : 'left';
+        ctx.strokeText(nameOf(q), lx, y - 8);
+        ctx.fillStyle = lit ? '#ffffff' : '#fde68a'; ctx.fillText(nameOf(q), lx, y - 8);
+        }
       }
     }
 
     function setLabel(text) { if (label) label.textContent = text; }
-    const idle = () => places.length ? `${places.length} CITIES · ${EN ? 'KOREA CITY STORIES' : '국내 도시별 이야기'}` : (EN ? '17 PROVINCES · CITY STORIES COMING SOON' : '17 시·도 · 도시 이야기 준비 중');
+    const idle = () => places.length ? `${places.length} ${places.length === 1 ? 'STORY' : 'STORIES'} · ${EN ? 'KOREA CITY STORIES' : '국내 도시별 이야기'}` : (EN ? '17 PROVINCES · CITY STORIES COMING SOON' : '17 시·도 · 도시 이야기 준비 중');
     const cardEls = () => Array.from(document.querySelectorAll(o.cards));
     const linkCard = p => cardEls().forEach(el => el.classList.toggle('is-linked', !!p && el.dataset.place === p.s.slug));
     function focus(slug) {
@@ -103,9 +116,11 @@
       const x = ev.clientX - b.left, y = ev.clientY - b.top;
       let best = null, bd = 14;
       for (const p of places) {
-        const [px, py] = proj(p.c);
-        const d = Math.hypot(px - x, py - y);
-        if (d < bd) { bd = d; best = p; }
+        for (const q of p.dots) {
+          const [px, py] = proj([q.lon, q.lat]);
+          const d = Math.hypot(px - x, py - y);
+          if (d < bd) { bd = d; best = p; }
+        }
       }
       const ll = proj.invert([x, y]);
       const prov = ll ? kor.features.find(f => d3.geoContains(f, ll)) || null : null;

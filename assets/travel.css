@@ -349,3 +349,6 @@ a.btn-hero-secondary:hover { background: rgba(30, 49, 74, 0.85); border-color: r
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .tool-card { opacity: 1 !important; transform: none !important; }
 }
+
+/* display:flex above would beat the hidden attribute */
+.empty-card[hidden] { display: none; }
