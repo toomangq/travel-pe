@@ -1,6 +1,21 @@
 // TRAVEL P.E. — 해외 나라별 이야기 목록. scripts/publish.py <나라> --site 가 고쳐 쓴다 (손으로 고칠 때는 JSON 형식 그대로: 큰따옴표, 마지막 쉼표 없음).
 window.TRAVEL_STORIES = [
   {
+    "slug": "lebanon",
+    "name_ko": "레바논",
+    "name_en": "Lebanon",
+    "iso": "LB",
+    "iso_num": "422",
+    "title": "레바논, 무너져도 다시 불을 켜는 도시",
+    "subtitle": "베이루트의 황금빛 골목에서 비블로스의 옛 항구까지 — 그리고 발전기로 버티는 나라의 에너지 이야기",
+    "title_en": "Lebanon, the City That Keeps Turning Its Lights Back On",
+    "subtitle_en": "From the golden lanes of Beirut to the old harbor of Byblos — and the energy story of a country that runs on generators",
+    "hero": "travel/world/lebanon/d545090ac5a0.webp",
+    "href": "travel/world/lebanon/index.html",
+    "href_en": "travel/world/lebanon/index.en.html",
+    "published": "2026-12-28"
+  },
+  {
     "slug": "new_zealand",
     "name_ko": "뉴질랜드",
     "name_en": "New Zealand",
