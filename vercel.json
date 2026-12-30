@@ -1,10 +1,40 @@
 {
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": false },
-    { "source": "/:dir*/index.html", "destination": "/:dir*/", "permanent": false },
-    { "source": "/:path(.*).html", "destination": "/:path", "permanent": false }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:dir*/index.html",
+      "destination": "/:dir*/",
+      "permanent": false
+    },
+    {
+      "source": "/:path(.*).html",
+      "destination": "/:path",
+      "permanent": false
+    },
+    {
+      "source": "/travel/:kind(world|korea)",
+      "destination": "/travel/:kind/",
+      "permanent": false
+    },
+    {
+      "source": "/travel/:kind(world|korea)/:slug",
+      "destination": "/travel/:kind/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/instrument/:page(tools|notes|cavitation)",
+      "destination": "/instrument/:page/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/:path*", "destination": "/:path*.html" }
+    {
+      "source": "/:path*",
+      "destination": "/:path*.html"
+    }
   ]
 }
