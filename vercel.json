@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": false },
+    { "source": "/:dir*/index.html", "destination": "/:dir*/", "permanent": false },
+    { "source": "/:path(.*).html", "destination": "/:path", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/:path*", "destination": "/:path*.html" }
+  ]
+}

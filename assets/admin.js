@@ -234,6 +234,7 @@
     let p;
     try { p = decodeURIComponent(here.slice(ROOT.length)); } catch (e) { return ''; }   // malformed %-escape: not a site page
     if (!p || p.endsWith('/')) p += 'index.html';
+    else if (!p.endsWith('.html')) p += '.html';   // clean URL (vercel.json): /travel -> travel.html
     return p;
   })();
   const store = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
