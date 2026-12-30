@@ -1,6 +1,21 @@
 // TRAVEL P.E. — 국내 도시별 이야기 목록 (travel/korea/index.html 지도·카드). scripts/publish.py <도시> --site 가 고쳐 쓴다 (손으로 고칠 때는 JSON 형식 그대로: 큰따옴표, 마지막 쉼표 없음).
 window.KOREA_STORIES = [
   {
+    "slug": "jeju",
+    "name_ko": "제주",
+    "name_en": "Jeju",
+    "lon": 126.55,
+    "lat": 33.38,
+    "title": "돌과 바람의 섬, 제주",
+    "subtitle": "협재의 모래밭에서 우도의 뱃길까지 — 그리고 바람이 전기가 되는 섬의 에너지 이야기",
+    "title_en": "Jeju, Island of Stone and Wind",
+    "subtitle_en": "From the sands of Hyeopjae to the ferry crossing to Udo — and the energy story of an island where the wind becomes electricity",
+    "hero": "travel/korea/jeju/94e96a3ba7f4.webp",
+    "href": "travel/korea/jeju/index.html",
+    "href_en": "travel/korea/jeju/index.en.html",
+    "published": "2026-12-30"
+  },
+  {
     "slug": "yeosu_suncheon",
     "name_ko": "여수·순천",
     "name_en": "Yeosu & Suncheon",
