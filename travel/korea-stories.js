@@ -11,6 +11,7 @@ window.KOREA_STORIES = [
     "title_en": "Jeju, Island of Stone and Wind",
     "subtitle_en": "From the sands of Hyeopjae to the ferry crossing to Udo — and the energy story of an island where the wind becomes electricity",
     "hero": "travel/korea/jeju/94e96a3ba7f4.webp",
+    "magnet": "travel/korea/jeju/magnet.webp",
     "href": "travel/korea/jeju/index.html",
     "href_en": "travel/korea/jeju/index.en.html",
     "published": "2026-12-30"
@@ -40,6 +41,7 @@ window.KOREA_STORIES = [
     "title_en": "Reeds of Suncheon, Sea of Yeosu",
     "subtitle_en": "From the tidal flats of Suncheon Bay to the night waters of Yeosu — and the energy story of Yeosu, which makes it, and Suncheon, which connects it",
     "hero": "travel/korea/yeosu_suncheon/da9b2415b106.webp",
+    "magnet": "travel/korea/yeosu_suncheon/magnet.webp",
     "href": "travel/korea/yeosu_suncheon/index.html",
     "href_en": "travel/korea/yeosu_suncheon/index.en.html",
     "published": "2026-12-28"

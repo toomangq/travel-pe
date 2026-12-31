@@ -11,6 +11,7 @@ window.TRAVEL_STORIES = [
     "title_en": "Lebanon, the City That Keeps Turning Its Lights Back On",
     "subtitle_en": "From the golden lanes of Beirut to the old harbor of Byblos — and the energy story of a country that runs on generators",
     "hero": "travel/world/lebanon/d545090ac5a0.webp",
+    "magnet": "travel/world/lebanon/magnet.webp",
     "href": "travel/world/lebanon/index.html",
     "href_en": "travel/world/lebanon/index.en.html",
     "published": "2026-12-28"
@@ -26,6 +27,7 @@ window.TRAVEL_STORIES = [
     "title_en": "New Zealand, Sitting by the Lake",
     "subtitle_en": "A road through the South Island, from Queenstown to Mount Cook — and the energy story of a country running low on gas",
     "hero": "travel/world/new_zealand/3f106613033a.webp",
+    "magnet": "travel/world/new_zealand/magnet.webp",
     "href": "travel/world/new_zealand/index.html",
     "href_en": "travel/world/new_zealand/index.en.html",
     "published": "2026-12-22"
@@ -41,6 +43,7 @@ window.TRAVEL_STORIES = [
     "title_en": "Guatemala, Where Lakes and Volcanoes Fill the Heart",
     "subtitle_en": "From the waters of Atitlán to the jungle of Tikal — and the energy story of a country that shut its oil field",
     "hero": "travel/world/guatemala/fc71cab355fa.webp",
+    "magnet": "travel/world/guatemala/magnet.webp",
     "href": "travel/world/guatemala/index.html",
     "href_en": "travel/world/guatemala/index.en.html",
     "published": "2026-12-06"
@@ -56,6 +59,7 @@ window.TRAVEL_STORIES = [
     "title_en": "Mexico, a Country Remembered in Color",
     "subtitle_en": "From the hillsides of Guanajuato to the reefs off Cozumel — and the oil that runs beneath it all",
     "hero": "travel/world/mexico/840d9498ebfd.webp",
+    "magnet": "travel/world/mexico/magnet.webp",
     "href": "travel/world/mexico/index.html",
     "href_en": "travel/world/mexico/index.en.html",
     "published": "2026-12-20"
@@ -71,6 +75,7 @@ window.TRAVEL_STORIES = [
     "title_en": "Slovenia, the Stillness After the Rain",
     "subtitle_en": "From the lanes of Ljubljana to the shores of Lake Bled — and the energy story of a country that runs without a refinery",
     "hero": "travel/world/slovenia/5f88bb5f2387.webp",
+    "magnet": "travel/world/slovenia/magnet.webp",
     "href": "travel/world/slovenia/index.html",
     "href_en": "travel/world/slovenia/index.en.html",
     "published": "2026-12-13"

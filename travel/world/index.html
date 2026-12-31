@@ -172,6 +172,11 @@
           img.src = ROOT + s.hero; img.alt = L.en ? `${L.pick(s, 'name')} — cover photo` : `${s.name_ko} 대표 사진`; img.loading = 'lazy'; img.decoding = 'async';
           photo.append(img);
         }
+        if (HERO_OK.test(s.magnet || '')) {   // small fridge magnet, top right (scripts/magnet.py)
+          const m = el('img', 'story-magnet');
+          m.src = ROOT + s.magnet; m.alt = ''; m.loading = 'lazy'; m.decoding = 'async';
+          photo.append(m);
+        }
         photo.append(el('span', 'story-iso', [s.iso, String(s.name_en || '').toUpperCase()].filter(Boolean).join(' · ')));
         const body = el('div', 'story-body');
         const name = el('div', 'story-name', L.pick(s, 'name'));
