@@ -1,6 +1,22 @@
 // TRAVEL P.E. — 국내 도시별 이야기 목록 (travel/korea/index.html 지도·카드). scripts/publish.py <도시> --site 가 고쳐 쓴다 (손으로 고칠 때는 JSON 형식 그대로: 큰따옴표, 마지막 쉼표 없음).
 window.KOREA_STORIES = [
   {
+    "slug": "mokpo",
+    "name_ko": "목포",
+    "name_en": "Mokpo",
+    "lon": 126.39,
+    "lat": 34.8,
+    "title": "목포, 배를 배웅하는 언덕",
+    "subtitle": "시화골목의 비탈에서 고하도의 바닷길까지 — 그리고 해상풍력과 친환경 선박이 모여드는 항구의 에너지 이야기",
+    "title_en": "Mokpo, the Hill That Sees the Ships Off",
+    "subtitle_en": "From the slopes of Sihwa Alley across the water to Gohado — and the energy story of a port where offshore wind and cleaner ships are gathering",
+    "hero": "travel/korea/mokpo/bead49c524aa.webp",
+    "magnet": "travel/korea/mokpo/magnet.webp",
+    "href": "travel/korea/mokpo/index.html",
+    "href_en": "travel/korea/mokpo/index.en.html",
+    "published": "2027-01-02"
+  },
+  {
     "slug": "jeju",
     "name_ko": "제주",
     "name_en": "Jeju",
